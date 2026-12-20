@@ -217,7 +217,7 @@ def test_text_signal_gets_level_and_profile_question(tmp_path):
         await dp.feed_update(bot, Update(update_id=1, message=msg))
         texts = [getattr(c, "text", "") or "" for c in session.calls]
         assert any("Tekshirilmoqda" in t or "Tekshir" in t or "…" in t for t in texts)
-        assert any("C" in t and "darajasi" in t for t in texts), texts
+        assert any("Yuqori xavf" in t and "Kategoriya:" in t for t in texts), texts
         assert any("yosh" in t.lower() or "statistika" in t.lower() for t in texts), texts  # profile question follows
         # pressing an age button stores it
         cq = CallbackQuery(id="1", from_user=user, chat_instance="x", data="age:25_34", message=msg).as_(bot)
@@ -269,33 +269,47 @@ def test_bot_public_screens_campaigns_regions_metrics_more(tmp_path):
 
             await env.send("/menu", uid=102, lang="ru")
             assert "Выберите раздел" in env.last_text()
-            assert {"m:check", "m:camp", "m:reg", "m:met", "m:more"} <= set(env.callbacks())
-            assert "m:queue" not in env.callbacks() and "m:log" not in env.callbacks()
+            assert {"m:check", "m:schemes", "m:more"} <= set(env.callbacks())
+            for hidden in ("m:camp", "m:reg", "m:met", "m:queue", "m:log"):
+                assert hidden not in env.callbacks()
 
+            # Regular user cannot open Campaigns, Regions, Metrics
+            for cmd in ("/campaigns", "/regions", "/metrics"):
+                await env.send(cmd, uid=102, lang="ru")
+                assert "Нужен вход аналитика" in env.last_text()
+            for cb in ("m:camp", "m:reg", "m:met", f"c:v:{click_cid}"):
+                await env.click(cb, uid=102, lang="ru")
+                assert "Нужен вход аналитика" in env.last_text()
+
+            # Regular user can browse and search the 9-category Schemes Catalog
+            await env.send("/schemes", uid=102, lang="ru")
+            text, cbs = env.last_text(), env.callbacks()
+            assert "База мошеннических схем" in text
+            for sid in range(1, 10):
+                assert f"s:v:{sid}" in cbs
+            await env.click("s:v:1", uid=102, lang="ru")
+            text, cbs = env.last_text(), env.callbacks()
+            assert "Установка вредоносных программ" in text
+            assert "Как работает схема?" in text and "Как распознать мошенничество?" in text and "Как защитить себя?" in text
+            assert "m:check" in cbs
+            await env.click("s:q", uid=102, lang="ru")
+            await env.send("Telegram", uid=102, lang="ru")
+            assert "Захват аккаунтов Telegram" in env.last_text()
+
+            # Analyst can access Campaigns, Regions, Metrics
+            await add_user("pub_analyst")
+            await login(env, "pub_analyst", uid=102)
             await env.send("/campaigns", uid=102, lang="ru")
             text, cbs = env.last_text(), env.callbacks()
             assert "звонок или сообщение «от банка»" in text
-            assert "фейковый трейдинг и инвестиции" not in text
             assert f"c:v:{click_cid}" in cbs and f"c:v:{broken}" not in cbs
             assert {"c:st:live", "c:st:quiet", "c:st:all"} <= set(cbs)
-            assert "c:q" not in cbs and "c:flt" not in cbs  # search/filters are analyst-only
 
             await env.click("c:st:quiet", uid=102)
             assert "фейковый трейдинг и инвестиции" in env.last_text()
-            assert "звонок или сообщение «от банка»" not in env.last_text()
             await env.click("c:st:all", uid=102)
             assert "фейковый трейдинг и инвестиции" in env.last_text()
             assert "звонок или сообщение «от банка»" in env.last_text()
-
-            await env.click(f"c:v:{click_cid}", uid=102)
-            text, cbs = env.last_text(), env.callbacks()
-            assert "Банк никогда не просит код из SMS" in text  # advice for the public
-            assert "8600 1234 5678 9012" not in text and "+998 90 123 45 67" not in text
-            assert "a:verdict" not in " ".join(cbs) and "a:ex" not in " ".join(cbs)
-            assert "a:warn" not in " ".join(cbs) and "a:merge" not in " ".join(cbs)
-            assert "c:ind" not in " ".join(cbs) and "c:sig" not in " ".join(cbs)
-            assert "c:gr" not in " ".join(cbs) and "c:demo" not in " ".join(cbs) and "c:con" not in " ".join(cbs)
-            assert {"m:camp", "m:home"} <= set(cbs)
 
             await env.click("m:reg", uid=102)
             text, cbs = env.last_text(), env.callbacks()
@@ -309,6 +323,8 @@ def test_bot_public_screens_campaigns_regions_metrics_more(tmp_path):
             assert "Живые:" in text and "Сигналов на кампанию" in text
             assert "ROC AUC" in text and "Определение схемы" in text
             assert "m:more" in env.callbacks() and "m:home" in env.callbacks()
+
+            await env.click("a:logout", uid=102, lang="ru")
 
             await env.click("m:more", uid=102)
             text, cbs = env.last_text(), env.callbacks()
@@ -336,8 +352,9 @@ def test_bot_check_profile_and_subscription_callbacks(tmp_path):
         async with bot_env(tmp_path) as env:
             uid = 11
             await env.send(CLICK_WAVE, uid=uid, lang="ru")
-            assert any("высокий риск" in t.lower() or "Уровень C" in t for t in
+            assert any("Высокий риск" in t and "Рекомендации" in t for t in
                        [getattr(m, "text", "") or "" for m in env.session.calls])
+            assert any("s:v:" in d for m in env.session.calls for d in env.callbacks(getattr(m, "reply_markup", None)))
             # the profile question follows the check result as a separate bot message
             assert "Ваш возраст" in env.last_text()
             rid = handlers.reporter_id(uid)
@@ -778,13 +795,11 @@ def test_bot_reply_menu_buttons_never_checked_and_public_synthetic_card_and_csv(
         async with bot_env(tmp_path) as env:
             # 1. ReplyKeyboard menu buttons (RU and UZ) must never trigger signal analysis
             await env.send("/start", uid=301, lang="ru")
-            assert any(["Проверка", "Кампании", "Регионы", "Метрики", "Ещё"] == kb for kb in env.reply_keyboards())
+            assert any(["Проверка", "База схем", "Ещё"] == kb for kb in env.reply_keyboards())
 
             for btn_text, expected in [
                 ("Проверка", "Пришлите сюда"),
-                ("Кампании", "Кампании"),
-                ("Регионы", "Регионы"),
-                ("Метрики", "Метрики"),
+                ("База схем", "База мошеннических схем"),
                 ("Ещё", "Язык"),
             ]:
                 await env.send(btn_text, uid=301, lang="ru")
@@ -793,9 +808,7 @@ def test_bot_reply_menu_buttons_never_checked_and_public_synthetic_card_and_csv(
             await env.click("lang:uz", uid=301)
             for btn_text, expected in [
                 ("Tekshirish", "shu yerga yuboring"),
-                ("Kampaniyalar", "Kampaniyalar"),
-                ("Hududlar", "Hududlar"),
-                ("Ko'rsatkichlar", "Ko'rsatkichlar"),
+                ("Sxemalar bazasi", "Firibgarlik sxemalari bazasi"),
                 ("Yana", "Til"),
             ]:
                 await env.send(btn_text, uid=301, lang="uz")
@@ -805,21 +818,19 @@ def test_bot_reply_menu_buttons_never_checked_and_public_synthetic_card_and_csv(
             # Pressing a menu button while awaiting login cancels the prompt and opens the screen
             await env.send("/login", uid=301, lang="ru")
             assert handlers.get_await(301) is not None
-            await env.send("Метрики", uid=301, lang="ru")
+            await env.send("База схем", uid=301, lang="ru")
             assert handlers.get_await(301) is None
-            assert "Метрики" in env.last_text()
+            assert "База мошеннических схем" in env.last_text()
 
             await env.drain()
             assert await state.repo.val("SELECT COUNT(*) FROM signal", (), 0) == 0
 
-            # 2. Synthetic campaign public card: synthetic badge present, numbers/domains/handles masked
+            # 2. Synthetic campaign card (for analyst): synthetic badge present
             synth_cid, _ = await seed_campaign("synth", CLICK_WAVE + " @scam_bot_uz", n=10, reporters=True, source="synthetic")
-            await env.click("c:st:all", uid=301)
+            await add_user("csv_analyst")
+            await login(env, "csv_analyst", uid=301)
             await env.click(f"c:v:{synth_cid}", uid=301)
-            card = env.last_text()
-            assert "синтетика" in card.lower()
-            assert "8600 1234 5678 9012" not in card and "+998 90 123 45 67" not in card
-            assert "click-uz.top" not in card and "@scam_bot_uz" not in card
+            assert "синтетика" in env.last_text().lower()
 
             # 3. Open data CSV export via m:csv suppresses small cells (n < 10)
             await env.click("m:csv", uid=301)

@@ -7,17 +7,18 @@ import time
 import uuid
 from collections import defaultdict, deque
 
-from fastapi import APIRouter, File, Form, Request, UploadFile
+from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import HTMLResponse, ORJSONResponse, StreamingResponse
 
 from app.analysis import embed, extract
 from app.analysis.feeds import feeds
 from app.bot import handlers as bot_handlers
 from app.config import settings
+from app.core.schemes_catalog import build_check_details
 from app.core.texts import t
 from app.core.types import AGE_GROUPS, REGIONS, AnalysisResult, SignalInput
 from app.state import state
-from app.web.common import check_init_data, client_ip, get_lang, page, read_session, shell_texts
+from app.web.common import check_init_data, client_ip, get_lang, loads, page, read_session, shell_texts
 
 router = APIRouter()
 WEB_KEYS = ("title", "subtitle", "placeholder", "attach", "file_hint", "check", "checking", "privacy", "again", "panel", "opendata",
@@ -44,7 +45,7 @@ def ui_lang(request: Request, lang: str | None) -> str:
 
 
 def citizen_view(res: AnalysisResult, lang: str) -> dict:
-    """What a citizen sees: level, scheme, reasons, advice. Never the risk number or full indicators."""
+    """What a citizen sees: level, scheme, reasons, advice, masked indicators, recommendations. Never the risk number."""
     uz = lang == "uz"
     out = {"status": res.status, "error": res.error, "level": res.level, "title": t(lang, "level", res.level),
            "short": t(lang, "level_short", res.level), "verdict": t(lang, "shell", "v_" + (res.level or "N")),
@@ -68,6 +69,7 @@ def citizen_view(res: AnalysisResult, lang: str) -> dict:
         out["extracted"] = res.extracted_text[:600]
     if res.apk:
         out["apk"] = {"package": res.apk.get("package"), "dangerous": res.apk.get("dangerous") or []}
+    out.update(build_check_details(res, lang))
     return out
 
 
@@ -79,10 +81,38 @@ async def index(request: Request):
     W = {k: t(lang, "web", k) for k in WEB_KEYS}
     ui = {k: t(lang, "ui", k) for k in UI_KEYS}
     i18n = {**W, **ui, "lang": lang, "bot_url": bot_url, "again": S["again"], "profile": S["profile"], "reported": S["reported"],
+            "category_label": t(lang, "bot", "check_category"),
+            "detected_label": t(lang, "bot", "check_detected"),
+            "indicators_label": t(lang, "bot", "check_indicators"),
+            "similar_label": t(lang, "bot", "check_similar"),
+            "campaigns_label": t(lang, "bot", "check_campaigns"),
+            "none_label": t(lang, "bot", "check_none"),
+            "recs_label": t(lang, "bot", "check_recs"),
+            "more_scheme": t(lang, "bot", "scheme_more_btn"),
+            "report_btn": t(lang, "bot", "report_btn"),
+            "report_done": "Обращение учтено и поможет выявлять новые волны мошенничества." if lang == "ru" else "Murojaatingiz inobatga olindi.",
             "ages": [[a, t(lang, "age", a)] for a in AGE_GROUPS],
             "genders": [[g, t(lang, "gender", g)] for g in ("male", "female")],
             "regions": [[r, t(lang, "region", r)] for r in REGIONS]}
     return await page(request, "check.html", read_session(request), nav="check", W=W, i18n=i18n)
+
+
+@router.get("/schemes", response_class=HTMLResponse)
+async def schemes_list(request: Request, q: str = ""):
+    sess = read_session(request)
+    rows = await state.repo.list_schemes(q=q or None, only_published=not bool(sess))
+    return await page(request, "schemes.html", sess, nav="schemes", rows=rows, q=q)
+
+
+@router.get("/schemes/{sid}", response_class=HTMLResponse)
+async def scheme_detail(request: Request, sid: str, ok: str = ""):
+    sess = read_session(request)
+    row = await state.repo.get_scheme(sid)
+    if not row or (not row["published"] and not sess):
+        raise HTTPException(404)
+    signs = loads(row["signs_json"], [])
+    advice = loads(row["advice_json"], [])
+    return await page(request, "scheme_detail.html", sess, nav="schemes", s=row, signs=signs, advice=advice, ok=ok)
 
 
 @router.get("/more", response_class=HTMLResponse)

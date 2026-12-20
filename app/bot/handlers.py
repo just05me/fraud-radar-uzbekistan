@@ -25,6 +25,7 @@ from aiogram.types import (BotCommand, BufferedInputFile, CallbackQuery, InlineK
                            KeyboardButton, MenuButtonWebApp, Message, ReplyKeyboardMarkup, Update, WebAppInfo)
 
 from app.config import ARTIFACTS, DATA, settings
+from app.core.schemes_catalog import build_check_details
 from app.core.texts import t
 from app.core.types import AGE_GROUPS, FRAUD_SCHEMES, REGIONS, AnalysisResult, SignalInput
 from app.warnings.service import sanitize
@@ -187,15 +188,16 @@ def camp_state(uid: int, reset: bool = False) -> dict:
     return u["camp"]
 
 
-REPLY_KEYS = (("nav_check", "check"), ("nav_campaigns", "campaigns"), ("nav_regions", "regions"),
-              ("nav_metrics", "metrics"), ("nav_more", "more"))
-BOT_MENU_KEYS = (("btn_check", "check"), ("btn_campaigns", "campaigns"), ("btn_regions", "regions"),
-                 ("btn_metrics", "metrics"), ("btn_more", "more"))
+REPLY_KEYS = (("nav_check", "check"), ("nav_schemes", "schemes"), ("nav_more", "more"))
+ALL_REPLY_KEYS = (("nav_check", "check"), ("nav_schemes", "schemes"), ("nav_campaigns", "campaigns"),
+                  ("nav_regions", "regions"), ("nav_metrics", "metrics"), ("nav_more", "more"))
+BOT_MENU_KEYS = (("btn_check", "check"), ("btn_schemes", "schemes"), ("btn_campaigns", "campaigns"),
+                 ("btn_regions", "regions"), ("btn_metrics", "metrics"), ("btn_more", "more"))
 
 
 def reply_menu_kb(lang: str) -> ReplyKeyboardMarkup:
     labels = [t(lang, "shell", key) for key, _ in REPLY_KEYS]
-    rows = [labels[0:2], labels[2:4], labels[4:5]]
+    rows = [labels[0:2], labels[2:3]]
     return ReplyKeyboardMarkup(keyboard=[[KeyboardButton(text=label) for label in row] for row in rows],
                                resize_keyboard=True, is_persistent=True)
 
@@ -203,7 +205,7 @@ def reply_menu_kb(lang: str) -> ReplyKeyboardMarkup:
 def reply_menu_map() -> dict[str, str]:
     out: dict[str, str] = {}
     for lang in ("ru", "uz"):
-        for key, code in REPLY_KEYS:
+        for key, code in ALL_REPLY_KEYS:
             out[t(lang, "shell", key)] = code
         for key, code in BOT_MENU_KEYS:
             out[t(lang, "bot", key)] = code
@@ -221,12 +223,14 @@ async def ensure_reply_menu(m: Message, lang: str) -> None:
 
 def main_menu_kb(lang: str, sess: dict | None = None) -> InlineKeyboardMarkup:
     rows = kb([
-        [(t(lang, "bot", "btn_check"), "m:check"), (t(lang, "bot", "btn_campaigns"), "m:camp")],
-        [(t(lang, "bot", "btn_regions"), "m:reg"), (t(lang, "bot", "btn_metrics"), "m:met")],
+        [(t(lang, "bot", "btn_check"), "m:check"), (t(lang, "bot", "btn_schemes"), "m:schemes")],
     ]).inline_keyboard
     if sess:
-        rows.append([InlineKeyboardButton(text=t(lang, "bot", "btn_queue"), callback_data="m:queue"),
-                     InlineKeyboardButton(text=t(lang, "bot", "btn_log"), callback_data="m:log")])
+        rows.append([InlineKeyboardButton(text=t(lang, "bot", "btn_campaigns"), callback_data="m:camp"),
+                     InlineKeyboardButton(text=t(lang, "bot", "btn_queue"), callback_data="m:queue")])
+        rows.append([InlineKeyboardButton(text=t(lang, "bot", "btn_regions"), callback_data="m:reg"),
+                     InlineKeyboardButton(text=t(lang, "bot", "btn_metrics"), callback_data="m:met")])
+        rows.append([InlineKeyboardButton(text=t(lang, "bot", "btn_log"), callback_data="m:log")])
     rows.append([InlineKeyboardButton(text=t(lang, "bot", "btn_more"), callback_data="m:more")])
     if settings.domain:
         rows.append([InlineKeyboardButton(text=t(lang, "ui", "open_app"),
@@ -258,22 +262,41 @@ def format_result(res: AnalysisResult, lang: str) -> str:
         if res.extracted_text.strip():
             msg += f"\n\n<i>{e(t(lang, 'ui', 'extracted'))}:</i> {e(res.extracted_text[:300])}"
         return msg
-    lines = [f"{EMOJI[res.level]} <b>{e(t(lang, 'level', res.level))}</b>"]
-    if res.level in ("B", "C"):
-        lines.append(f"{e(t(lang, 'ui', 'scheme_label'))}: {e(t(lang, 'scheme', res.scheme))}")
-        why = [r.text_uz if lang == "uz" else r.text_ru for r in res.reasons][:3]
-        if why:
-            lines.append(f"{e(t(lang, 'ui', 'why_label'))}: {e('; '.join(why))}")
-        if res.campaign_hint and res.campaign_hint.get("reporters", 0) > 1:
-            lines.append(e(t(lang, "ui", "campaign_hint", n=res.campaign_hint["reporters"], days=res.campaign_hint["days"])))
-        if res.apk:
-            dang = ", ".join(res.apk.get("dangerous") or []) or "-"
-            lines.append(f"APK: {e(res.apk.get('package') or '?')} · {e(dang)}")
-        lines.append(f"\n<b>{e(t(lang, 'ui', 'todo_label'))}:</b> {e(t(lang, 'advice', res.scheme))}")
-    else:
-        lines.append(e(t(lang, "checked", "items")))
-        lines.append(e(t(lang, "checked", "disclaimer")))
+    d = build_check_details(res, lang)
+    lines = [
+        f"{EMOJI[res.level]} <b>{e(d['status_label'])}</b>",
+        f"{e(t(lang, 'bot', 'check_category'))}: {e(d['category_label'])}",
+    ]
+    if d["detected_signs"]:
+        lines.append(f"\n<b>{e(t(lang, 'bot', 'check_detected'))}</b>")
+        for s in d["detected_signs"][:5]:
+            lines.append(f"- {e(s)}")
+    if d["indicators"]:
+        lines.append(f"\n<b>{e(t(lang, 'bot', 'check_indicators'))}</b>")
+        for ind in d["indicators"][:6]:
+            lines.append(f"- {e(ind['label'])}: {e(ind['value'])}")
+    sim = str(d["similar_count"]) if d["similar_count"] > 0 else t(lang, "bot", "check_none")
+    camp = d["campaign_info"]["text"] if d["campaign_info"] else t(lang, "bot", "check_none")
+    lines.append(f"\n{e(t(lang, 'bot', 'check_similar'))}: {e(sim)}")
+    lines.append(f"{e(t(lang, 'bot', 'check_campaigns'))}: {e(camp)}")
+    if res.apk:
+        dang = ", ".join(res.apk.get("dangerous") or []) or "-"
+        lines.append(f"APK: {e(res.apk.get('package') or '?')} · {e(dang)}")
+    if d["recommendations"]:
+        lines.append(f"\n<b>{e(t(lang, 'bot', 'check_recs'))}</b>")
+        for rec in d["recommendations"][:4]:
+            lines.append(f"- {e(rec)}")
+    lines.append(f"\n<i>{e(d['disclaimer'])}</i>")
     return "\n".join(lines)
+
+
+def result_kb(res: AnalysisResult, lang: str) -> InlineKeyboardMarkup:
+    d = build_check_details(res, lang)
+    rows: list[list[InlineKeyboardButton]] = []
+    if d["scheme_id"]:
+        rows.append([btn(t(lang, "bot", "scheme_more_btn"), f"s:v:{d['scheme_id']}")])
+    rows.append([btn(t(lang, "bot", "report_btn"), "m:report"), btn(t(lang, "ui", "again"), "m:check")])
+    return ikb(rows)
 
 
 async def build_input(m: Message, lang: str) -> SignalInput | str:
@@ -425,7 +448,9 @@ async def more_view(uid: int, lang: str, sess: dict | None) -> tuple[str, Inline
     rows.append([btn(t(lang, "bot", "btn_unsub"), "m:unsub") if sub else btn(t(lang, "bot", "btn_sub"), "m:sub")])
     rows.append([btn(t(lang, "bot", "btn_profile"), "m:profile")])
     if sess:
-        rows.append([btn(t(lang, "bot", "btn_queue"), "m:queue"), btn(t(lang, "bot", "btn_log"), "m:log")])
+        rows.append([btn(t(lang, "bot", "btn_campaigns"), "m:camp"), btn(t(lang, "bot", "btn_queue"), "m:queue")])
+        rows.append([btn(t(lang, "bot", "btn_regions"), "m:reg"), btn(t(lang, "bot", "btn_metrics"), "m:met")])
+        rows.append([btn(t(lang, "bot", "btn_log"), "m:log")])
         rows.append([btn(f"{t(lang, 'shell', 'logout')} · {sess['u']}", "a:logout")])
     else:
         rows.append([btn(t(lang, "shell", "login"), "m:login")])
@@ -437,6 +462,52 @@ async def more_view(uid: int, lang: str, sess: dict | None) -> tuple[str, Inline
                                           web_app=WebAppInfo(url=f"{settings.base_url}/?lang={lang}"))])
     rows.append([btn(t(lang, "bot", "btn_help"), "m:help"), btn(t(lang, "bot", "btn_menu"), "m:home")])
     return "\n".join(lines), ikb(rows)
+
+
+async def schemes_view(lang: str, q: str = "") -> tuple[str, InlineKeyboardMarkup]:
+    rows_data = await STATE.repo.list_schemes(q=q or None, only_published=True)
+    lines = [f"<b>{esc(t(lang, 'bot', 'schemes_title'))}</b>",
+             esc(t(lang, "bot", "schemes_subtitle"))]
+    if q:
+        lines.append(esc(t(lang, "bot", "filter_q", q=q)))
+    if not rows_data:
+        lines.append(f"\n{esc(t(lang, 'bot', 'schemes_empty'))}")
+    mk: list[list[InlineKeyboardButton]] = []
+    for r in rows_data:
+        lines.append(f"\n<b>{r['id']}. {esc(r['title'])}</b>\n{esc(r['summary'])}")
+        mk.append([btn(clip(f"{r['id']}. {r['title']}", 55), f"s:v:{r['id']}")])
+    nav_row = [btn(t(lang, "bot", "btn_search"), "s:q")]
+    if q:
+        nav_row.append(btn(t(lang, "bot", "btn_reset"), "s:reset"))
+    mk.append(nav_row)
+    mk.append([btn(t(lang, "bot", "btn_menu"), "m:home")])
+    return "\n".join(lines), ikb(mk)
+
+
+async def scheme_detail_view(sid: int | str, lang: str) -> tuple[str, InlineKeyboardMarkup]:
+    r = await STATE.repo.get_scheme(sid)
+    if not r or not r["published"]:
+        return t(lang, "bot", "schemes_empty"), kb([[(t(lang, "bot", "btn_list"), "m:schemes"),
+                                                     (t(lang, "bot", "btn_menu"), "m:home")]])
+    signs = loads(r["signs_json"], [])
+    advice = loads(r["advice_json"], [])
+    lines = [
+        f"<b>{esc(r['title'])}</b> (Категория {r['id']})",
+        f"\n<b>{esc(t(lang, 'bot', 'scheme_how'))}</b>\n{esc(r['description'])}",
+    ]
+    if signs:
+        lines.append(f"\n<b>{esc(t(lang, 'bot', 'scheme_signs'))}</b>")
+        for item in signs:
+            lines.append(f"- {esc(item)}")
+    if advice:
+        lines.append(f"\n<b>{esc(t(lang, 'bot', 'scheme_advice'))}</b>")
+        for item in advice:
+            lines.append(f"- {esc(item)}")
+    mk = kb([
+        [(t(lang, "bot", "scheme_check_cta"), "m:check")],
+        [(t(lang, "bot", "btn_list"), "m:schemes"), (t(lang, "bot", "btn_menu"), "m:home")],
+    ])
+    return "\n".join(lines), mk
 
 
 def aggregates_csv(rows) -> str:
@@ -1204,6 +1275,11 @@ async def handle_await_input(m: Message, lang: str, a: dict, text: str) -> None:
     if kind == "login":
         await do_login(m, lang, text)
         return
+    if kind == "scheme_search":
+        clear_await(uid)
+        body, markup = await schemes_view(lang, q=text.strip()[:100])
+        await m.answer(body, reply_markup=markup)
+        return
     sess = auth(uid)
     if not sess:
         clear_await(uid)
@@ -1340,11 +1416,23 @@ async def cmd_logout(m: Message) -> None:
     await m.answer(f"{t(lang, 'bot', 'logout_done')}\n\n{menu_text(lang)}", reply_markup=main_menu_kb(lang, None))
 
 
+@router.message(Command("schemes"))
+async def cmd_schemes(m: Message) -> None:
+    clear_await(m.from_user.id)
+    lang = await user_lang(m.from_user)
+    body, markup = await schemes_view(lang)
+    await m.answer(body, reply_markup=markup)
+
+
 @router.message(Command("campaigns"))
 async def cmd_campaigns(m: Message) -> None:
     clear_await(m.from_user.id)
     lang = await user_lang(m.from_user)
-    body, markup = await campaigns_view(m.from_user.id, lang, auth(m.from_user.id))
+    sess = auth(m.from_user.id)
+    if not sess:
+        await m.answer(t(lang, "bot", "access_denied"), reply_markup=denied_markup(lang))
+        return
+    body, markup = await campaigns_view(m.from_user.id, lang, sess)
     await m.answer(body, reply_markup=markup)
 
 
@@ -1352,6 +1440,9 @@ async def cmd_campaigns(m: Message) -> None:
 async def cmd_regions(m: Message) -> None:
     clear_await(m.from_user.id)
     lang = await user_lang(m.from_user)
+    if not auth(m.from_user.id):
+        await m.answer(t(lang, "bot", "access_denied"), reply_markup=denied_markup(lang))
+        return
     body, markup = await regions_view(lang)
     await m.answer(body, reply_markup=markup)
 
@@ -1360,6 +1451,9 @@ async def cmd_regions(m: Message) -> None:
 async def cmd_metrics(m: Message) -> None:
     clear_await(m.from_user.id)
     lang = await user_lang(m.from_user)
+    if not auth(m.from_user.id):
+        await m.answer(t(lang, "bot", "access_denied"), reply_markup=denied_markup(lang))
+        return
     body, markup = await metrics_view(lang)
     await m.answer(body, reply_markup=markup)
 
@@ -1417,13 +1511,24 @@ async def cb_menu(cq: CallbackQuery) -> None:
                                               web_app=WebAppInfo(url=f"{settings.base_url}/?lang={lang}"))])
         rows.append([btn(t(lang, "bot", "btn_menu"), "m:home")])
         await safe_edit(cq, check_text(lang), ikb(rows))
+    elif data == "m:schemes":
+        body, markup = await schemes_view(lang)
+        await safe_edit(cq, body, markup)
+    elif data == "m:report":
+        await safe_edit(cq, t(lang, "bot", "report_done"), back_menu_kb(lang))
     elif data == "m:camp":
+        if await require_cb(cq, lang) is None:
+            return
         body, markup = await campaigns_view(uid, lang, sess)
         await safe_edit(cq, body, markup)
     elif data == "m:reg":
+        if await require_cb(cq, lang) is None:
+            return
         body, markup = await regions_view(lang)
         await safe_edit(cq, body, markup)
     elif data == "m:met":
+        if await require_cb(cq, lang) is None:
+            return
         body, markup = await metrics_view(lang)
         await safe_edit(cq, body, markup)
     elif data == "m:more":
@@ -1476,14 +1581,36 @@ async def cb_menu(cq: CallbackQuery) -> None:
     await cq.answer()
 
 
-@router.callback_query(F.data.startswith("c:"))
-async def cb_campaigns(cq: CallbackQuery) -> None:
+@router.callback_query(F.data.startswith("s:"))
+async def cb_schemes(cq: CallbackQuery) -> None:
     uid = cq.from_user.id
     lang = await user_lang(cq.from_user)
     clear_await(uid)
     parts = cq.data.split(":")
     act = parts[1] if len(parts) > 1 else ""
-    sess = auth(uid)
+    if act == "v":
+        sid = to_int(parts[2]) if len(parts) > 2 else None
+        body, markup = await scheme_detail_view(sid or 0, lang)
+        await safe_edit(cq, body, markup)
+    elif act == "q":
+        set_await(uid, kind="scheme_search")
+        await safe_edit(cq, t(lang, "bot", "schemes_search_prompt"), cancel_kb(lang, "m:schemes"))
+    elif act == "reset":
+        body, markup = await schemes_view(lang)
+        await safe_edit(cq, body, markup)
+    await cq.answer()
+
+
+@router.callback_query(F.data.startswith("c:"))
+async def cb_campaigns(cq: CallbackQuery) -> None:
+    uid = cq.from_user.id
+    lang = await user_lang(cq.from_user)
+    clear_await(uid)
+    sess = await require_cb(cq, lang)
+    if sess is None:
+        return
+    parts = cq.data.split(":")
+    act = parts[1] if len(parts) > 1 else ""
     if act == "v":
         cid = to_int(parts[2]) if len(parts) > 2 else None
         body, markup = await campaign_card_view(cid or 0, lang, sess)
@@ -1798,7 +1925,12 @@ async def on_menu_button(m: Message) -> None:
         rows.append([btn(t(lang, "bot", "btn_menu"), "m:home")])
         await m.answer(check_text(lang), reply_markup=ikb(rows))
         return
-    if code == "campaigns":
+    if code == "schemes":
+        body, markup = await schemes_view(lang)
+    elif code in ("campaigns", "regions", "metrics") and not sess:
+        await m.answer(t(lang, "bot", "access_denied"), reply_markup=denied_markup(lang))
+        return
+    elif code == "campaigns":
         body, markup = await campaigns_view(uid, lang, sess)
     elif code == "regions":
         body, markup = await regions_view(lang)
@@ -1831,7 +1963,9 @@ async def on_signal(m: Message) -> None:
             await status.edit_text(inp, reply_markup=webapp_kb(lang))
             return
         res, _ = await STATE.check(inp)
-        await status.edit_text(format_result(res, lang), disable_web_page_preview=True)
+        await status.edit_text(format_result(res, lang),
+                               reply_markup=result_kb(res, lang) if res.status == "ok" else None,
+                               disable_web_page_preview=True)
         if res.status == "ok":
             await after_result(m, lang)
     except Exception:  # noqa: BLE001 - never show a stack trace to a citizen
@@ -1949,9 +2083,7 @@ async def start(state) -> None:
         await BOT.set_my_commands([
             BotCommand(command="start", description="Start / Boshlash"),
             BotCommand(command="menu", description="Меню / Menyu"),
-            BotCommand(command="campaigns", description="Кампании / Kampaniyalar"),
-            BotCommand(command="regions", description="Регионы / Hududlar"),
-            BotCommand(command="metrics", description="Метрики / Ko'rsatkichlar"),
+            BotCommand(command="schemes", description="База схем / Sxemalar bazasi"),
             BotCommand(command="profile", description="Анкета / Anketa"),
             BotCommand(command="login", description="Вход для аналитика / Tahlilchi kirishi"),
             BotCommand(command="logout", description="Выход / Chiqish"),

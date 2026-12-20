@@ -36,6 +36,7 @@ class Repo:
         self.db.row_factory = aiosqlite.Row
         await self.db.executescript(SCHEMA)
         await self.db.commit()
+        await self.ensure_scheme_catalog()
 
     async def close(self) -> None:
         if self.db:
@@ -357,3 +358,44 @@ class Repo:
             await self.db.execute("UPDATE bot_login_link SET used_at=? WHERE token=? AND used_at IS NULL", (t, token))
             await self.db.commit()
         return row["login"]
+
+    # ---- scheme catalog (9 CB categories)
+    async def ensure_scheme_catalog(self) -> None:
+        from app.core.schemes_catalog import DEFAULT_SCHEMES
+        cnt = await self.val("SELECT COUNT(*) FROM scheme_catalog", (), 0)
+        if cnt:
+            return
+        t = now()
+        async with self.lock:
+            for item in DEFAULT_SCHEMES:
+                await self.db.execute(
+                    "INSERT OR IGNORE INTO scheme_catalog(id,code,title,summary,description,signs_json,advice_json,updated_at,published) "
+                    "VALUES (?,?,?,?,?,?,?,?,1)",
+                    (item["id"], item["code"], item["title"], item["summary"], item["description"],
+                     dumps(item["signs"]), dumps(item["advice"]), t),
+                )
+            await self.db.commit()
+
+    async def list_schemes(self, q: str | None = None, only_published: bool = True) -> list:
+        sql = "SELECT * FROM scheme_catalog WHERE 1=1"
+        args: list = []
+        if only_published:
+            sql += " AND published=1"
+        if q and q.strip():
+            like = f"%{q.strip().lower()}%"
+            sql += " AND (LOWER(title) LIKE ? OR LOWER(summary) LIKE ? OR LOWER(description) LIKE ? OR LOWER(signs_json) LIKE ?)"
+            args.extend([like, like, like, like])
+        sql += " ORDER BY id ASC"
+        return await self.q(sql, tuple(args))
+
+    async def get_scheme(self, id_or_code: int | str):
+        if isinstance(id_or_code, int) or str(id_or_code).isdigit():
+            return await self.q1("SELECT * FROM scheme_catalog WHERE id=?", (int(id_or_code),))
+        return await self.q1("SELECT * FROM scheme_catalog WHERE code=?", (str(id_or_code),))
+
+    async def update_scheme(self, sid: int, title: str, summary: str, description: str,
+                            signs: list[str], advice: list[str], published: int = 1) -> None:
+        await self.x(
+            "UPDATE scheme_catalog SET title=?, summary=?, description=?, signs_json=?, advice_json=?, updated_at=?, published=? WHERE id=?",
+            (title.strip(), summary.strip(), description.strip(), dumps(signs), dumps(advice), now(), int(bool(published)), sid),
+        )

@@ -110,3 +110,16 @@ CREATE TABLE IF NOT EXISTS bot_login_link (
   token TEXT PRIMARY KEY, login TEXT NOT NULL,
   created_at INTEGER, expires_at INTEGER NOT NULL, used_at INTEGER
 );
+
+-- база известных мошеннических схем (9 категорий ЦБ)
+CREATE TABLE IF NOT EXISTS scheme_catalog (
+  id INTEGER PRIMARY KEY,
+  code TEXT UNIQUE NOT NULL,
+  title TEXT NOT NULL,
+  summary TEXT NOT NULL,
+  description TEXT NOT NULL,
+  signs_json TEXT NOT NULL,
+  advice_json TEXT NOT NULL,
+  updated_at INTEGER NOT NULL,
+  published INTEGER NOT NULL DEFAULT 1
+);

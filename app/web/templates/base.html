@@ -22,11 +22,14 @@
     </div>
     <nav class="nav" aria-label="{{ S.menu }}">
       {{ ui.navlink('check', '/', 'shield', S.nav_check) }}
+      {{ ui.navlink('schemes', '/schemes', 'book', S.nav_schemes) }}
+      {% if sess %}
       {{ ui.navlink('campaigns', '/panel', 'stack', S.nav_campaigns) }}
-      {% if sess %}{{ ui.navlink('queue', '/panel/queue', 'bell', S.nav_queue, nq) }}{% endif %}
+      {{ ui.navlink('queue', '/panel/queue', 'bell', S.nav_queue, nq) }}
       {{ ui.navlink('regions', '/panel/regions', 'map', S.nav_regions) }}
       {{ ui.navlink('metrics', '/panel/metrics', 'chart', S.nav_metrics) }}
-      {% if sess %}{{ ui.navlink('log', '/panel/log', 'clock', S.nav_log) }}{% endif %}
+      {{ ui.navlink('log', '/panel/log', 'clock', S.nav_log) }}
+      {% endif %}
     </nav>
     <div class="side-foot">
       {{ ui.theme_seg() }}
@@ -49,11 +52,12 @@
 </div>
 <nav class="tabbar" aria-label="{{ S.menu }}">
   {{ ui.navlink('check', '/', 'shield', S.nav_check) }}
+  {{ ui.navlink('schemes', '/schemes', 'book', S.nav_schemes) }}
+  {% if sess %}
   {{ ui.navlink('campaigns', '/panel', 'stack', S.nav_campaigns) }}
-  {% if sess %}{{ ui.navlink('queue', '/panel/queue', 'bell', S.nav_queue, nq) }}{% endif %}
-  {{ ui.navlink('regions', '/panel/regions', 'map', S.nav_regions) }}
-  {% if not sess %}{{ ui.navlink('metrics', '/panel/metrics', 'chart', S.nav_metrics) }}{% endif %}
-  {% set more_on = nav == 'more' or (sess and nav in ('metrics', 'log')) %}
+  {{ ui.navlink('queue', '/panel/queue', 'bell', S.nav_queue, nq) }}
+  {% endif %}
+  {% set more_on = nav == 'more' or (sess and nav in ('regions', 'metrics', 'log')) %}
   <a href="/more" {% if more_on %}aria-current="page"{% endif %}>{{ ui.icon('more') }}<span>{{ S.nav_more }}</span></a>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

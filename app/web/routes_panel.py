@@ -85,7 +85,7 @@ async def _rows(sess, scheme, status, verdict, source, sort, q):
 
 
 @router.get("", response_class=HTMLResponse)
-async def campaigns(request: Request, sess: dict | None = Depends(opt_user), scheme: str = "", status: str = "live",
+async def campaigns(request: Request, sess: dict = Depends(require_user), scheme: str = "", status: str = "live",
                     verdict: str = "", source: str = "", sort: str = "last", q: str = ""):
     rows = await _rows(sess, scheme, status, verdict, source, sort, q)
     f = {"scheme": scheme, "status": status or "live", "verdict": verdict, "source": source, "sort": sort, "q": q}
@@ -93,7 +93,7 @@ async def campaigns(request: Request, sess: dict | None = Depends(opt_user), sch
 
 
 @router.get("/rows", response_class=HTMLResponse)
-async def campaign_rows(request: Request, sess: dict | None = Depends(opt_user), scheme: str = "", status: str = "live",
+async def campaign_rows(request: Request, sess: dict = Depends(require_user), scheme: str = "", status: str = "live",
                         verdict: str = "", source: str = "", sort: str = "last", q: str = ""):
     rows = await _rows(sess, scheme, status, verdict, source, sort, q)
     lang = get_lang(request)
@@ -101,7 +101,7 @@ async def campaign_rows(request: Request, sess: dict | None = Depends(opt_user),
 
 
 @router.get("/c/{cid}", response_class=HTMLResponse)
-async def campaign(request: Request, cid: int, sess: dict | None = Depends(opt_user)):
+async def campaign(request: Request, cid: int, sess: dict = Depends(require_user)):
     c = await campaign_or_404(cid, sess)
     daily = await state.repo.campaign_daily(cid)
     chart = {"labels": [d["d"] for d in daily], "all": [d["n"] for d in daily], "c": [d["c"] or 0 for d in daily]}
@@ -253,7 +253,7 @@ def _csv_notes(path) -> list[str]:
 
 
 @router.get("/regions", response_class=HTMLResponse)
-async def regions(request: Request, sess: dict | None = Depends(opt_user)):
+async def regions(request: Request, sess: dict = Depends(require_user)):
     od = DATA / "opendata"
     base = []
     for r in _csv(od / "regions_baseline.csv"):  # columns: region, total, art.168, online, share (headers are Russian)
@@ -270,7 +270,7 @@ async def regions(request: Request, sess: dict | None = Depends(opt_user)):
 
 
 @router.get("/metrics", response_class=HTMLResponse)
-async def metrics(request: Request, sess: dict | None = Depends(opt_user)):
+async def metrics(request: Request, sess: dict = Depends(require_user)):
     p = ARTIFACTS / "metrics.json"
     m = json.loads(p.read_text()) if p.is_file() else None
     counts = await state.repo.counts()
@@ -289,3 +289,28 @@ async def metrics(request: Request, sess: dict | None = Depends(opt_user)):
 async def action_log(request: Request, sess: dict = Depends(require_user)):
     rows = await state.repo.q("SELECT * FROM action_log ORDER BY id DESC LIMIT 200")
     return await page(request, "log.html", sess, nav="log", rows=rows)
+
+
+@router.post("/schemes/{sid}")
+async def update_scheme(
+    request: Request,
+    sid: int,
+    title: str = Form(...),
+    summary: str = Form(...),
+    description: str = Form(...),
+    signs: str = Form(""),
+    advice: str = Form(""),
+    published: str = Form("1"),
+    csrf: str = Form(""),
+    sess: dict = Depends(require_user),
+):
+    check_csrf(request, sess, csrf)
+    row = await state.repo.get_scheme(sid)
+    if not row:
+        raise HTTPException(404)
+    signs_list = [s.strip() for s in signs.splitlines() if s.strip()]
+    advice_list = [a.strip() for a in advice.splitlines() if a.strip()]
+    pub = 1 if published in ("1", "true", "on") else 0
+    await state.repo.update_scheme(row["id"], title, summary, description, signs_list, advice_list, pub)
+    await state.repo.log(sess["u"], "scheme_updated", "scheme", row["id"], {"code": row["code"]}, sess.get("org"))
+    return RedirectResponse(f"/schemes/{row['id']}?ok=saved", status_code=303)

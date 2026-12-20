@@ -84,23 +84,44 @@
     const card = el("article", `result lv-${level} appear`);
     const top = el("div", "result-head");
     const ic = el("div", "result-icon"); ic.append(svg(level));
-    top.append(ic, el("div", "result-title", r.status === "failed" ? T.error.split(".")[0] : r.verdict || r.title || ""));
-    if (r.scheme_name) top.append(el("div", "result-sub", r.scheme_name));
+    top.append(ic, el("div", "result-title", r.status === "failed" ? T.error.split(".")[0] : r.status_label || r.verdict || r.title || ""));
+    if (r.category_label) top.append(el("div", "result-sub", `${T.category_label}: ${r.category_label}`));
+    else if (r.scheme_name) top.append(el("div", "result-sub", r.scheme_name));
     if (r.reported) { const rp = el("span", "reported"); rp.append(svg("people"), document.createTextNode(T.reported.replace("{n}", r.reported))); top.append(rp); }
     card.append(top);
 
     const body = el("div", "result-body");
     if (r.message) body.append(el("div", "result-msg", r.message));
-    if (r.advice && level !== "A") {
-      const todo = el("div", "todo");
-      todo.append(el("b", null, T.todo_label), document.createTextNode(r.advice));
-      body.append(todo);
+
+    if (r.status !== "failed") {
+      const signs = r.detected_signs?.length ? r.detected_signs : (level !== "A" ? (r.reasons || []) : []);
+      if (signs.length) {
+        body.append(el("div", "t-label", T.detected_label));
+        const ul = el("ul", "reasons");
+        signs.forEach((x) => ul.append(el("li", null, x)));
+        body.append(ul);
+      }
+      if (r.indicators?.length) {
+        body.append(el("div", "t-label", T.indicators_label));
+        const ul = el("ul", "reasons");
+        r.indicators.forEach((ind) => ul.append(el("li", null, `${ind.label}: ${ind.value}`)));
+        body.append(ul);
+      }
+      const simText = r.similar_count > 0 ? `${r.similar_count}` : T.none_label;
+      body.append(el("div", "t-cap", `${T.similar_label}: ${simText}`));
+      const campText = r.campaign_info?.text || T.none_label;
+      body.append(el("div", "t-cap", `${T.campaigns_label}: ${campText}`));
+
+      const recs = r.recommendations?.length ? r.recommendations : (r.advice ? [r.advice] : []);
+      if (recs.length) {
+        body.append(el("div", "t-label", T.recs_label));
+        const ul = el("ul", "reasons");
+        recs.forEach((x) => ul.append(el("li", null, x)));
+        body.append(ul);
+      }
+      if (r.disclaimer) body.append(el("div", "t-cap", r.disclaimer));
     }
-    if (r.reasons?.length && level !== "A") {
-      const ul = el("ul", "reasons");
-      r.reasons.slice(0, 3).forEach((x) => ul.append(el("li", null, x)));
-      body.append(ul);
-    }
+
     if (r.apk) {
       const a = el("div", "apk-box");
       a.append(el("b", null, "APK " + (r.apk.package || "")));
@@ -112,10 +133,25 @@
       d.append(el("summary", null, T.extracted), el("div", "extracted", r.extracted));
       body.append(d);
     }
+
+    const actions = el("div", "row");
+    if (r.scheme_id) {
+      const more = el("a", "btn btn-primary", T.more_scheme);
+      more.href = `/schemes/${r.scheme_id}`;
+      actions.append(more);
+    }
+    const rep = el("button", "btn", T.report_btn);
+    rep.type = "button";
+    rep.addEventListener("click", () => {
+      rep.disabled = true;
+      actions.after(el("div", "t-cap", T.report_done));
+    });
+    actions.append(rep);
     const again = el("button", "btn btn-lg", T.again);
     again.type = "button";
     again.addEventListener("click", showForm);
-    body.append(again);
+    actions.append(again);
+    body.append(actions);
     card.append(body);
 
     if (r.status !== "failed" && ["A", "B", "C"].includes(level) && !localStorage.getItem("fr_profile")) card.append(profile());

@@ -24,25 +24,59 @@ def _client():
 
 def test_public_pages_and_check():
     with _client() as c:
-        assert c.get("/").status_code == 200
+        home = c.get("/")
+        assert home.status_code == 200
+        assert "База схем" in home.text
+        assert "Кампании" not in home.text and "Регионы" not in home.text and "Метрики" not in home.text
         assert c.get("/?lang=uz").status_code == 200
         h = c.get("/health").json()
         assert h["db"] is True
-        r = c.post("/api/check", data={"text": "Здравствуйте, служба безопасности Payme. Назовите код из СМС, иначе карта будет заблокирована https://payme-uz.click", "lang": "ru"})
+        r = c.post("/api/check", data={"text": "Здравствуйте, служба безопасности Payme. Назовите код из СМС, иначе карта будет заблокирована +998 90 123 45 67 https://payme-uz.click", "lang": "ru"})
         body = r.json()
         assert r.status_code == 200 and body["level"] in ("B", "C")
         assert "risk" not in body  # the citizen never sees the raw score
-        assert c.post("/api/check", data={"text": "привет"}).json()["level"] == "N"
+        assert body["status_label"] in ("Высокий риск", "Подозрительно")
+        assert body["scheme_id"] == 2 and body["recommendations"] and body["disclaimer"]
+        assert any(i["type"] == "domain" and i["value"] == "payme-uz.click" for i in body["indicators"])
+        assert "123 45 67" not in str(body["indicators"])
+        safe = c.post("/api/check", data={"text": "привет"}).json()
+        assert safe["level"] == "N" and safe["scheme_id"] is None and safe["category_label"] == "Не удалось определить"
 
 
 def test_shared_screens_are_public_analyst_screens_are_not():
     with _client() as c:
-        for path in ("/", "/?lang=uz", "/panel", "/panel/regions", "/panel/metrics", "/more", "/panel/rows?status=all"):
+        for path in ("/", "/?lang=uz", "/schemes", "/schemes/1", "/schemes/9", "/more"):
             assert c.get(path).status_code == 200, path
-        for path in ("/panel/queue", "/panel/log"):
+        for path in ("/panel", "/panel/regions", "/panel/metrics", "/panel/queue", "/panel/log", "/panel/rows?status=all"):
             r = c.get(path, follow_redirects=False)
             assert r.status_code == 303 and r.headers["location"].endswith("/panel/login"), path
-        assert "Предупреждения" not in c.get("/panel").text  # the analyst-only tab is hidden from the public
+
+
+def test_schemes_catalog_search_and_analyst_edit():
+    with _client() as c:
+        res = c.get("/schemes")
+        assert res.status_code == 200
+        for i in range(1, 10):
+            assert f"/schemes/{i}" in res.text
+        q_res = c.get("/schemes?q=Telegram")
+        assert "Захват аккаунтов Telegram" in q_res.text
+        assert "Платежи в онлайн-играх" not in q_res.text
+
+        detail = c.get("/schemes/1")
+        assert "Как работает схема?" in detail.text and "Как распознать мошенничество?" in detail.text and "Как защитить себя?" in detail.text
+
+        csrf = _login(c, "scheme_editor")
+        upd = c.post("/panel/schemes/1", data={
+            "csrf": csrf,
+            "title": "Установка вредоносных программ (обновлено)",
+            "summary": "Обновлённое описание",
+            "description": "Подробное описание",
+            "signs": "Признак 1\nПризнак 2",
+            "advice": "Совет 1",
+            "published": "1",
+        }, follow_redirects=False)
+        assert upd.status_code == 303
+        assert "Установка вредоносных программ (обновлено)" in c.get("/schemes/1").text
 
 
 def test_public_campaign_card_is_de_identified():
@@ -50,10 +84,7 @@ def test_public_campaign_card_is_de_identified():
         cid = _wave(c, "Srochno pozvonite +998 90 123 45 67, karta zablokirovana, nazovite kod iz SMS https://payme-uz.click", "pub")
         assert cid
         c.cookies.clear()
-        html = c.get(f"/panel/c/{cid}").text
-        assert "123 45 67" not in html and "+998" not in html  # every number is removed from the public example
-        assert "export.csv" not in html and "graph.json" not in html and "Отделить" not in html
-        for path in (f"/panel/c/{cid}/export.csv", f"/panel/c/{cid}/export.json", f"/panel/c/{cid}/graph.json"):
+        for path in (f"/panel/c/{cid}", f"/panel/c/{cid}/export.csv", f"/panel/c/{cid}/export.json", f"/panel/c/{cid}/graph.json"):
             assert c.get(path, follow_redirects=False).status_code == 303, path
 
 

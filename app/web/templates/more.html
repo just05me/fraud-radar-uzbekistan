@@ -7,6 +7,7 @@
   <section class="card"><div class="set-row"><span class="t-head">{{ S.language }}</span>{{ ui.lang_seg() }}</div></section>
   <section class="card links">
     {% if sess %}
+    <a href="/panel/regions">{{ ui.icon('map') }}{{ S.nav_regions }}<span class="arrow">{{ ui.icon('chev') }}</span></a>
     <a href="/panel/metrics">{{ ui.icon('chart') }}{{ S.nav_metrics }}<span class="arrow">{{ ui.icon('chev') }}</span></a>
     <a href="/panel/log">{{ ui.icon('clock') }}{{ S.nav_log }}<span class="arrow">{{ ui.icon('chev') }}</span></a>
     {% endif %}
