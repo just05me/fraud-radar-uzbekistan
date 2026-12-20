@@ -104,3 +104,9 @@ CREATE TABLE IF NOT EXISTS action_log (
 CREATE INDEX IF NOT EXISTS action_ts ON action_log(ts);
 
 CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT);
+
+-- одноразовые ссылки входа аналитика из сайта в Telegram-бот (живут 10 минут)
+CREATE TABLE IF NOT EXISTS bot_login_link (
+  token TEXT PRIMARY KEY, login TEXT NOT NULL,
+  created_at INTEGER, expires_at INTEGER NOT NULL, used_at INTEGER
+);

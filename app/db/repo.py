@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import secrets
 import time
 from collections import Counter
 from pathlib import Path
@@ -150,7 +151,9 @@ class Repo:
         where, args = ["merged_into IS NULL"], []
         if scheme:
             where.append("scheme=?"); args.append(scheme)
-        if status:
+        if status == "live":
+            where.append("status IN ('new','active','resumed')")
+        elif status:
             where.append("status=?"); args.append(status)
         if verdict:
             where.append("verdict=?"); args.append(verdict)
@@ -331,3 +334,26 @@ class Repo:
 
     async def kv_set(self, k: str, v: str) -> None:
         await self.x("INSERT INTO kv(k,v) VALUES (?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v", (k, v))
+
+    # ---- one-time bot login links (10 min, single use)
+    async def create_login_link(self, login: str, ttl: int = 600) -> str:
+        token = secrets.token_urlsafe(24)
+        t = now()
+        await self.x("INSERT INTO bot_login_link(token,login,created_at,expires_at) VALUES (?,?,?,?)",
+                     (token, login, t, t + ttl))
+        return token
+
+    async def consume_login_link(self, token: str) -> str | None:
+        if not token or len(token) > 200:
+            return None
+        t = now()
+        async with self.lock:
+            async with self.db.execute(
+                "SELECT login FROM bot_login_link WHERE token=? AND used_at IS NULL AND expires_at>=?", (token, t)
+            ) as cur:
+                row = await cur.fetchone()
+            if not row:
+                return None
+            await self.db.execute("UPDATE bot_login_link SET used_at=? WHERE token=? AND used_at IS NULL", (t, token))
+            await self.db.commit()
+        return row["login"]

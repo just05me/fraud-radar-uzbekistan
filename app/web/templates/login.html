@@ -2,19 +2,19 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
-<title>Вход - Fraud Radar</title>
+<title>Вход · Fraud Radar</title>
 <link rel="icon" type="image/svg+xml" href="/static/logo.svg">
-<link rel="stylesheet" href="/static/app.css?v=4">
+<link rel="stylesheet" href="/static/app.css?v=7">
+<script>(()=>{try{const t=localStorage.getItem("fr_theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})()</script>
 </head>
 <body>
 <div class="login-wrap">
-  <div class="login materialize">
+  <div class="login">
     <div class="logo">{{ ui.logo(56) }}</div>
-    <h1 class="t-large">Fraud Radar</h1>
-    <p class="muted" style="margin:6px 0 0">Панель аналитика: кампании, индикаторы, предупреждения</p>
+    <h1 class="t-title">Вход для аналитика</h1>
     <form method="post" action="/panel/login" autocomplete="on">
       <label class="sr-only" for="login">Логин</label>
       <input class="input" id="login" name="login" placeholder="Логин" autocomplete="username" required autofocus>
@@ -23,8 +23,7 @@
       {% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
       <button class="btn btn-primary btn-lg" type="submit">Войти</button>
     </form>
-    <p class="note" style="margin-top:18px">Доступ выдаётся организациям: оператор, ЦБ, МВД, банки. Банк видит только кампании со своими брендами.</p>
-    <p class="note"><a href="/">Проверить сообщение</a></p>
+    <p style="margin-top:18px"><a class="back" href="/">{{ ui.icon('back') }}Fraud Radar</a></p>
   </div>
 </div>
 </body>

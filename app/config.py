@@ -78,7 +78,7 @@ def load() -> Settings:
         bot_mode=mode,
         webhook_secret=_secret("WEBHOOK_SECRET"),
         gemini_key=os.environ.get("GEMINI_API_KEY", ""),
-        gemini_model=os.environ.get("GEMINI_MODEL", "") or "gemini-2.5-flash",
+        gemini_model=os.environ.get("GEMINI_MODEL", "") or "gemini-3.5-flash-lite",
         domain=domain,
         session_secret=_secret("SESSION_SECRET"),
         reporter_salt=_secret("REPORTER_SALT"),

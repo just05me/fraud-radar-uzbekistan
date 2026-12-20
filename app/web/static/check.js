@@ -1,9 +1,9 @@
-/* Public check page = Telegram mini app. No SDK: initData and theme come from the launch URL hash. */
+/* Check screen = Telegram mini app. The answer replaces the form; one tap brings the form back. */
 (() => {
   "use strict";
   const T = JSON.parse(document.getElementById("i18n").textContent);
   const $ = (s) => document.querySelector(s);
-  const form = $("#check"), text = $("#text"), file = $("#file"), fname = $("#fname"), go = $("#go"), out = $("#result");
+  const ask = $("#ask"), form = $("#check"), text = $("#text"), file = $("#file"), fname = $("#fname"), go = $("#go"), out = $("#result");
 
   // ---- Telegram Web App (works without telegram-web-app.js)
   const hash = new URLSearchParams(location.hash.slice(1));
@@ -17,23 +17,8 @@
       else if (window.parent !== window) window.parent.postMessage(JSON.stringify({ eventType: type, eventData: data }), "*");
     } catch { /* not inside Telegram */ }
   };
-  if (inTelegram) {
-    try {
-      const theme = JSON.parse(hash.get("tgWebAppThemeParams") || "null");
-      if (theme) {
-        const r = document.documentElement.style;
-        if (theme.secondary_bg_color) r.setProperty("--bg", theme.secondary_bg_color);
-        if (theme.bg_color) { r.setProperty("--surface", theme.bg_color); r.setProperty("--chrome", theme.secondary_bg_color || theme.bg_color); }
-        if (theme.text_color) r.setProperty("--text", theme.text_color);
-        if (theme.hint_color) r.setProperty("--text-2", theme.hint_color);
-        if (theme.link_color) r.setProperty("--accent", theme.link_color);
-        if (theme.button_color) r.setProperty("--accent-fill", theme.button_color);
-      }
-    } catch { /* keep our palette */ }
-    postEvent("web_app_ready");
-    postEvent("web_app_expand");
-  }
-  // multimodal feedback, fired on the same frame as the result appears; only for the verdict itself
+  if (inTelegram) { postEvent("web_app_ready"); postEvent("web_app_expand"); }
+  // haptic on the same frame as the verdict, only for the verdict itself
   const haptic = (level) => {
     if (!inTelegram) return;
     const map = { C: "error", B: "warning", A: "success" };
@@ -42,19 +27,35 @@
 
   // ---- helpers
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const SVG = {
+    A: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', B: '<path d="M12 6.5v7M12 17.5h.01"/>', C: '<path d="M7 7l10 10M17 7 7 17"/>',
+    N: '<path d="M9.2 9.3a2.9 2.9 0 1 1 3.9 2.7c-.7.3-1.1.9-1.1 1.6v.6M12 17.5h.01"/>',
+    people: '<circle cx="9" cy="8" r="3.4"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M16 4.7a3.4 3.4 0 0 1 0 6.6M18 14.2a6.2 6.2 0 0 1 3.2 5.8"/>',
+  };
+  const svg = (name) => {
+    const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("fill", "none"); s.setAttribute("stroke", "currentColor");
+    s.setAttribute("stroke-width", "2"); s.setAttribute("stroke-linecap", "round"); s.setAttribute("stroke-linejoin", "round");
+    s.setAttribute("aria-hidden", "true"); s.innerHTML = SVG[name]; // static markup, never user data
+    return s;
+  };
   const busy = (on) => {
     go.disabled = on;
     go.replaceChildren(on ? el("span", "spinner") : el("span", "label", T.check));
     if (on) go.append(el("span", "label", T.checking));
   };
-  file.addEventListener("change", () => { fname.textContent = file.files[0]?.name || T.file_hint; });
+  file.addEventListener("change", () => { fname.textContent = file.files[0]?.name || ""; });
   text.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) form.requestSubmit(); });
-
   const post = async (url, data) => {
     const fd = new FormData();
     Object.entries(data).forEach(([k, v]) => fd.append(k, v));
     const r = await fetch(url, { method: "POST", body: fd, credentials: "same-origin" });
     return r.json().catch(() => ({}));
+  };
+  const showForm = () => {
+    form.reset(); fname.textContent = "";
+    out.replaceChildren(); ask.hidden = false;
+    scrollTo({ top: 0 }); text.focus();
   };
 
   // ---- check
@@ -80,25 +81,25 @@
 
   function render(r) {
     const level = r.status === "failed" ? "N" : r.level || "N";
-    const card = el("article", `result lv-${level} materialize`);
-    const head = el("div", "result-head");
-    head.append(el("div", "result-badge", level === "N" ? "?" : level));
-    const titles = el("div");
-    titles.append(el("div", "result-title", r.status === "failed" ? T.error.split(".")[0] : r.title || ""));
-    if (r.scheme_name) titles.append(el("div", "result-sub", r.scheme_name));
-    head.append(titles);
-    card.append(head);
+    const card = el("article", `result lv-${level} appear`);
+    const top = el("div", "result-head");
+    const ic = el("div", "result-icon"); ic.append(svg(level));
+    top.append(ic, el("div", "result-title", r.status === "failed" ? T.error.split(".")[0] : r.verdict || r.title || ""));
+    if (r.scheme_name) top.append(el("div", "result-sub", r.scheme_name));
+    if (r.reported) { const rp = el("span", "reported"); rp.append(svg("people"), document.createTextNode(T.reported.replace("{n}", r.reported))); top.append(rp); }
+    card.append(top);
 
     const body = el("div", "result-body");
     if (r.message) body.append(el("div", "result-msg", r.message));
-    if (r.campaign) body.append(el("div", "camp-hint", r.campaign));
-    if (r.reasons?.length) {
-      const box = el("div");
-      if (level !== "A") box.append(el("div", "t-label", T.why_label));
+    if (r.advice && level !== "A") {
+      const todo = el("div", "todo");
+      todo.append(el("b", null, T.todo_label), document.createTextNode(r.advice));
+      body.append(todo);
+    }
+    if (r.reasons?.length && level !== "A") {
       const ul = el("ul", "reasons");
-      r.reasons.forEach((x) => ul.append(el("li", null, x)));
-      box.append(ul);
-      body.append(box);
+      r.reasons.slice(0, 3).forEach((x) => ul.append(el("li", null, x)));
+      body.append(ul);
     }
     if (r.apk) {
       const a = el("div", "apk-box");
@@ -106,32 +107,25 @@
       if (r.apk.dangerous?.length) a.append(el("span", "mono", T.apk_perms + ": " + r.apk.dangerous.join(", ")));
       body.append(a);
     }
-    if (r.advice) {
-      const todo = el("div", "todo");
-      if (level !== "A") todo.append(el("b", null, T.todo_label));
-      todo.append(document.createTextNode(r.advice));
-      body.append(todo);
-    }
     if (r.extracted) {
-      const d = el("details");
-      d.append(el("summary", "t-cap", T.extracted));
-      d.append(el("div", "extracted", r.extracted));
+      const d = el("details", "inline");
+      d.append(el("summary", null, T.extracted), el("div", "extracted", r.extracted));
       body.append(d);
     }
-    if (r.status !== "failed" && level !== "N") body.append(el("p", "note", T.level_note));
-    const again = el("button", "btn", T.again);
+    const again = el("button", "btn btn-lg", T.again);
     again.type = "button";
-    again.addEventListener("click", () => { form.reset(); fname.textContent = T.file_hint; out.replaceChildren(); text.focus(); scrollTo({ top: 0, behavior: "smooth" }); });
+    again.addEventListener("click", showForm);
     body.append(again);
     card.append(body);
 
     if (r.status !== "failed" && ["A", "B", "C"].includes(level) && !localStorage.getItem("fr_profile")) card.append(profile());
+    ask.hidden = true;
     out.replaceChildren(card);
     haptic(level);
-    card.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
 
-  // ---- optional profile, then subscription (Telegram only)
+  // ---- optional profile (once, one line), then subscription (Telegram only)
   function select(name, label, options) {
     const s = el("select", "select");
     s.name = name;
@@ -142,19 +136,18 @@
   }
   function profile() {
     const box = el("div", "profile");
-    box.append(el("div", "t-cap", T.profile_intro));
+    box.append(el("div", "t-label", T.profile));
     const row = el("div", "row");
     const age = select("age_group", T.ask_age, T.ages), gender = select("gender", T.ask_gender, T.genders), region = select("region", T.ask_region, T.regions);
-    row.append(age, gender, region);
-    const btns = el("div", "btn-row");
     const save = el("button", "btn btn-primary", T.save), skip = el("button", "btn btn-plain", T.skip);
     save.type = skip.type = "button";
-    btns.append(save, skip);
-    box.append(row, btns);
+    row.append(age, gender, region, save, skip);
+    box.append(row);
     const done = async (send) => {
       localStorage.setItem("fr_profile", "1");
       if (send) await post("/api/profile", { init_data: initData, lang: T.lang, age_group: age.value, gender: gender.value, region: region.value });
-      box.replaceChildren(el("div", "t-cap", send ? T.thanks : ""));
+      box.replaceChildren();
+      if (send) box.append(el("div", "t-cap", T.thanks));
       offerSubscription(box);
     };
     save.addEventListener("click", () => done(true));
@@ -163,20 +156,19 @@
   }
   function offerSubscription(box) {
     if (!inTelegram) {
-      box.append(el("div", "t-cap", T.sub_web));
       if (T.bot_url) { const a = el("a", "btn", T.bot); a.href = T.bot_url; a.rel = "noopener"; box.append(a); }
+      else if (!box.childElementCount) box.remove();
       return;
     }
-    box.append(el("div", null, T.sub_offer));
-    const btns = el("div", "btn-row");
+    const row = el("div", "row");
     const yes = el("button", "btn btn-primary", T.yes), no = el("button", "btn", T.no);
     yes.type = no.type = "button";
-    btns.append(yes, no);
-    box.append(btns);
+    row.append(el("span", "t-cap", T.sub_offer), yes, no);
+    box.append(row);
     yes.addEventListener("click", async () => {
       const r = await post("/api/subscribe", { init_data: initData, lang: T.lang, on: "1" });
       box.replaceChildren(el("div", "t-cap", r.ok ? T.subscribed : T.error));
     });
-    no.addEventListener("click", () => box.replaceChildren(el("div", "t-cap", T.not_subscribed)));
+    no.addEventListener("click", () => box.remove());
   }
 })();

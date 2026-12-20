@@ -1,6 +1,7 @@
 """Scheme classifier: multinomial LR on [embedding + flags], weights in numpy (artifacts/scheme.npz)."""
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import numpy as np
@@ -58,9 +59,29 @@ class SchemeModel:
         return best, probs[best], probs
 
 
+# Explicit rules for two frequent patterns the statistical model confuses (found on real checks, 20.12.2026).
+# They run on normalized text (lowercase, Uzbek Cyrillic already in Latin) and only for levels B and C.
+_LOAN = re.compile(r"(?<![\w'])(?:займи(?:те)?|займ[её]шь|одолжи(?:те)?|одолжишь|дай в долг|в долг|"
+                   r"верну завтра|завтра верну|верну вечером|верну через|верну сегодня|qarz\w*|qaytaraman|"
+                   r"qaytarib beraman)(?![\w])")
+_CARD_BLOCKED = re.compile(r"(карт\w{0,4}[^.!?]{0,30}заблокир|заблокир\w{0,6}[^.!?]{0,30}карт|karta\w{0,6}[^.!?]{0,30}blok|"
+                           r"blok\w{0,8}[^.!?]{0,30}karta)")
+_CODE = re.compile(r"(?<![\w])(?:код\w*|kod\w*|sms\w*|смс\w*|cvv\w*|парол\w*|parol\w*)")
+
+
+def scheme_override(norm: str) -> str | None:
+    """A message from a hijacked account asking to borrow money, or a «bank» that blocked the card and wants a code."""
+    s = norm or ""
+    if _CARD_BLOCKED.search(s) and _CODE.search(s):
+        return "bank_call"
+    if _LOAN.search(s):
+        return "tg_takeover"
+    return None
+
+
 def best_fraud(probs: dict) -> str:
     cand = {k: v for k, v in probs.items() if k != "not_fraud"}
     return max(cand, key=cand.get) if cand else "other"
 
 
-__all__ = ["SchemeModel", "rule_predict", "best_fraud", "DICT_FEATURES"]
+__all__ = ["SchemeModel", "rule_predict", "best_fraud", "scheme_override", "DICT_FEATURES"]

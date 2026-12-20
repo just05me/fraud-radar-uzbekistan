@@ -1,19 +1,22 @@
 {% import "_ui.html" as ui with context %}
 {% for c in rows %}
-<tr class="row-link" data-href="/panel/c/{{ c.id }}">
-  <td class="cell-main">
-    <a class="title" href="/panel/c/{{ c.id }}">#{{ c.id }} · {{ scheme_ru(c.scheme) }}</a>
-    {% set br = c.brands|loads([]) %}<div class="sub">{% if br %}{{ br|join(', ') }}{% else %}без бренда{% endif %}{% if c.malicious %} · есть вредоносный индикатор{% endif %}</div>
-  </td>
-  <td class="cell-status">{{ ui.status(c.status) }}</td>
-  <td class="r num"><b>{{ c.signal_count }}</b>{% if c.growth_24h %}<div class="sub">+{{ c.growth_24h }} за 24 ч</div>{% endif %}</td>
-  <td class="r num">{{ c.reporter_count }}</td>
-  <td class="r num">{{ c.share_c|pct }}</td>
-  <td class="nowrap">{{ ui.langs(c.langs) }}</td>
-  <td>{{ ui.sources(c.sources) }}</td>
-  <td class="nowrap" title="{{ c.last_signal_at|dt }}">{{ c.last_signal_at|ago }}</td>
-  <td class="cell-verdict">{{ ui.verdict(c.verdict) }}</td>
-</tr>
+{% set br = c.brands|loads([]) %}
+<a class="crow" href="/panel/c/{{ c.id }}">
+  <span class="dot st-{{ c.status }}" aria-hidden="true"></span>
+  <span style="min-width:0">
+    <span class="t" style="display:block">{{ t(lang, 'scheme', c.scheme or 'other') }}</span>
+    <span class="s">
+      <span>{{ S.get('st_' ~ c.status, c.status) }} · {{ c.last_signal_at|ago(lang) }}</span>
+      {% if br %}<span>· {{ br[:2]|map('brand')|join(', ') }}</span>{% endif %}
+      {{ ui.src_badges(c.sources) }}
+      {% if sess %}{{ ui.verdict(c.verdict) }}<span class="faint">#{{ c.id }}</span>{% endif %}
+    </span>
+  </span>
+  <span class="r">
+    <span class="n" style="display:block">{{ c.signal_count|nf }}</span>
+    {% if c.growth_24h %}<span class="d">{{ S.per_day|replace('{n}', c.growth_24h|string) }}</span>{% endif %}
+  </span>
+</a>
 {% else %}
-<tr><td colspan="9"><div class="empty"><div class="t-head">Кампаний не найдено</div>Кампания появляется, когда за 72 часа набирается 5 похожих сигналов уровня B или C. Измените фильтры или подождите новых сигналов.</div></td></tr>
+<div class="empty">{{ S.campaigns_empty }}</div>
 {% endfor %}

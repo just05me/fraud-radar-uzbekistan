@@ -17,7 +17,7 @@ from app.config import settings
 from app.core.texts import t
 from app.core.types import AGE_GROUPS, REGIONS, AnalysisResult, SignalInput
 from app.state import state
-from app.web.common import check_init_data, client_ip, templates
+from app.web.common import check_init_data, client_ip, get_lang, page, read_session, shell_texts
 
 router = APIRouter()
 WEB_KEYS = ("title", "subtitle", "placeholder", "attach", "file_hint", "check", "checking", "privacy", "again", "panel", "opendata",
@@ -47,8 +47,9 @@ def citizen_view(res: AnalysisResult, lang: str) -> dict:
     """What a citizen sees: level, scheme, reasons, advice. Never the risk number or full indicators."""
     uz = lang == "uz"
     out = {"status": res.status, "error": res.error, "level": res.level, "title": t(lang, "level", res.level),
-           "short": t(lang, "level_short", res.level), "scheme": None, "scheme_name": None, "reasons": [],
-           "advice": None, "campaign": None, "extracted": None, "apk": None, "message": None}
+           "short": t(lang, "level_short", res.level), "verdict": t(lang, "shell", "v_" + (res.level or "N")),
+           "scheme": None, "scheme_name": None, "reasons": [], "advice": None, "campaign": None, "reported": None,
+           "extracted": None, "apk": None, "message": None}
     if res.status == "failed":
         key = {"extract_unavailable": "forward_text", "unsupported": "unsupported"}.get(res.error or "", "failed")
         out["message"] = t(lang, "ui", key)
@@ -60,6 +61,7 @@ def citizen_view(res: AnalysisResult, lang: str) -> dict:
                    reasons=[r.text_uz if uz else r.text_ru for r in res.reasons], advice=t(lang, "advice", res.scheme))
         if res.campaign_hint and res.campaign_hint.get("reporters", 0) > 1:
             out["campaign"] = t(lang, "ui", "campaign_hint", n=res.campaign_hint["reporters"], days=res.campaign_hint["days"])
+            out["reported"] = res.campaign_hint["reporters"]
     else:
         out.update(reasons=[t(lang, "checked", "items")], advice=t(lang, "checked", "disclaimer"))
     if res.raw_type in ("image", "audio") and res.extracted_text:
@@ -70,16 +72,23 @@ def citizen_view(res: AnalysisResult, lang: str) -> dict:
 
 
 @router.api_route("/", methods=["GET", "HEAD"], response_class=HTMLResponse)
-async def index(request: Request, lang: str | None = None):
-    lang = ui_lang(request, lang)
+async def index(request: Request):
+    lang = get_lang(request)
+    S = shell_texts(lang)
     bot_url = f"https://t.me/{state.bot_username}" if state.bot_username else None
     W = {k: t(lang, "web", k) for k in WEB_KEYS}
     ui = {k: t(lang, "ui", k) for k in UI_KEYS}
-    i18n = {**W, **ui, "lang": lang, "bot_url": bot_url,
+    i18n = {**W, **ui, "lang": lang, "bot_url": bot_url, "again": S["again"], "profile": S["profile"], "reported": S["reported"],
             "ages": [[a, t(lang, "age", a)] for a in AGE_GROUPS],
             "genders": [[g, t(lang, "gender", g)] for g in ("male", "female")],
             "regions": [[r, t(lang, "region", r)] for r in REGIONS]}
-    return templates.TemplateResponse(request, "check.html", {"lang": lang, "bot_url": bot_url, "W": W, "i18n": i18n})
+    return await page(request, "check.html", read_session(request), nav="check", W=W, i18n=i18n)
+
+
+@router.get("/more", response_class=HTMLResponse)
+async def more(request: Request):
+    """Phone «More» tab: theme, language, sign-in; for analysts also metrics and the log."""
+    return await page(request, "more.html", read_session(request), nav="more")
 
 
 @router.post("/api/check")

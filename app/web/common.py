@@ -14,12 +14,19 @@ from fastapi.templating import Jinja2Templates
 from itsdangerous import BadSignature, SignatureExpired, URLSafeTimedSerializer
 
 from app.config import ROOT, settings
-from app.core.texts import t
+from app.core.texts import t, texts
 from app.core.types import AGE_GROUPS, FRAUD_SCHEMES, REGIONS, SCHEMES
 
 TZ = timezone(timedelta(hours=5))  # Asia/Tashkent
 COOKIE = "fr_panel"
+LANG_COOKIE = "fr_lang"
 SESSION_AGE = 12 * 3600
+BRAND_NAME = {"payme": "Payme", "click": "Click", "uzum": "Uzum", "humo": "Humo", "uzcard": "Uzcard", "paynet": "Paynet",
+              "kapitalbank": "Kapitalbank", "xalqbank": "Xalq banki", "agrobank": "Agrobank", "ipotekabank": "Ipoteka-bank",
+              "hamkorbank": "Hamkorbank", "aloqabank": "Aloqabank", "tbcbank": "TBC Bank", "anorbank": "Anorbank",
+              "asakabank": "Asakabank", "nbu": "NBU", "davrbank": "Davr Bank", "cbu": "CBU", "soliq": "Soliq", "mygov": "my.gov.uz",
+              "iiv": "IIV", "olx": "OLX", "telegram": "Telegram", "beeline": "Beeline", "ucell": "Ucell", "uzmobile": "Uzmobile",
+              "mobiuz": "Mobiuz"}
 _ser = URLSafeTimedSerializer(settings.session_secret, salt="panel")
 
 templates = Jinja2Templates(directory=str(ROOT / "app" / "web" / "templates"))
@@ -42,19 +49,23 @@ def dt(ts, fmt: str = "%d.%m.%Y %H:%M") -> str:
     return datetime.fromtimestamp(int(ts), TZ).strftime(fmt)
 
 
-def ago(ts) -> str:
+def ago(ts, lang: str = "ru") -> str:
     if not ts:
         return "-"
     s = int(time.time() - int(ts))
     if s < 60:
-        return "только что"
+        return t(lang, "shell", "ago_now")
     if s < 3600:
-        return f"{s // 60} мин назад"
+        return t(lang, "shell", "ago_min", n=s // 60)
     if s < 86400:
-        return f"{s // 3600} ч назад"
+        return t(lang, "shell", "ago_h", n=s // 3600)
     if s < 86400 * 60:
-        return f"{s // 86400} дн назад"
+        return t(lang, "shell", "ago_d", n=s // 86400)
     return dt(ts, "%d.%m.%Y")
+
+
+def brand(key: str) -> str:
+    return BRAND_NAME.get(key, (key or "").capitalize())
 
 
 def loads(v, default=None):
@@ -72,7 +83,14 @@ def pct(x) -> str:
     return f"{round((x or 0) * 100)}%"
 
 
-templates.env.filters.update(dt=dt, ago=ago, loads=loads, pct=pct)
+def nf(n) -> str:
+    try:
+        return f"{int(n):,}".replace(",", "\u202f")
+    except (TypeError, ValueError):
+        return str(n)
+
+
+templates.env.filters.update(dt=dt, ago=ago, loads=loads, pct=pct, brand=brand, nf=nf)
 templates.env.globals.update(
     t=t, SCHEMES=SCHEMES, FRAUD_SCHEMES=FRAUD_SCHEMES, REGIONS=REGIONS, AGE_GROUPS=AGE_GROUPS,
     LANG_LABEL=LANG_LABEL, STATUS_LABEL=STATUS_LABEL, VERDICT_LABEL=VERDICT_LABEL, SOURCE_LABEL=SOURCE_LABEL,
@@ -109,14 +127,52 @@ def require_user(request: Request) -> dict:
     return sess
 
 
+def opt_user(request: Request) -> dict | None:
+    """Shared screens: anyone may open them; an analyst session adds the analyst-only parts."""
+    return read_session(request)
+
+
+# ---------------- language and the shared shell
+def get_lang(request: Request) -> str:
+    q = request.query_params.get("lang")
+    if q in ("ru", "uz"):
+        return q
+    c = request.cookies.get(LANG_COOKIE)
+    if c in ("ru", "uz"):
+        return c
+    return "uz" if "uz" in request.headers.get("accept-language", "").lower()[:12] else "ru"
+
+
+def shell_texts(lang: str) -> dict:
+    out = dict(texts("ru").get("shell", {}))
+    if lang != "ru":
+        out.update(texts(lang).get("shell", {}))
+    return out
+
+
+async def page(request: Request, name: str, sess: dict | None, nav: str = "", status_code: int = 200, **ctx):
+    """Every screen renders through the same shell: sidebar on desktop and tablet, tab bar on phones."""
+    from app.state import state  # late import: state imports the web layer indirectly
+    lang = get_lang(request)
+    nq = await state.repo.val("SELECT COUNT(*) FROM warning WHERE state='queued'", (), 0) if sess else 0
+    bot_url = f"https://t.me/{state.bot_username}" if state.bot_username else None
+    resp = templates.TemplateResponse(request, name, {"sess": sess, "nav": nav, "nq": nq, "lang": lang, "S": shell_texts(lang),
+                                                      "bot_url": bot_url, **ctx}, status_code=status_code)
+    if request.query_params.get("lang") in ("ru", "uz"):
+        resp.set_cookie(LANG_COOKIE, lang, max_age=365 * 86400, samesite="lax", secure=bool(settings.domain))
+    return resp
+
+
 def check_csrf(request: Request, sess: dict, form_token: str | None) -> None:
     token = form_token or request.headers.get("X-CSRF-Token", "")
     if not token or not hmac.compare_digest(token, sess.get("csrf", "")):
         raise HTTPException(status_code=403, detail="csrf")
 
 
-def brand_scope(sess: dict) -> list[str] | None:
-    """Banks see only campaigns mentioning their brands; operator/CBU/MVD see all."""
+def brand_scope(sess: dict | None) -> list[str] | None:
+    """Banks see only campaigns mentioning their brands; operator/CBU/MVD and the public see all (public: de-identified)."""
+    if not sess:
+        return None
     return sess.get("brands") or [] if sess.get("kind") == "bank" else None
 
 

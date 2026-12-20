@@ -1,147 +1,177 @@
 {% extends "base.html" %}
-{% block title %}Кампания #{{ c.id }}{% endblock %}
+{% block title %}{{ scheme_name }}{% endblock %}
 {% block head %}
 <script src="/static/vendor/chart.umd.min.js" defer></script>
-<script src="/static/vendor/cytoscape.min.js" defer></script>
+{% if sess %}<script src="/static/vendor/cytoscape.min.js" defer></script>{% endif %}
 {% endblock %}
 {% block topbar %}
-<div class="crumbs">
-  <a class="back" href="/panel">{{ ui.icon('back') }}Кампании</a>
-  <h1 class="t-large">#{{ c.id }} · {{ scheme_ru(c.scheme) }}</h1>
-  <div class="btn-row" style="gap:6px">{{ ui.status(c.status) }} {{ ui.verdict(c.verdict) }} {{ ui.sources(c.sources) }}</div>
+<div class="head">
+  <a class="back" href="/panel">{{ ui.icon('back') }}{{ S.nav_campaigns }}</a>
+  <h1 class="t-large">{{ scheme_name }}</h1>
+  <div class="row">{{ ui.status(c.status) }}{{ ui.src_badges(c.sources) }}{% if sess %}{{ ui.verdict(c.verdict) }}<span class="faint num">#{{ c.id }}</span>{% endif %}</div>
 </div>
-<div class="spacer"></div>
+{% if sess %}
+<span class="spacer"></span>
 <div class="btn-row">
-  <a class="btn" href="/panel/c/{{ c.id }}/export.csv">{{ ui.icon('download') }}CSV</a>
-  <a class="btn" href="/panel/c/{{ c.id }}/export.json">{{ ui.icon('download') }}JSON</a>
+  <a class="btn btn-sm" href="/panel/c/{{ c.id }}/export.csv" title="Индикаторы для блокировки">{{ ui.icon('download') }}CSV</a>
+  <a class="btn btn-sm" href="/panel/c/{{ c.id }}/export.json">{{ ui.icon('download') }}JSON</a>
 </div>
+{% endif %}
 {% endblock %}
 {% block content %}
-{% set dec_share = (c.share_c or 0) >= WARN_RULE.share %}
-{% set dec_rep = (people or 0) >= WARN_RULE.reporters %}
-<div class="tiles">
-  <div class="tile tile-key"><div class="k">Сигналов</div><div class="v">{{ c.signal_count }}</div><div class="s">+{{ c.growth_24h or 0 }} за 24 ч</div></div>
-  <div class="tile"><div class="k">Разных заявителей</div><div class="v">{{ c.reporter_count }}</div><div class="s">канал или датасет считается одним</div></div>
-  <div class="tile"><div class="k">Доля уровня C</div><div class="v">{{ c.share_c|pct }}</div><div class="s">порог авто-предупреждения {{ WARN_RULE.share|pct }}</div></div>
-  <div class="tile"><div class="k">Первый сигнал</div><div class="v" style="font-size:20px">{{ c.first_signal_at|dt('%d.%m %H:%M') }}</div><div class="s">последний {{ c.last_signal_at|ago }}</div></div>
-  <div class="tile"><div class="k">Обнаружена через</div><div class="v" style="font-size:20px">{% if c.created_after_hours is not none %}{{ '%.1f'|format(c.created_after_hours) }} ч{% else %}-{% endif %}</div><div class="s">{% if c.created_at_signal %}на {{ c.created_at_signal }}-м сигнале{% else %}от первого сигнала{% endif %}</div></div>
+<div class="stats">
+  <div class="stat key"><div class="v">{{ c.signal_count|nf }}</div><div class="k">{{ S.col_msgs }}</div></div>
+  {% if c.growth_24h %}<div class="stat"><div class="v">+{{ c.growth_24h }}</div><div class="k">{{ S.hours|replace('{n}', '24') }}</div></div>{% endif %}
+  <div class="stat"><div class="v">{{ c.first_signal_at|dt('%d.%m') }}</div><div class="k">{{ S.started }}</div></div>
+  {% if sess %}
+  <div class="stat"><div class="v">{{ people or 0 }}</div><div class="k">граждан</div></div>
+  <div class="stat"><div class="v">{{ c.share_c|pct }}</div><div class="k">уровень C</div></div>
+  {% endif %}
 </div>
 
-<div class="grid-2">
+{% if not sess %}
+{# ---------------- public card: what it is and what to do; no indicators, texts of citizens or decisions #}
+<div class="cols-2">
   <div class="stack">
+    <section class="todo"><b>{{ t(lang, 'ui', 'todo_label') }}</b>{{ advice }}</section>
+    {% if example %}
     <section class="card">
-      <div class="card-head"><h2 class="t-head">Динамика по дням</h2><span class="spacer"></span><span class="t-cap">все сигналы и уровень C</span></div>
-      <div class="chart-box"><canvas id="daily" aria-label="Сигналы кампании по дням"></canvas></div>
+      <div class="card-head"><h2 class="t-head">{{ S.example }}</h2></div>
+      <blockquote class="example">{{ example }}</blockquote>
+    </section>
+    {% endif %}
+  </div>
+  <div class="stack">
+    {% if br %}
+    <section class="card">
+      <div class="card-head"><h2 class="t-head">{{ S.on_behalf }}</h2></div>
+      <div class="chips">{% for b in br %}<span class="chip">{{ b|brand }}</span>{% endfor %}</div>
+    </section>
+    {% endif %}
+    {% if days > 1 %}
+    <section class="card">
+      <div class="card-head"><h2 class="t-head">{{ S.by_day }}</h2></div>
+      <div class="chart-box sm"><canvas id="daily" data-simple="1" aria-label="{{ S.by_day }}"></canvas></div>
       <script type="application/json" id="daily-data">{{ chart|safe }}</script>
     </section>
+    {% endif %}
+  </div>
+</div>
 
+{% else %}
+{# ---------------- analyst card #}
+<div class="grid-2">
+  <div class="stack">
+    {% if days > 1 %}
     <section class="card">
-      <div class="card-head"><h2 class="t-head">Сигналы</h2><span class="spacer"></span><span class="t-cap">последние {{ sigs|length }}, персональные данные заявителей скрыты</span></div>
+      <div class="card-head"><h2 class="t-head">По дням</h2></div>
+      <div class="chart-box sm"><canvas id="daily" aria-label="Сигналы по дням"></canvas></div>
+      <script type="application/json" id="daily-data">{{ chart|safe }}</script>
+    </section>
+    {% endif %}
+    <section class="card">
+      <div class="card-head"><h2 class="t-head">Сигналы</h2><span class="spacer"></span><span class="t-cap num">{{ sigs|length }}</span></div>
       {% for s in sigs %}
       <div class="sig">
         <div>{{ ui.lvl(s.level) }}</div>
         <div style="min-width:0">
           <div class="txt">{{ s.text_masked or '(без текста)' }}</div>
-          {% set rs = s.reasons|loads([]) %}
-          {% if rs %}<div class="meta">{% for r in rs[:3] %}{% if r is mapping %}<span>{{ r.text_ru }}</span>{% if not loop.last %}·{% endif %}{% endif %}{% endfor %}</div>{% endif %}
-          <div class="meta">{{ ui.src(s.source) }}<span>{{ s.channel or '' }}</span><span>{{ LANG_LABEL.get(s.lang, s.lang) }}</span><span title="{{ s.ts|dt }}">{{ s.ts|dt('%d.%m.%Y %H:%M') }}</span><span class="faint">#{{ s.id }}</span></div>
+          <div class="meta">{{ ui.src(s.source) }}<span>{{ s.ts|dt('%d.%m %H:%M') }}</span><span>#{{ s.id }}</span></div>
         </div>
         <form method="post" action="/panel/s/{{ s.id }}/split">{{ ui.csrf() }}<input type="hidden" name="cid" value="{{ c.id }}">
-          <button class="btn btn-sm btn-plain" type="submit" title="Убрать сигнал из кампании; повторно он сюда не попадёт">Отделить</button>
+          <button class="btn btn-sm btn-plain" type="submit" title="Убрать сигнал из кампании; обратно он не попадёт">Отделить</button>
         </form>
       </div>
       {% else %}<div class="empty">Нет сигналов</div>{% endfor %}
     </section>
-
-    <section class="card">
-      <div class="card-head"><h2 class="t-head">Связи</h2><span class="spacer"></span><span class="t-cap">сигналы и общие реквизиты: домены, телефоны, карты, @handle, APK</span></div>
-      <div id="graph" data-src="/panel/c/{{ c.id }}/graph.json" role="img" aria-label="Граф связей сигналов и индикаторов"></div>
-    </section>
+    <details class="more">
+      <summary>{{ ui.icon('graph') }}Связи</summary>
+      <div class="inner"><div id="graph" data-src="/panel/c/{{ c.id }}/graph.json" role="img" aria-label="Граф связей сигналов и реквизитов"></div></div>
+    </details>
   </div>
 
   <div class="stack">
     <section class="card">
-      <div class="card-head"><h2 class="t-head">Решение аналитика</h2></div>
+      <div class="card-head"><h2 class="t-head">Решение</h2></div>
       <form method="post" action="/panel/c/{{ c.id }}/verdict" class="btn-row">{{ ui.csrf() }}
-        <button class="btn {% if c.verdict == 'real' %}btn-primary{% endif %}" name="verdict" value="real">Реальная</button>
-        <button class="btn {% if c.verdict == 'false' %}btn-primary{% endif %}" name="verdict" value="false">Ложная</button>
+        <button class="btn {% if c.verdict == 'real' %}btn-primary{% endif %}" name="verdict" value="real" title="Реквизиты станут подтверждёнными: новые сообщения с ними сразу получат уровень C">Реальная</button>
+        <button class="btn {% if c.verdict == 'false' %}btn-primary{% endif %}" name="verdict" value="false" title="Предупреждения по кампании отключатся">Ложная</button>
         {% if c.verdict != 'unchecked' %}<button class="btn btn-plain" name="verdict" value="unchecked">Снять</button>{% endif %}
       </form>
-      <p class="note" style="margin:10px 0 0">«Реальная» делает реквизиты кампании подтверждёнными: новые сообщения с ними сразу получают уровень C. «Ложная» отключает предупреждения по кампании.</p>
-      <div class="section-gap"></div>
-      <form method="post" action="/panel/c/{{ c.id }}/merge" class="btn-row">{{ ui.csrf() }}
-        <input class="input" name="other" placeholder="#номер кампании" aria-label="Номер кампании для объединения" style="width:150px" required>
-        <button class="btn" type="submit">Объединить</button>
-      </form>
+      <details class="inline" style="margin-top:12px"><summary>Объединить с другой</summary>
+        <form method="post" action="/panel/c/{{ c.id }}/merge" class="btn-row" style="margin-top:8px">{{ ui.csrf() }}
+          <input class="input" name="other" placeholder="#номер" aria-label="Номер кампании" style="width:120px" required>
+          <button class="btn" type="submit">Объединить</button>
+        </form>
+      </details>
     </section>
 
     <section class="card">
-      <div class="card-head"><h2 class="t-head">Предупреждение подписчикам</h2></div>
-      <ul class="checks">
-        <li><span class="{{ 'ok' if c.malicious else 'no' }}">{{ '✓' if c.malicious else '' }}</span>Вредоносный индикатор: домен-двойник, APK или ссылка из базы угроз</li>
-        <li><span class="{{ 'ok' if dec_share else 'no' }}">{{ '✓' if dec_share else '' }}</span>Доля уровня C не меньше {{ WARN_RULE.share|pct }} (сейчас {{ c.share_c|pct }})</li>
-        <li><span class="{{ 'ok' if dec_rep else 'no' }}">{{ '✓' if dec_rep else '' }}</span>Не меньше {{ WARN_RULE.reporters }} разных граждан (сейчас {{ people or 0 }}; синтетика, датасет и посты каналов не считаются)</li>
-      </ul>
-      <p class="note" style="margin:10px 0 12px">{% if decide == 'auto' %}Все условия выполнены: предупреждение уходит автоматически, аналитик может отозвать его.{% else %}Не все условия выполнены: предупреждение отправляется только после проверки аналитиком.{% endif %}</p>
-      {% if warning %}
-      <div class="callout" style="margin-bottom:12px"><b>Последнее: {{ WARN_LABEL.get(warning.state, warning.state) }}</b> · {{ warning.created_at|dt }}{% if warning.recipients %} · получателей {{ warning.recipients }}{% endif %}</div>
-      {% endif %}
+      <div class="card-head"><h2 class="t-head">Предупреждение</h2><span class="spacer"></span>
+        {% if warning %}<span class="badge w-{{ warning.state }}">{{ WARN_LABEL.get(warning.state, warning.state) }}</span>{% endif %}</div>
       {% if warning and warning.state == 'queued' %}
         <a class="btn btn-primary" href="/panel/queue">Открыть очередь {{ ui.icon('arrow') }}</a>
       {% elif c.verdict != 'false' %}
-        <form method="post" action="/panel/c/{{ c.id }}/warn">{{ ui.csrf() }}<button class="btn btn-primary" type="submit">{{ ui.icon('send') }}Подготовить предупреждение</button></form>
+        <form method="post" action="/panel/c/{{ c.id }}/warn">{{ ui.csrf() }}<button class="btn btn-primary" type="submit">{{ ui.icon('send') }}Подготовить</button></form>
       {% endif %}
+      {% set dec_share = (c.share_c or 0) >= WARN_RULE.share %}
+      {% set dec_rep = (people or 0) >= WARN_RULE.reporters %}
+      <details class="inline" style="margin-top:12px"><summary>Авто-рассылка: {{ 'да' if decide == 'auto' else 'нет' }}</summary>
+        <ul class="reasons" style="margin-top:8px;font-size:13px">
+          <li>{{ '✓' if c.malicious else '✗' }} вредоносный индикатор</li>
+          <li>{{ '✓' if dec_share else '✗' }} уровень C {{ c.share_c|pct }} из {{ WARN_RULE.share|pct }}</li>
+          <li>{{ '✓' if dec_rep else '✗' }} граждан {{ people or 0 }} из {{ WARN_RULE.reporters }}</li>
+        </ul>
+      </details>
     </section>
 
     <section class="card">
-      <div class="card-head"><h2 class="t-head">Индикаторы</h2><span class="spacer"></span><span class="t-cap">{{ inds|length }}</span></div>
-      {% if inds %}
-      <table class="table">
-        <thead><tr><th>Тип</th><th>Значение</th><th class="r">Сигн.</th></tr></thead>
-        <tbody>
-        {% for i in inds[:40] %}
-        <tr>
-          <td class="nowrap t-cap">{{ type_label.get(i.type, i.type) }}</td>
-          <td><span class="ind-val">{{ i.value }}</span>{% if i.in_feed %} <span class="badge mode-auto">в базе угроз</span>{% endif %}
-            <button class="btn btn-sm btn-plain copy" type="button" data-copy="{{ i.value }}" aria-label="Скопировать {{ i.value }}">{{ ui.icon('copy') }}</button></td>
-          <td class="r num">{{ i.n }}</td>
-        </tr>
-        {% endfor %}
-        </tbody>
-      </table>
-      {% if inds|length > 40 %}<p class="note">Ещё {{ inds|length - 40 }} - в выгрузке CSV/JSON.</p>{% endif %}
-      {% else %}<div class="empty" style="padding:16px">Кампания собрана по смыслу текста, общих реквизитов нет</div>{% endif %}
+      <div class="card-head"><h2 class="t-head">Индикаторы</h2><span class="spacer"></span><span class="t-cap num">{{ inds|length }}</span></div>
+      {% for i in inds[:30] %}
+      <div class="ind">
+        <div style="min-width:0"><div class="k">{{ type_label.get(i.type, i.type) }}</div><div class="v">{{ i.value }}</div></div>
+        {% if i.in_feed %}<span class="badge mode-auto">база угроз</span>{% else %}<span class="t-cap num">{{ i.n }}</span>{% endif %}
+        <button class="icon-btn" type="button" data-copy="{{ i.value }}" aria-label="Скопировать {{ i.value }}" title="Скопировать">{{ ui.icon('copy') }}</button>
+      </div>
+      {% else %}<div class="t-cap">Собрана по смыслу текста, общих реквизитов нет</div>{% endfor %}
+      {% if inds|length > 30 %}<p class="note">Ещё {{ inds|length - 30 }} - в CSV.</p>{% endif %}
     </section>
+
+    {% if br %}
+    <section class="card"><div class="chips">{% for b in br %}<span class="chip">{{ b|brand }}</span>{% endfor %}</div></section>
+    {% endif %}
 
     {% if contrib %}
-    <section class="card">
-      <div class="card-head"><h2 class="t-head">Почему высокий риск</h2><span class="spacer"></span><span class="t-cap">средний вклад признаков</span></div>
-      {% set top = (contrib|dictsort(by='value', reverse=true))[:6] %}
-      {% set mx = (top|map(attribute=1)|map('abs')|max) if top else 1 %}
-      <div class="bars">
-        {% for k, v in top %}{% if v > 0 %}
-        <div class="bar"><span>{{ FEATURE_LABEL.get(k, k) }}</span><span class="track"><span class="fill" style="width:{{ (v / (mx or 1) * 100)|round(1) }}%"></span></span><span class="n">{{ '%.2f'|format(v) }}</span></div>
-        {% endif %}{% endfor %}
+    <details class="more">
+      <summary>Почему высокий риск</summary>
+      <div class="inner">
+        {% set top = (contrib|dictsort(by='value', reverse=true))[:6] %}
+        {% set mx = (top|map(attribute=1)|map('abs')|max) if top else 1 %}
+        <div class="bars">{% for k, v in top %}{% if v > 0 %}
+          <div class="bar"><span>{{ FEATURE_LABEL.get(k, k) }}</span><span class="track"><span class="fill" style="width:{{ (v / (mx or 1) * 100)|round(1) }}%"></span></span><span class="n">{{ '%.2f'|format(v) }}</span></div>
+        {% endif %}{% endfor %}</div>
       </div>
-    </section>
+    </details>
     {% endif %}
 
     {% if demo.reporters %}
-    <section class="card">
-      <div class="card-head"><h2 class="t-head">Кто сообщает</h2><span class="spacer"></span><span class="t-cap">{{ demo.reporters }} заявителей с анкетой</span></div>
-      {% for title, key, sect in [('Возраст', 'age', 'age'), ('Пол', 'gender', 'gender'), ('Регион', 'region', 'region')] %}
-        {% set cnt = demo[key] %}
-        {% if cnt %}
-        <div class="t-label" style="margin:10px 0 6px">{{ title }}</div>
-        {% set total = cnt.values()|sum %}
-        <div class="bars">{% for k, v in cnt.most_common(6) %}
-          <div class="bar"><span>{{ t('ru', sect, k) }}</span><span class="track"><span class="fill" style="width:{{ (v / total * 100)|round(1) }}%"></span></span><span class="n">{{ v }}</span></div>
-        {% endfor %}</div>
-        {% endif %}
-      {% endfor %}
-      <p class="note" style="margin-top:10px">Анкета необязательная и хранится отдельно от текста сообщений.</p>
-    </section>
+    <details class="more">
+      <summary>{{ ui.icon('people') }}Кто сообщает · {{ demo.reporters }}</summary>
+      <div class="inner">
+        {% for title, key, sect in [('Возраст', 'age', 'age'), ('Пол', 'gender', 'gender'), ('Регион', 'region', 'region')] %}
+          {% set cnt = demo[key] %}
+          {% if cnt %}
+          <div class="t-label" style="margin:10px 0 6px">{{ title }}</div>
+          {% set total = cnt.values()|sum %}
+          <div class="bars">{% for k, v in cnt.most_common(6) %}
+            <div class="bar"><span>{{ t('ru', sect, k) }}</span><span class="track"><span class="fill" style="width:{{ (v / total * 100)|round(1) }}%"></span></span><span class="n">{{ v }}</span></div>
+          {% endfor %}</div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </details>
     {% endif %}
   </div>
 </div>
+{% endif %}
 {% endblock %}

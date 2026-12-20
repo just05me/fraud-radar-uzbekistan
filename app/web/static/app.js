@@ -12,6 +12,39 @@
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  // ---------------- theme: auto (system or Telegram) / light / dark, remembered on this device
+  const root = document.documentElement;
+  const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+                  set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* private mode */ } } };
+  try { // inside Telegram, «auto» follows the Telegram theme instead of the system one
+    const tp = JSON.parse(new URLSearchParams(location.hash.slice(1)).get("tgWebAppThemeParams") || "null");
+    const hex = (tp?.bg_color || "").replace("#", "");
+    if (hex.length === 6) {
+      const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+      sessionStorage.setItem("fr_tg_theme", 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.5 ? "dark" : "light");
+    }
+  } catch { /* not in Telegram */ }
+  const applyTheme = () => {
+    const t = store.get("fr_theme") || sessionStorage.getItem("fr_tg_theme");
+    if (t === "light" || t === "dark") root.dataset.theme = t; else delete root.dataset.theme;
+    const cur = store.get("fr_theme") || "auto";
+    document.querySelectorAll("[data-theme-set]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeSet === cur)));
+  };
+  applyTheme();
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-theme-set]");
+    if (!b) return;
+    store.set("fr_theme", b.dataset.themeSet === "auto" ? null : b.dataset.themeSet);
+    applyTheme();
+  });
+
+  // ---------------- sidebar: hide / show on desktop and tablet, remembered
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest("[data-sidebar]")) return;
+    const off = root.classList.toggle("sb-off");
+    store.set("fr_sb", off ? "0" : null);
+  });
+
   // toast: enters from the bottom and leaves the same way
   const toastEl = document.getElementById("toast");
   let toastTimer;
@@ -57,7 +90,7 @@
     const form = e.detail.elt?.closest?.("form[data-sync-url]");
     if (!form) return;
     const p = new URLSearchParams(new FormData(form));
-    for (const [k, v] of [...p]) if (!v || (k === "sort" && v === "last")) p.delete(k);
+    for (const [k, v] of [...p]) if (!v || (k === "sort" && v === "last") || (k === "status" && v === "live")) p.delete(k);
     history.replaceState(null, "", form.dataset.syncUrl + (p.toString() ? "?" + p : ""));
   });
 
@@ -85,13 +118,15 @@
     const labels = d.labels.map((s) => s.slice(8, 10) + "." + s.slice(5, 7));
     const rest = d.all.map((v, i) => Math.max(0, v - (d.c[i] || 0)));
     const base = chartBase();
+    const simple = daily.dataset.simple === "1";
     base.scales.x.stacked = true; base.scales.y.stacked = true;
+    base.plugins.legend.display = !simple;
     new Chart(daily, {
       type: "bar",
-      data: { labels, datasets: [
-        { label: "Уровень C", data: d.c, backgroundColor: css("--C"), borderRadius: 4, maxBarThickness: 28 },
-        { label: "Остальные", data: rest, backgroundColor: alpha(css("--accent") || "#0A84FF", 0.35), borderRadius: 4, maxBarThickness: 28 },
-      ] },
+      data: { labels, datasets: simple
+        ? [{ label: "", data: d.all, backgroundColor: css("--accent"), borderRadius: 4, maxBarThickness: 28 }]
+        : [{ label: "Уровень C", data: d.c, backgroundColor: css("--C"), borderRadius: 4, maxBarThickness: 28 },
+           { label: "Остальные", data: rest, backgroundColor: alpha(css("--accent") || "#0A84FF", 0.35), borderRadius: 4, maxBarThickness: 28 }] },
       options: base,
     });
   }
@@ -110,7 +145,10 @@
 
   // ---------------- graph of signals and shared indicators
   const graphEl = document.getElementById("graph");
-  if (graphEl && window.cytoscape) {
+  const graphBox = graphEl?.closest("details");
+  const drawGraph = () => {
+    if (!graphEl || !window.cytoscape || graphEl.dataset.drawn) return;
+    graphEl.dataset.drawn = "1";
     fetch(graphEl.dataset.src, { credentials: "same-origin" }).then((r) => r.json()).then(({ elements }) => {
       if (!elements.length) { graphEl.innerHTML = '<div class="empty">Нет данных для графа</div>'; return; }
       const lv = { A: css("--A"), B: css("--B"), C: css("--C"), N: css("--N") };
@@ -131,5 +169,8 @@
       cy.on("tap", "node[kind = 'signal']", (e) => toast(`Сигнал ${e.target.data("label")} · уровень ${e.target.data("level")}`));
       cy.on("tap", "node[kind != 'signal']", (e) => toast(e.target.data("label")));
     }).catch(() => { graphEl.innerHTML = '<div class="empty">Граф не загрузился</div>'; });
-  }
+  };
+  // the graph is secondary: it loads only when its section is opened
+  if (graphBox) graphBox.addEventListener("toggle", () => { if (graphBox.open) drawGraph(); });
+  else if (graphEl) addEventListener("load", drawGraph);
 })();

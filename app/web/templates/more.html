@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ S.nav_more }}{% endblock %}
+{% block topbar %}<div class="head"><h1 class="t-large">{{ S.nav_more }}</h1></div>{% endblock %}
+{% block content %}
+<div class="settings">
+  <section class="card"><div class="set-row"><span class="t-head">{{ S.theme }}</span>{{ ui.theme_seg() }}</div></section>
+  <section class="card"><div class="set-row"><span class="t-head">{{ S.language }}</span>{{ ui.lang_seg() }}</div></section>
+  <section class="card links">
+    {% if sess %}
+    <a href="/panel/metrics">{{ ui.icon('chart') }}{{ S.nav_metrics }}<span class="arrow">{{ ui.icon('chev') }}</span></a>
+    <a href="/panel/log">{{ ui.icon('clock') }}{{ S.nav_log }}<span class="arrow">{{ ui.icon('chev') }}</span></a>
+    {% endif %}
+    {% if bot_url %}<a href="{{ bot_url }}" rel="noopener">{{ ui.icon('telegram') }}{{ S.bot }}<span class="arrow">{{ ui.icon('chev') }}</span></a>{% endif %}
+    {% if sess and bot_url %}<form method="post" action="/panel/bot-link">{{ ui.csrf() }}<button class="set-row" type="submit" style="border:0;background:none;width:100%;text-align:left;cursor:pointer;color:inherit;font:inherit">{{ ui.icon('telegram') }}{{ S.bot_login }}<span class="arrow">{{ ui.icon('chev') }}</span></button></form>{% endif %}
+    <a href="/opendata/aggregates.csv">{{ ui.icon('table') }}{{ S.opendata }}<span class="arrow">{{ ui.icon('download') }}</span></a>
+    {% if sess %}
+    <a href="/panel/logout">{{ ui.icon('out') }}{{ S.logout }} · {{ sess.u }}</a>
+    {% else %}
+    <a href="/panel/login">{{ ui.icon('person') }}{{ S.login }}<span class="arrow">{{ ui.icon('chev') }}</span></a>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -1,41 +1,63 @@
 {% import "_ui.html" as ui with context %}<!doctype html>
-<html lang="ru">
+<html lang="{{ lang }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="csrf" content="{{ sess.csrf }}">
-<meta name="robots" content="noindex">
-<title>{% block title %}Панель{% endblock %} - Fraud Radar</title>
+{% if sess %}<meta name="csrf" content="{{ sess.csrf }}">{% endif %}
+{% block meta %}<meta name="robots" content="noindex">{% endblock %}
+<title>{% block title %}Fraud Radar{% endblock %} · Fraud Radar</title>
 <link rel="icon" type="image/svg+xml" href="/static/logo.svg">
-<link rel="stylesheet" href="/static/app.css?v=4">
+<link rel="stylesheet" href="/static/app.css?v=7">
+<script>(()=>{try{const d=document.documentElement,t=localStorage.getItem("fr_theme")||sessionStorage.getItem("fr_tg_theme");if(t==="light"||t==="dark")d.dataset.theme=t;if(localStorage.getItem("fr_sb")==="0")d.classList.add("sb-off")}catch(e){}})()</script>
 <script src="/static/vendor/htmx.min.js" defer></script>
 {% block head %}{% endblock %}
 </head>
 <body>
 <div class="app">
-  <aside class="sidebar">
-    <a class="brand" href="/panel">{{ ui.logo() }}<span>Fraud Radar</span></a>
-    <nav class="nav" aria-label="Разделы">
-      <a href="/panel" {% if nav == 'campaigns' %}aria-current="page"{% endif %}>{{ ui.icon('stack') }}Кампании</a>
-      <a href="/panel/queue" {% if nav == 'queue' %}aria-current="page"{% endif %}>{{ ui.icon('bell') }}Предупреждения{% if nq %}<span class="count num">{{ nq }}</span>{% endif %}</a>
-      <a href="/panel/regions" {% if nav == 'regions' %}aria-current="page"{% endif %}>{{ ui.icon('map') }}Регионы</a>
-      <a href="/panel/metrics" {% if nav == 'metrics' %}aria-current="page"{% endif %}>{{ ui.icon('chart') }}Метрики</a>
-      <a href="/panel/log" {% if nav == 'log' %}aria-current="page"{% endif %}>{{ ui.icon('clock') }}Журнал</a>
+  <aside class="sidebar" id="sidebar">
+    <div class="side-top">
+      <a class="brand" href="/">{{ ui.logo() }}<span>Fraud Radar</span></a>
+      <button class="icon-btn" type="button" data-sidebar aria-controls="sidebar" aria-label="{{ S.menu }}" title="{{ S.menu }}">{{ ui.icon('sidebar') }}</button>
+    </div>
+    <nav class="nav" aria-label="{{ S.menu }}">
+      {{ ui.navlink('check', '/', 'shield', S.nav_check) }}
+      {{ ui.navlink('campaigns', '/panel', 'stack', S.nav_campaigns) }}
+      {% if sess %}{{ ui.navlink('queue', '/panel/queue', 'bell', S.nav_queue, nq) }}{% endif %}
+      {{ ui.navlink('regions', '/panel/regions', 'map', S.nav_regions) }}
+      {{ ui.navlink('metrics', '/panel/metrics', 'chart', S.nav_metrics) }}
+      {% if sess %}{{ ui.navlink('log', '/panel/log', 'clock', S.nav_log) }}{% endif %}
     </nav>
-    <div class="sidebar-foot">
-      <b>{{ sess.org_name }}</b>
-      <span>{{ sess.u }}{% if sess.kind == 'bank' %} · видит только свои бренды{% endif %}</span>
-      <a href="/panel/logout">Выйти</a>
+    <div class="side-foot">
+      {{ ui.theme_seg() }}
+      {{ ui.lang_seg() }}
+      {% if sess %}
+      <div class="who">{{ ui.icon('person') }}<span>{{ sess.u }}{% if sess.kind == 'bank' %} · {{ sess.org_name }}{% endif %}</span>
+        <a class="icon-btn" href="/panel/logout" aria-label="{{ S.logout }}" title="{{ S.logout }}">{{ ui.icon('out') }}</a></div>
+      {% else %}
+      <a class="side-login" href="/panel/login">{{ ui.icon('person') }}{{ S.login }}</a>
+      {% endif %}
     </div>
   </aside>
   <main class="main">
-    <header class="topbar">{% block topbar %}{% endblock %}</header>
+    <header class="topbar">
+      <button class="icon-btn sb-open" type="button" data-sidebar aria-controls="sidebar" aria-label="{{ S.menu }}" title="{{ S.menu }}">{{ ui.icon('sidebar') }}</button>
+      {% block topbar %}{% endblock %}
+    </header>
     <div class="content">{% block content %}{% endblock %}</div>
   </main>
 </div>
+<nav class="tabbar" aria-label="{{ S.menu }}">
+  {{ ui.navlink('check', '/', 'shield', S.nav_check) }}
+  {{ ui.navlink('campaigns', '/panel', 'stack', S.nav_campaigns) }}
+  {% if sess %}{{ ui.navlink('queue', '/panel/queue', 'bell', S.nav_queue, nq) }}{% endif %}
+  {{ ui.navlink('regions', '/panel/regions', 'map', S.nav_regions) }}
+  {% if not sess %}{{ ui.navlink('metrics', '/panel/metrics', 'chart', S.nav_metrics) }}{% endif %}
+  {% set more_on = nav == 'more' or (sess and nav in ('metrics', 'log')) %}
+  <a href="/more" {% if more_on %}aria-current="page"{% endif %}>{{ ui.icon('more') }}<span>{{ S.nav_more }}</span></a>
+</nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="/static/app.js?v=4" defer></script>
+<script src="/static/app.js?v=6" defer></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

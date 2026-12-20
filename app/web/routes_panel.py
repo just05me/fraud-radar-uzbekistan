@@ -12,18 +12,15 @@ from fastapi import APIRouter, Depends, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, ORJSONResponse, RedirectResponse, Response
 
 from app.config import ARTIFACTS, DATA, settings
+from app.core.texts import t
 from app.core.types import FRAUD_SCHEMES
 from app.state import state
-from app.web.common import (COOKIE, SESSION_AGE, TYPE_LABEL, brand_scope, check_csrf, loads, make_session, read_session,
-                            require_user, templates)
+from app.warnings.service import sanitize
+from app.web.common import (COOKIE, SESSION_AGE, TYPE_LABEL, brand_scope, check_csrf, get_lang, loads, make_session, opt_user,
+                            page, read_session, require_user, shell_texts, templates)
 
 router = APIRouter(prefix="/panel")
 EXPORT_TYPES = ("phone", "card", "domain", "url", "handle", "apk_hash")
-
-
-async def page(request: Request, name: str, sess: dict, **ctx) -> HTMLResponse:
-    nq = await state.repo.val("SELECT COUNT(*) FROM warning WHERE state='queued'", (), 0)
-    return templates.TemplateResponse(request, name, {"sess": sess, "nav": ctx.pop("nav", ""), "nq": nq, **ctx})
 
 
 async def campaign_or_404(cid: int, sess: dict):
@@ -66,43 +63,65 @@ async def logout():
     return resp
 
 
+@router.post("/bot-link")
+async def bot_link(request: Request, csrf: str = Form(""), sess: dict = Depends(require_user)):
+    """One-time Telegram bot sign-in link from the website (10 minutes, single use)."""
+    check_csrf(request, sess, csrf)
+    username = state.bot_username
+    if not username:
+        raise HTTPException(status_code=503, detail="bot disabled")
+    token = await state.repo.create_login_link(sess["u"], ttl=600)
+    await state.repo.log(sess["u"], "login_link", "user", None, {"ttl": 600}, sess.get("org"))
+    return RedirectResponse(f"https://t.me/{username}?start=link_{token}", status_code=303)
+
+
 # ---------------- campaigns
 async def _rows(sess, scheme, status, verdict, source, sort, q):
-    return await state.repo.list_campaigns(scheme or None, status or None, verdict or None, source or None, sort or "last",
-                                           q or None, 300, brand_scope(sess))
+    status = status or "live"
+    if not sess:  # the public list: status only, no search by indicator
+        scheme = verdict = source = q = ""
+    return await state.repo.list_campaigns(scheme or None, None if status == "all" else status, verdict or None, source or None,
+                                           sort or "last", q or None, 300, brand_scope(sess))
 
 
 @router.get("", response_class=HTMLResponse)
-async def campaigns(request: Request, sess: dict = Depends(require_user), scheme: str = "", status: str = "",
+async def campaigns(request: Request, sess: dict | None = Depends(opt_user), scheme: str = "", status: str = "live",
                     verdict: str = "", source: str = "", sort: str = "last", q: str = ""):
     rows = await _rows(sess, scheme, status, verdict, source, sort, q)
-    counts = await state.repo.counts()
-    queued = await state.repo.val("SELECT COUNT(*) FROM warning WHERE state='queued'", (), 0)
-    f = {"scheme": scheme, "status": status, "verdict": verdict, "source": source, "sort": sort, "q": q}
-    return await page(request, "campaigns.html", sess, nav="campaigns", rows=rows, counts=counts, queued=queued, f=f)
+    f = {"scheme": scheme, "status": status or "live", "verdict": verdict, "source": source, "sort": sort, "q": q}
+    return await page(request, "campaigns.html", sess, nav="campaigns", rows=rows, f=f)
 
 
 @router.get("/rows", response_class=HTMLResponse)
-async def campaign_rows(request: Request, sess: dict = Depends(require_user), scheme: str = "", status: str = "",
+async def campaign_rows(request: Request, sess: dict | None = Depends(opt_user), scheme: str = "", status: str = "live",
                         verdict: str = "", source: str = "", sort: str = "last", q: str = ""):
     rows = await _rows(sess, scheme, status, verdict, source, sort, q)
-    return templates.TemplateResponse(request, "_rows.html", {"rows": rows, "sess": sess})
+    lang = get_lang(request)
+    return templates.TemplateResponse(request, "_rows.html", {"rows": rows, "sess": sess, "lang": lang, "S": shell_texts(lang)})
 
 
 @router.get("/c/{cid}", response_class=HTMLResponse)
-async def campaign(request: Request, cid: int, sess: dict = Depends(require_user)):
+async def campaign(request: Request, cid: int, sess: dict | None = Depends(opt_user)):
     c = await campaign_or_404(cid, sess)
-    inds = await state.repo.campaign_indicators(cid)
-    sigs = await state.repo.campaign_signals(cid, 60)
     daily = await state.repo.campaign_daily(cid)
+    chart = {"labels": [d["d"] for d in daily], "all": [d["n"] for d in daily], "c": [d["c"] or 0 for d in daily]}
+    lang = get_lang(request)
+    ctx = {"c": c, "chart": orjson.dumps(chart).decode(), "days": len(daily), "br": loads(c["brands"], []),
+           "scheme_name": t(lang, "scheme", c["scheme"] or "other"), "advice": t(lang, "advice", c["scheme"] or "other")}
+    if not sess:
+        # public card: no indicators, signal texts, decisions or graph; one example with every number removed
+        sigs = await state.repo.campaign_signals(cid, 12)
+        ctx["example"] = next((sanitize(s["text_masked"], 280) for s in sigs if s["text_masked"]), None)
+        return await page(request, "campaign.html", None, nav="campaigns", **ctx)
+    inds = [i for i in await state.repo.campaign_indicators(cid) if i["type"] != "brand"]
+    sigs = await state.repo.campaign_signals(cid, 60)
     demo = await state.repo.campaign_demography(cid)
     contrib = await state.repo.campaign_contributions(cid)
     warning = await state.repo.last_warning(cid)
-    chart = {"labels": [d["d"] for d in daily], "all": [d["n"] for d in daily], "c": [d["c"] or 0 for d in daily]}
     decide = state.warnings.decide(state.engine.cstats.get(cid, dict(c)))
     people = state.engine.citizen_reporters(state.engine.cstats.get(cid, {}).get("root"))
-    return await page(request, "campaign.html", sess, nav="campaigns", c=c, inds=inds, sigs=sigs, chart=orjson.dumps(chart).decode(),
-                demo=demo, contrib=contrib, warning=warning, decide=decide, people=people, type_label=TYPE_LABEL)
+    return await page(request, "campaign.html", sess, nav="campaigns", inds=inds, sigs=sigs, demo=demo, contrib=contrib,
+                      warning=warning, decide=decide, people=people, type_label=TYPE_LABEL, **ctx)
 
 
 @router.get("/c/{cid}/export.{fmt}")
@@ -234,9 +253,15 @@ def _csv_notes(path) -> list[str]:
 
 
 @router.get("/regions", response_class=HTMLResponse)
-async def regions(request: Request, sess: dict = Depends(require_user)):
+async def regions(request: Request, sess: dict | None = Depends(opt_user)):
     od = DATA / "opendata"
-    base = _csv(od / "regions_baseline.csv")
+    base = []
+    for r in _csv(od / "regions_baseline.csv"):  # columns: region, total, art.168, online, share (headers are Russian)
+        v = list(r.values())
+        try:
+            base.append({"region": r["region"], "total": int(v[1]), "fraud": int(v[2]), "online": int(v[3]), "share": int(v[4])})
+        except (KeyError, IndexError, ValueError):
+            continue
     siat = _csv(od / "siat_901.csv")
     sig = {r["region"]: {"n": r["n"], "reporters": r["reporters"]} for r in await state.repo.region_signals()}
     return await page(request, "regions.html", sess, nav="regions", base=base, base_notes=_csv_notes(od / "regions_baseline.csv"),
@@ -245,7 +270,7 @@ async def regions(request: Request, sess: dict = Depends(require_user)):
 
 
 @router.get("/metrics", response_class=HTMLResponse)
-async def metrics(request: Request, sess: dict = Depends(require_user)):
+async def metrics(request: Request, sess: dict | None = Depends(opt_user)):
     p = ARTIFACTS / "metrics.json"
     m = json.loads(p.read_text()) if p.is_file() else None
     counts = await state.repo.counts()

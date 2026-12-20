@@ -35,10 +35,30 @@ def test_public_pages_and_check():
         assert c.post("/api/check", data={"text": "привет"}).json()["level"] == "N"
 
 
-def test_panel_requires_login_and_renders():
+def test_shared_screens_are_public_analyst_screens_are_not():
     with _client() as c:
-        r = c.get("/panel", follow_redirects=False)
-        assert r.status_code == 303 and r.headers["location"].endswith("/panel/login")
+        for path in ("/", "/?lang=uz", "/panel", "/panel/regions", "/panel/metrics", "/more", "/panel/rows?status=all"):
+            assert c.get(path).status_code == 200, path
+        for path in ("/panel/queue", "/panel/log"):
+            r = c.get(path, follow_redirects=False)
+            assert r.status_code == 303 and r.headers["location"].endswith("/panel/login"), path
+        assert "Предупреждения" not in c.get("/panel").text  # the analyst-only tab is hidden from the public
+
+
+def test_public_campaign_card_is_de_identified():
+    with _client() as c:
+        cid = _wave(c, "Srochno pozvonite +998 90 123 45 67, karta zablokirovana, nazovite kod iz SMS https://payme-uz.click", "pub")
+        assert cid
+        c.cookies.clear()
+        html = c.get(f"/panel/c/{cid}").text
+        assert "123 45 67" not in html and "+998" not in html  # every number is removed from the public example
+        assert "export.csv" not in html and "graph.json" not in html and "Отделить" not in html
+        for path in (f"/panel/c/{cid}/export.csv", f"/panel/c/{cid}/export.json", f"/panel/c/{cid}/graph.json"):
+            assert c.get(path, follow_redirects=False).status_code == 303, path
+
+
+def test_panel_login_and_analyst_screens_render():
+    with _client() as c:
 
         async def mk():
             org = await state.repo.ensure_org("Test org", "operator", [])

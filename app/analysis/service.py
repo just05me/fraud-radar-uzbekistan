@@ -12,7 +12,7 @@ from app.analysis import links as links_mod
 from app.analysis.features import base_flags, risk_features
 from app.analysis.feeds import feeds
 from app.analysis.risk import RiskModel
-from app.analysis.scheme import SchemeModel, best_fraud
+from app.analysis.scheme import SchemeModel, best_fraud, scheme_override
 from app.config import settings
 from app.core.types import SCHEMES, AnalysisResult, Indicator, SignalInput
 from app.pipeline import indicators as ind_mod
@@ -112,6 +112,11 @@ class Analyzer:
         if level in ("B", "C") and scheme == "not_fraud":
             scheme = best_fraud(probs)
             conf = probs.get(scheme, conf)
+        protected = scheme in ("malware_apk", "trading") or (
+            scheme == "prepayment" and flags.get("kw_prepayment", 0) > 0)
+        override = scheme_override(norm) if level in ("B", "C") and not protected else None
+        if override and override != scheme:
+            scheme, conf = override, max(float(conf), probs.get(override, 0.0))
         reasons = self.risk.reasons(feats, hard, level, links)
         similar = []
         if self.store:

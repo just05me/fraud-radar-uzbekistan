@@ -1,65 +1,57 @@
 {% extends "base.html" %}
 {% block title %}Предупреждения{% endblock %}
 {% block topbar %}
-<div class="crumbs">
-  <h1 class="t-large">Предупреждения</h1>
-  <span class="t-cap">Рассылка подписчикам бота. Подписчиков сейчас: <b class="num">{{ subs }}</b></span>
-</div>
+<div class="head"><h1 class="t-large">Предупреждения</h1><span class="t-cap">Подписчиков: <b class="num">{{ subs }}</b></span></div>
 {% endblock %}
 {% block content %}
-<div class="callout" style="margin:4px 0 16px">
-  <b>Как это работает.</b> Автоматически уходят только предупреждения по кампаниям, где есть вредоносный индикатор, доля уровня C не меньше {{ WARN_RULE.share|pct }} и не меньше {{ WARN_RULE.reporters }} разных граждан (синтетика, датасет и посты каналов не считаются). Остальные ждут здесь решения аналитика. В тексте не бывает номеров карт и телефонов: цифры удаляются перед отправкой. Отозванное предупреждение заменяется исправлением у тех же получателей.
-</div>
+<details class="inline" style="margin:0 0 14px"><summary>Как работает рассылка</summary>
+  <ul class="reasons" style="margin-top:8px;font-size:13px">
+    <li>Сама уходит, только если есть вредоносный индикатор, уровень C от {{ WARN_RULE.share|pct }} и от {{ WARN_RULE.reporters }} разных граждан.</li>
+    <li>Остальные ждут здесь. Цифры (карты, телефоны) из текста удаляются.</li>
+    <li>«Отозвать» отправляет исправление тем же получателям.</li>
+  </ul>
+</details>
 
-<h2 class="t-title" style="margin:8px 0 12px">Ждут решения <span class="faint num">{{ queued|length }}</span></h2>
+<div class="stack">
 {% for w in queued %}
-<form class="card materialize" method="post" action="/panel/w/{{ w.id }}/approve">{{ ui.csrf() }}
+<form class="card" method="post" action="/panel/w/{{ w.id }}/approve">{{ ui.csrf() }}
   <div class="card-head">
-    <div>
-      <a class="t-head" href="/panel/c/{{ w.campaign_id }}">#{{ w.campaign_id }} · {{ scheme_ru(w.scheme) }}</a>
-      <div class="t-cap">{{ w.signal_count }} сигналов · {{ w.reporter_count }} заявителей · доля C {{ w.share_c|pct }}{% if w.malicious %} · вредоносный индикатор{% endif %} · {{ w.created_at|ago }}</div>
+    <div style="min-width:0">
+      <a class="t-head" href="/panel/c/{{ w.campaign_id }}">{{ scheme_ru(w.scheme) }}</a>
+      <div class="t-cap">#{{ w.campaign_id }} · {{ w.signal_count }} сигналов · {{ w.created_at|ago }}</div>
     </div>
     <span class="spacer"></span>
-    <span class="badges">{% if w.mode == 'auto' %}<span class="badge mode-auto">авто</span>{% else %}<span class="badge">проверка аналитиком</span>{% endif %}
-      <span class="badge">{{ 'Gemini' if w.generator == 'gemini' else 'шаблон' }}</span></span>
+    {% if w.mode == 'auto' %}<span class="badge mode-auto">авто</span>{% endif %}
   </div>
-  <div class="grid-2" style="grid-template-columns:1fr 1fr">
+  <div class="cols-2">
     <label class="field"><span class="t-label">Русский</span><textarea class="textarea" name="text_ru" maxlength="600">{{ w.text_ru }}</textarea></label>
     <label class="field"><span class="t-label">O'zbekcha</span><textarea class="textarea" name="text_uz" maxlength="600">{{ w.text_uz }}</textarea></label>
   </div>
   <div class="btn-row" style="margin-top:14px">
-    <button class="btn btn-primary" type="submit">{{ ui.icon('send') }}Отправить {{ subs }} подписчикам</button>
+    <button class="btn btn-primary" type="submit">{{ ui.icon('send') }}Отправить · {{ subs }}</button>
     <button class="btn btn-danger" type="submit" formaction="/panel/w/{{ w.id }}/reject">Отклонить</button>
   </div>
 </form>
 {% else %}
-<div class="card"><div class="empty"><div class="t-head">Очередь пуста</div>Черновик можно подготовить из карточки кампании.</div></div>
+<div class="card"><div class="empty">Очередь пуста</div></div>
 {% endfor %}
-
-<h2 class="t-title" style="margin:28px 0 12px">История</h2>
-<div class="card">
-  <div class="table-wrap">
-  <table class="table">
-    <thead><tr><th>Кампания</th><th>Статус</th><th>Режим</th><th class="r">Получателей</th><th>Отправлено</th><th>Кто</th><th></th></tr></thead>
-    <tbody>
-    {% for w in done %}
-    <tr>
-      <td><a class="title" href="/panel/c/{{ w.campaign_id }}">#{{ w.campaign_id }}</a> <span class="t-cap">{{ scheme_ru(w.scheme) }}</span>
-        <div class="sub" style="max-width:420px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ w.text_ru }}</div></td>
-      <td><span class="badge w-{{ w.state }}">{{ WARN_LABEL.get(w.state, w.state) }}</span></td>
-      <td class="t-cap">{{ 'авто' if w.mode == 'auto' else 'аналитик' }}</td>
-      <td class="r num">{{ w.recipients or 0 }}</td>
-      <td class="nowrap">{{ w.sent_at|dt if w.sent_at else '-' }}{% if w.recalled_at %}<div class="sub">отозвано {{ w.recalled_at|dt }}</div>{% endif %}</td>
-      <td class="t-cap">{{ w.actor or '' }}</td>
-      <td>{% if w.state == 'sent' %}
-        <form method="post" action="/panel/w/{{ w.id }}/recall" onsubmit="return confirm('Отозвать предупреждение? Всем получателям уйдёт исправление.')">{{ ui.csrf() }}<button class="btn btn-sm btn-danger" type="submit">Отозвать</button></form>
-      {% endif %}</td>
-    </tr>
-    {% else %}
-    <tr><td colspan="7"><div class="empty" style="padding:20px">Ещё ничего не отправлялось</div></td></tr>
-    {% endfor %}
-    </tbody>
-  </table>
-  </div>
 </div>
+
+{% if done %}
+<details class="more" style="margin-top:14px">
+  <summary>История · {{ done|length }}</summary>
+  <div class="inner">
+    {% for w in done %}
+    <div class="ind" style="grid-template-columns:minmax(0,1fr) auto auto">
+      <div style="min-width:0"><a href="/panel/c/{{ w.campaign_id }}">{{ scheme_ru(w.scheme) }}</a>
+        <div class="t-cap">{{ w.sent_at|dt if w.sent_at else w.created_at|dt }} · {{ w.recipients or 0 }} получателей{% if w.actor %} · {{ w.actor }}{% endif %}</div></div>
+      <span class="badge w-{{ w.state }}">{{ WARN_LABEL.get(w.state, w.state) }}</span>
+      {% if w.state == 'sent' %}
+      <form method="post" action="/panel/w/{{ w.id }}/recall" onsubmit="return confirm('Отозвать? Всем получателям уйдёт исправление.')">{{ ui.csrf() }}<button class="btn btn-sm btn-danger" type="submit">Отозвать</button></form>
+      {% else %}<span></span>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</details>
+{% endif %}
 {% endblock %}

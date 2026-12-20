@@ -1,4 +1,4 @@
-{# Shared UI macros. Icons are inline SVG (SF Symbols-like, 1.7 stroke). #}
+{# Shared UI macros. Icons are inline SVG (SF Symbols-like, 1.7 stroke). Labels come from S (current language). #}
 {% macro logo(size=28) -%}
 <svg viewBox="0 0 28 28" width="{{ size }}" height="{{ size }}" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#0A84FF"/><circle cx="14" cy="14" r="8.6" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="1.5"/><circle cx="14" cy="14" r="4.4" fill="none" stroke="#fff" stroke-opacity=".72" stroke-width="1.5"/><path d="M14 14l6.1-6.1" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="18.6" cy="17.9" r="1.9" fill="#FF453A"/></svg>
 {%- endmacro %}
@@ -21,31 +21,63 @@
 {%- elif name == 'graph' %}<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="9" cy="18" r="2.5"/><path d="m8.3 7 7.3.8M7 8.3l1.4 7.3M16.4 10l-5.6 6.2"/>
 {%- elif name == 'shield' %}<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/>
 {%- elif name == 'arrow' %}<path d="M5 12h14M13 6l6 6-6 6"/>
+{%- elif name == 'chev' %}<path d="m9 6 6 6-6 6"/>
 {%- elif name == 'out' %}<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H4"/>
+{%- elif name == 'person' %}<circle cx="12" cy="8" r="3.6"/><path d="M5 20a7 7 0 0 1 14 0"/>
+{%- elif name == 'sidebar' %}<rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M9.5 4.5v15"/>
+{%- elif name == 'more' %}<circle cx="12" cy="12" r="8.5"/><path d="M8 12h.01M12 12h.01M16 12h.01" stroke-width="2.6"/>
+{%- elif name == 'sun' %}<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>
+{%- elif name == 'moon' %}<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>
+{%- elif name == 'auto' %}<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor"/>
+{%- elif name == 'check' %}<path d="m5 12.5 4.5 4.5L19 7.5"/>
+{%- elif name == 'alert' %}<path d="M12 7v6.5M12 17h.01"/>
+{%- elif name == 'x' %}<path d="M7 7l10 10M17 7 7 17"/>
+{%- elif name == 'question' %}<path d="M9.2 9.3a2.9 2.9 0 1 1 3.9 2.7c-.7.3-1.1.9-1.1 1.6v.6M12 17h.01"/>
+{%- elif name == 'telegram' %}<path d="M21 4.5 3.5 11.3l5.6 2 2 5.7 3-3.4 4.6 3.4L21 4.5Z"/><path d="m9.1 13.3 8.3-6.1"/>
+{%- elif name == 'table' %}<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M9.5 9.5v10"/>
 {%- endif %}</svg>
 {%- endmacro %}
 
+{% macro navlink(key, href, icon_name, label, count=0) -%}
+<a href="{{ href }}" {% if nav == key %}aria-current="page"{% endif %}>{{ icon(icon_name) }}<span>{{ label }}</span>{% if count %}<span class="count num">{{ count }}</span>{% endif %}</a>
+{%- endmacro %}
+
+{% macro theme_seg() -%}
+<div class="seg" role="group" aria-label="{{ S.theme }}" data-theme-seg>
+  <button type="button" data-theme-set="auto" aria-label="{{ S.theme_auto }}" title="{{ S.theme_auto }}">{{ icon('auto') }}</button>
+  <button type="button" data-theme-set="light" aria-label="{{ S.theme_light }}" title="{{ S.theme_light }}">{{ icon('sun') }}</button>
+  <button type="button" data-theme-set="dark" aria-label="{{ S.theme_dark }}" title="{{ S.theme_dark }}">{{ icon('moon') }}</button>
+</div>
+{%- endmacro %}
+
+{% macro lang_seg() -%}
+<nav class="seg" aria-label="{{ S.language }}">
+  <a href="{{ request.url.path }}?lang=uz" {% if lang == 'uz' %}aria-current="true"{% endif %} hreflang="uz">O'zb</a>
+  <a href="{{ request.url.path }}?lang=ru" {% if lang == 'ru' %}aria-current="true"{% endif %} hreflang="ru">Рус</a>
+</nav>
+{%- endmacro %}
+
 {% macro lvl(level) -%}
-{%- set words = {'A': 'низкий', 'B': 'средний', 'C': 'высокий', 'N': 'мало данных'} -%}
-<span class="lvl lvl-{{ level or 'N' }}"><b>{{ level or 'N' }}</b>{{ words.get(level or 'N', '') }}</span>
+<span class="lvl lvl-{{ level or 'N' }}"><b>{{ level or 'N' }}</b>{{ t(lang or 'ru', 'level_short', level or 'N') }}</span>
+{%- endmacro %}
+
+{% macro langname(k) -%}
+{{ {'ru': 'RU', 'uz_lat': 'UZ lat', 'uz_cyr': S.lang_uz_cyr, 'mixed': S.lang_mixed, 'other': S.lang_other}.get(k, k) }}
 {%- endmacro %}
 
 {% macro status(st) -%}
-<span class="chip st-{{ st }}"><span class="dot"></span>{{ STATUS_LABEL.get(st, st) }}</span>
+<span class="chip st-{{ st }}"><span class="dot"></span>{{ S.get('st_' ~ st, st) }}</span>
 {%- endmacro %}
 
 {% macro verdict(v) -%}
-{%- if v and v != 'unchecked' %}<span class="chip v-{{ v }}">{{ VERDICT_LABEL.get(v, v) }}</span>{% else %}<span class="faint">не проверена</span>{% endif -%}
+{%- if v and v != 'unchecked' %}<span class="chip v-{{ v }}">{{ VERDICT_LABEL.get(v, v) }}</span>{% endif -%}
 {%- endmacro %}
 
-{% macro src(s) -%}<span class="badge src-{{ s }}">{{ SOURCE_LABEL.get(s, s) }}</span>{%- endmacro %}
-
-{% macro sources(js) -%}
-<span class="badges">{% for k, v in (js|loads({})).items() %}<span class="badge src-{{ k }}" title="{{ v }}">{{ SOURCE_LABEL.get(k, k) }} {{ v }}</span>{% endfor %}</span>
+{# only non-citizen sources get a badge: synthetic data must always be marked #}
+{% macro src_badges(js) -%}
+{%- for k, v in (js|loads({})).items() if k != 'citizen' %}<span class="badge src-{{ k }}">{{ S.get('src_' ~ k, k) }}</span>{% endfor -%}
 {%- endmacro %}
 
-{% macro langs(js) -%}
-{%- set d = js|loads({}) -%}{% for k, v in d|dictsort(by='value', reverse=true) %}{{ LANG_LABEL.get(k, k) }}{% if not loop.last %} · {% endif %}{% endfor %}
-{%- endmacro %}
+{% macro src(s) -%}{% if s != 'citizen' %}<span class="badge src-{{ s }}">{{ S.get('src_' ~ s, s) }}</span>{% endif %}{%- endmacro %}
 
 {% macro csrf() -%}<input type="hidden" name="csrf" value="{{ sess.csrf }}">{%- endmacro %}

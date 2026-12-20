@@ -1,98 +1,79 @@
 {% extends "base.html" %}
-{% block title %}Метрики{% endblock %}
-{% block topbar %}
-<div class="crumbs">
-  <h1 class="t-large">Метрики</h1>
-  <span class="t-cap">Качество моделей на отложенной выборке и работа системы на живых данных</span>
-</div>
-{% endblock %}
+{% block title %}{{ S.nav_metrics }}{% endblock %}
+{% block topbar %}<div class="head"><h1 class="t-large">{{ S.nav_metrics }}</h1></div>{% endblock %}
 {% block content %}
-<h2 class="t-title" style="margin:4px 0 12px">Система сейчас</h2>
-<div class="tiles">
-  <div class="tile tile-key"><div class="k">Сигналов на кампанию</div><div class="v">{{ live.ratio if live.ratio is not none else '-' }}</div><div class="s">{{ live.n }} сигналов в {{ live.k }} кампаниях</div></div>
-  <div class="tile"><div class="k">Сжатие потока</div><div class="v">{{ ('×' ~ live.ratio_all) if live.ratio_all else '-' }}</div><div class="s">{{ live.eligible }} сигналов B/C → {{ live.objects }} объектов для аналитика</div></div>
-  <div class="tile"><div class="k">Медиана до обнаружения</div><div class="v">{{ ('%.1f ч'|format(live.median_hours)) if live.median_hours is not none else '-' }}</div><div class="s">от первого сигнала до карточки{% if live.median_signal %}, на {{ live.median_signal }}-м сигнале{% endif %}</div></div>
-  <div class="tile"><div class="k">Сигналов всего</div><div class="v">{{ counts.signals }}</div><div class="s">граждане {{ counts.citizen }} · каналы {{ counts.channel }} · датасет {{ counts.dataset }}{% if counts.synthetic %} · синтетика {{ counts.synthetic }}{% endif %}</div></div>
+<div class="stats">
+  <div class="stat key"><div class="v">{{ live.ratio if live.ratio is not none else '-' }}</div><div class="k">{{ S.met_per_campaign }}</div></div>
+  <div class="stat"><div class="v">{{ S.hours|replace('{n}', '%.1f'|format(live.median_hours)) if live.median_hours is not none else '-' }}</div><div class="k">{{ S.met_detect }}</div></div>
+  {% if m and m.risk %}<div class="stat"><div class="v">{{ m.risk.precision_C|pct }}</div><div class="k">{{ S.met_precision }}</div></div>{% endif %}
+  <div class="stat"><div class="v">{{ counts.signals|nf }}</div><div class="k">{{ S.met_signals }}</div></div>
 </div>
 
-{% if not m %}
-<div class="card"><div class="empty"><div class="t-head">Модели ещё не обучены</div>Запустите <span class="mono">python -m ml.train</span>: появятся artifacts/metrics.json и пороги.</div></div>
-{% else %}
-<div class="callout" style="margin:8px 0 16px"><b>Честно о разметке.</b> {{ m.labeling_note }}</div>
-
-<div class="grid-2" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+{% if m %}
+<div class="cols-2">
   {% if m.risk %}
   <section class="card">
-    <div class="card-head"><h2 class="t-head">Уровень риска</h2><span class="spacer"></span><span class="t-cap">тест: {{ m.risk.n }} сообщений</span></div>
-    <div class="tiles" style="margin:0 0 12px">
-      <div class="tile"><div class="k">В уровне C - мошенничество</div><div class="v">{{ m.risk.precision_C|pct }}</div><div class="s">цель не ниже 90%</div></div>
-      <div class="tile"><div class="k">В уровне A - мошенничество</div><div class="v">{{ m.risk.fraud_in_A|pct }}</div><div class="s">цель не выше 10%</div></div>
-      <div class="tile"><div class="k">ROC AUC</div><div class="v">{{ '%.3f'|format(m.risk.auc) }}</div><div class="s">пороги A/C: {{ '%.2f'|format(m.risk.t_a) }} / {{ '%.2f'|format(m.risk.t_c) }}</div></div>
-    </div>
+    <div class="card-head"><h2 class="t-head">{{ S.met_risk }}</h2><span class="spacer"></span><span class="t-cap">ROC AUC {{ '%.2f'|format(m.risk.auc) }}</span></div>
     <table class="table">
-      <thead><tr><th>Уровень</th><th class="r">Сообщений</th><th class="r">Из них мошенничество</th></tr></thead>
-      <tbody>{% for lv in ['A', 'B', 'C'] %}{% set r = m.risk.levels.get(lv) %}{% if r %}<tr><td>{{ ui.lvl(lv) }}</td><td class="r num">{{ r.n }}</td><td class="r num">{{ r.fraud }} ({{ (r.fraud / r.n if r.n else 0)|pct }})</td></tr>{% endif %}{% endfor %}</tbody>
+      <thead><tr><th>{{ S.col_level }}</th><th class="r">{{ S.col_msgs }}</th><th class="r">{{ S.col_fraud_share }}</th></tr></thead>
+      <tbody>{% for lv in ['A', 'B', 'C'] %}{% set r = m.risk.levels.get(lv) %}{% if r %}
+        <tr><td>{{ ui.lvl(lv) }}</td><td class="r num">{{ r.n }}</td><td class="r num">{{ (r.fraud / r.n if r.n else 0)|pct }}</td></tr>
+      {% endif %}{% endfor %}</tbody>
     </table>
-    {% if m.risk.by_lang %}
-    <div class="t-label" style="margin:14px 0 6px">По языкам</div>
-    <table class="table">
-      <thead><tr><th>Язык</th><th class="r">n</th><th class="r">C: мошенн.</th><th class="r">A: мошенн.</th><th class="r">AUC</th></tr></thead>
-      <tbody>{% for lg, r in m.risk.by_lang.items() %}<tr><td>{{ LANG_LABEL.get(lg, lg) }}</td><td class="r num">{{ r.n }}</td><td class="r num">{{ r.precision_C|pct if r.precision_C is not none else '-' }}</td><td class="r num">{{ r.fraud_in_A|pct if r.fraud_in_A is not none else '-' }}</td><td class="r num">{{ '%.3f'|format(r.auc) if r.auc is not none else '-' }}</td></tr>{% endfor %}</tbody>
-    </table>
-    {% endif %}
   </section>
   {% endif %}
-
   {% if m.scheme %}
   <section class="card">
-    <div class="card-head"><h2 class="t-head">Тип схемы</h2><span class="spacer"></span><span class="t-cap">macro-F1 {{ '%.3f'|format(m.scheme.macro_f1) }} · точность {{ m.scheme.accuracy|pct }}</span></div>
-    <table class="table">
-      <thead><tr><th>Схема</th><th class="r">Precision</th><th class="r">Recall</th><th class="r">F1</th><th class="r">n</th></tr></thead>
-      <tbody>{% for cls, r in m.scheme.per_class.items() %}<tr><td>{{ scheme_ru(cls) }}</td><td class="r num">{{ '%.2f'|format(r.precision) }}</td><td class="r num">{{ '%.2f'|format(r.recall) }}</td><td class="r num"><b>{{ '%.2f'|format(r.f1) }}</b></td><td class="r num">{{ r.support }}</td></tr>{% endfor %}</tbody>
-    </table>
+    <div class="card-head"><h2 class="t-head">{{ S.met_scheme }}</h2><span class="spacer"></span><span class="t-cap">macro-F1 {{ '%.2f'|format(m.scheme.macro_f1) }}</span></div>
     {% if m.scheme.by_lang %}
-    <div class="t-label" style="margin:14px 0 6px">macro-F1 по языкам</div>
     <div class="bars">{% for lg, r in m.scheme.by_lang.items() %}
-      <div class="bar"><span>{{ LANG_LABEL.get(lg, lg) }} <span class="faint">n={{ r.n }}</span></span><span class="track"><span class="fill" style="width:{{ (r.macro_f1 * 100)|round(1) }}%"></span></span><span class="n">{{ '%.2f'|format(r.macro_f1) }}</span></div>
+      <div class="bar"><span>{{ ui.langname(lg) }}</span><span class="track"><span class="fill" style="width:{{ (r.macro_f1 * 100)|round(1) }}%"></span></span><span class="n">{{ '%.2f'|format(r.macro_f1) }}</span></div>
     {% endfor %}</div>
     {% endif %}
   </section>
   {% endif %}
 </div>
 
-{% if m.data or m.clusters %}
-<div class="grid-2" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:16px">
+<div class="stack" style="margin-top:14px">
   {% if m.data %}
-  <section class="card">
-    <div class="card-head"><h2 class="t-head">Данные для обучения</h2><span class="spacer"></span><span class="t-cap">всего {{ m.data.total }} · обучение {{ m.data.train }} · тест {{ m.data.test }}</span></div>
-    {% for title, key, lab in [('Источник', 'by_source', SOURCE_LABEL), ('Язык', 'by_lang', LANG_LABEL)] %}{% if m.data[key] %}
-      <div class="t-label" style="margin:10px 0 6px">{{ title }}</div>
-      {% set tot = m.data[key].values()|sum %}
-      <div class="bars">{% for k, v in m.data[key]|dictsort(by='value', reverse=true) %}
-        <div class="bar"><span>{{ lab.get(k, k) }}</span><span class="track"><span class="fill" style="width:{{ (v / tot * 100)|round(1) }}%"></span></span><span class="n">{{ v }}</span></div>
+  <details class="more">
+    <summary>{{ S.met_data }} · {{ m.data.total|nf }}</summary>
+    <div class="inner">
+      {% set tot = m.data.by_source.values()|sum %}
+      <div class="bars">{% for k, v in m.data.by_source|dictsort(by='value', reverse=true) %}
+        <div class="bar"><span>{{ S.get('src_' ~ k, k) }}</span><span class="track"><span class="fill" style="width:{{ (v / (tot or 1) * 100)|round(1) }}%"></span></span><span class="n">{{ v }}</span></div>
       {% endfor %}</div>
-    {% endif %}{% endfor %}
-  </section>
-  {% endif %}
-  {% if m.clusters %}
-  <section class="card">
-    <div class="card-head"><h2 class="t-head">Объединение в кампании</h2></div>
-    <div class="tiles" style="margin:0 0 10px">
-      <div class="tile"><div class="k">Порог сходства</div><div class="v">{{ '%.2f'|format(m.clusters.cos_threshold) }}</div><div class="s">косинус эмбеддингов, одна схема</div></div>
-      <div class="tile"><div class="k">Чистота пар</div><div class="v">{{ m.clusters.pair_precision|pct if m.clusters.pair_precision is not none else '-' }}</div><div class="s">{{ m.clusters.pairs }} пар выше порога</div></div>
     </div>
-    {% if m.clusters.note %}<p class="note">{{ m.clusters.note }}</p>{% endif %}
-  </section>
+  </details>
   {% endif %}
-</div>
-{% endif %}
 
-{% if m.notes %}
-<section class="card" style="margin-top:16px">
-  <div class="card-head"><h2 class="t-head">Ограничения</h2></div>
-  <ul style="margin:0;padding-left:18px;display:grid;gap:6px">{% for n in m.notes %}<li class="t-cap">{{ n }}</li>{% endfor %}</ul>
-  <p class="note" style="margin-top:10px">Расчёт: {{ m.generated_at|dt }}</p>
-</section>
-{% endif %}
+  <details class="more">
+    <summary>{{ S.met_more }}</summary>
+    <div class="inner">
+      {% if m.scheme %}
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th></th><th class="r">Precision</th><th class="r">Recall</th><th class="r">F1</th><th class="r">n</th></tr></thead>
+        <tbody>{% for cls, r in m.scheme.per_class.items() %}<tr><td>{{ t(lang, 'scheme', cls) }}</td><td class="r num">{{ '%.2f'|format(r.precision) }}</td><td class="r num">{{ '%.2f'|format(r.recall) }}</td><td class="r num"><b>{{ '%.2f'|format(r.f1) }}</b></td><td class="r num">{{ r.support }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+      {% endif %}
+      {% if m.risk and m.risk.by_lang %}
+      <div class="table-wrap" style="margin-top:14px"><table class="table">
+        <thead><tr><th>{{ S.met_by_lang }}</th><th class="r">n</th><th class="r">C</th><th class="r">A</th><th class="r">AUC</th></tr></thead>
+        <tbody>{% for lg, r in m.risk.by_lang.items() %}<tr><td>{{ ui.langname(lg) }}</td><td class="r num">{{ r.n }}</td><td class="r num">{{ r.precision_C|pct if r.precision_C is not none else '-' }}</td><td class="r num">{{ r.fraud_in_A|pct if r.fraud_in_A is not none else '-' }}</td><td class="r num">{{ '%.2f'|format(r.auc) if r.auc is not none else '-' }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+      {% endif %}
+    </div>
+  </details>
+
+  <details class="more">
+    <summary>{{ S.met_labeling }}</summary>
+    <div class="inner">
+      <p class="t-cap" style="margin:0 0 10px">{{ m.labeling_note }}</p>
+      {% if m.notes %}<div class="t-label" style="margin-bottom:6px">{{ S.met_limits }}</div>
+      <ul class="reasons" style="font-size:13px">{% for n in m.notes %}<li>{{ n }}</li>{% endfor %}</ul>{% endif %}
+      <p class="note">{{ m.generated_at|dt }}</p>
+    </div>
+  </details>
+</div>
 {% endif %}
 {% endblock %}

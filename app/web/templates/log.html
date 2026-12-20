@@ -1,30 +1,27 @@
 {% extends "base.html" %}
 {% block title %}Журнал{% endblock %}
-{% block topbar %}
-<div class="crumbs">
-  <h1 class="t-large">Журнал действий</h1>
-  <span class="t-cap">Входы, вердикты, объединения, выгрузки и рассылки. Последние 200 записей.</span>
-</div>
-{% endblock %}
+{% block topbar %}<div class="head"><h1 class="t-large">Журнал</h1></div>{% endblock %}
 {% block content %}
-<div class="card">
-  <div class="table-wrap">
-  <table class="table">
-    <thead><tr><th>Время</th><th>Кто</th><th>Действие</th><th>Объект</th><th>Детали</th></tr></thead>
-    <tbody>
-    {% for r in rows %}
-    <tr>
-      <td class="nowrap num">{{ r.ts|dt('%d.%m %H:%M:%S') }}</td>
-      <td>{{ r.actor }}</td>
-      <td><span class="badge">{{ r.action }}</span></td>
-      <td class="nowrap">{% if r.object_type == 'campaign' and r.object_id %}<a href="/panel/c/{{ r.object_id }}">кампания #{{ r.object_id }}</a>{% elif r.object_type %}{{ r.object_type }} #{{ r.object_id }}{% endif %}</td>
-      <td class="mono t-cap" style="max-width:420px;overflow-wrap:anywhere">{{ r.payload if r.payload and r.payload != "{}" else "" }}</td>
-    </tr>
-    {% else %}
-    <tr><td colspan="5"><div class="empty">Журнал пуст</div></td></tr>
-    {% endfor %}
-    </tbody>
-  </table>
+{% set ACT = {'login': 'вход', 'login_failed': 'неудачный вход', 'verdict': 'вердикт', 'merge': 'объединение', 'split': 'отделение сигнала',
+              'export_csv': 'выгрузка CSV', 'export_json': 'выгрузка JSON', 'warning_drafted': 'черновик предупреждения',
+              'warning_queued': 'предупреждение в очереди', 'warning_queue': 'предупреждение в очереди', 'warning_sent': 'предупреждение отправлено', 'warning_rejected': 'предупреждение отклонено',
+              'warning_recalled': 'предупреждение отозвано', 'warning_requeued': 'предупреждение возвращено в очередь', 'campaign_created': 'новая кампания'} %}
+{% set KEY = {'campaign': 'кампания', 'signals': 'сигналов', 'recipients': 'получателей', 'subscribers': 'подписчиков', 'indicators': 'индикаторов',
+              'reason': 'причина', 'verdict': 'вердикт', 'into': 'в'} %}
+<div class="clist">
+  {% for r in rows %}
+  {% set p = r.payload|loads({}) %}
+  <div class="crow" style="grid-template-columns:auto minmax(0,1fr) auto;cursor:default">
+    <span class="t-cap num nowrap">{{ r.ts|dt('%d.%m %H:%M') }}</span>
+    <span style="min-width:0">
+      <span class="t" style="display:block;font-weight:500">{{ ACT.get(r.action, r.action) }}
+        {% if r.object_type == 'campaign' and r.object_id %}<a href="/panel/c/{{ r.object_id }}">#{{ r.object_id }}</a>{% elif r.object_id %}<span class="faint">#{{ r.object_id }}</span>{% endif %}</span>
+      {% if p %}<span class="s">{% for k, v in p.items() %}<span>{{ KEY.get(k, k) }}: {{ v }}</span>{% endfor %}</span>{% endif %}
+    </span>
+    <span class="t-cap">{{ r.actor }}</span>
   </div>
+  {% else %}
+  <div class="empty">Журнал пуст</div>
+  {% endfor %}
 </div>
 {% endblock %}
