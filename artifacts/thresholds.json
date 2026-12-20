@@ -1,0 +1,6 @@
+{
+ "t_a": 0.05,
+ "t_c": 0.1,
+ "cos_threshold": 0.85,
+ "embed": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+}

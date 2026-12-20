@@ -1,0 +1,19 @@
+{% import "_ui.html" as ui with context %}
+{% for c in rows %}
+<tr class="row-link" data-href="/panel/c/{{ c.id }}">
+  <td class="cell-main">
+    <a class="title" href="/panel/c/{{ c.id }}">#{{ c.id }} · {{ scheme_ru(c.scheme) }}</a>
+    {% set br = c.brands|loads([]) %}<div class="sub">{% if br %}{{ br|join(', ') }}{% else %}без бренда{% endif %}{% if c.malicious %} · есть вредоносный индикатор{% endif %}</div>
+  </td>
+  <td class="cell-status">{{ ui.status(c.status) }}</td>
+  <td class="r num"><b>{{ c.signal_count }}</b>{% if c.growth_24h %}<div class="sub">+{{ c.growth_24h }} за 24 ч</div>{% endif %}</td>
+  <td class="r num">{{ c.reporter_count }}</td>
+  <td class="r num">{{ c.share_c|pct }}</td>
+  <td class="nowrap">{{ ui.langs(c.langs) }}</td>
+  <td>{{ ui.sources(c.sources) }}</td>
+  <td class="nowrap" title="{{ c.last_signal_at|dt }}">{{ c.last_signal_at|ago }}</td>
+  <td class="cell-verdict">{{ ui.verdict(c.verdict) }}</td>
+</tr>
+{% else %}
+<tr><td colspan="9"><div class="empty"><div class="t-head">Кампаний не найдено</div>Кампания появляется, когда за 72 часа набирается 5 похожих сигналов уровня B или C. Измените фильтры или подождите новых сигналов.</div></td></tr>
+{% endfor %}

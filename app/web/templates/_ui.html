@@ -1,0 +1,51 @@
+{# Shared UI macros. Icons are inline SVG (SF Symbols-like, 1.7 stroke). #}
+{% macro logo(size=28) -%}
+<svg viewBox="0 0 28 28" width="{{ size }}" height="{{ size }}" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#0A84FF"/><circle cx="14" cy="14" r="8.6" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="1.5"/><circle cx="14" cy="14" r="4.4" fill="none" stroke="#fff" stroke-opacity=".72" stroke-width="1.5"/><path d="M14 14l6.1-6.1" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="18.6" cy="17.9" r="1.9" fill="#FF453A"/></svg>
+{%- endmacro %}
+
+{% macro icon(name) -%}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{%- if name == 'stack' %}<path d="M12 3 3 7.5l9 4.5 9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/>
+{%- elif name == 'bell' %}<path d="M6 8.5a6 6 0 1 1 12 0c0 6.5 2.5 8.5 2.5 8.5h-17S6 15 6 8.5Z"/><path d="M10.3 20.5a2 2 0 0 0 3.4 0"/>
+{%- elif name == 'map' %}<path d="M9 4 3 6.5V20l6-2.5 6 2.5 6-2.5V4l-6 2.5L9 4Z"/><path d="M9 4v13.5M15 6.5V20"/>
+{%- elif name == 'chart' %}<path d="M5 20v-7M11 20V5M17 20v-10M3 20h18"/>
+{%- elif name == 'clock' %}<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>
+{%- elif name == 'search' %}<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>
+{%- elif name == 'download' %}<path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/>
+{%- elif name == 'back' %}<path d="m15 18-6-6 6-6"/>
+{%- elif name == 'lock' %}<rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+{%- elif name == 'clip' %}<path d="m20.5 11.5-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.4 3.4 0 0 1 4.8 4.8l-8.4 8.4a1.8 1.8 0 0 1-2.6-2.6l7.7-7.7"/>
+{%- elif name == 'copy' %}<rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>
+{%- elif name == 'people' %}<circle cx="9" cy="8" r="3.4"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M16 4.7a3.4 3.4 0 0 1 0 6.6M18 14.2a6.2 6.2 0 0 1 3.2 5.8"/>
+{%- elif name == 'send' %}<path d="M21 3 10 14"/><path d="m21 3-6.5 18-4.5-7-7-4.5L21 3Z"/>
+{%- elif name == 'graph' %}<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="9" cy="18" r="2.5"/><path d="m8.3 7 7.3.8M7 8.3l1.4 7.3M16.4 10l-5.6 6.2"/>
+{%- elif name == 'shield' %}<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/>
+{%- elif name == 'arrow' %}<path d="M5 12h14M13 6l6 6-6 6"/>
+{%- elif name == 'out' %}<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H4"/>
+{%- endif %}</svg>
+{%- endmacro %}
+
+{% macro lvl(level) -%}
+{%- set words = {'A': 'низкий', 'B': 'средний', 'C': 'высокий', 'N': 'мало данных'} -%}
+<span class="lvl lvl-{{ level or 'N' }}"><b>{{ level or 'N' }}</b>{{ words.get(level or 'N', '') }}</span>
+{%- endmacro %}
+
+{% macro status(st) -%}
+<span class="chip st-{{ st }}"><span class="dot"></span>{{ STATUS_LABEL.get(st, st) }}</span>
+{%- endmacro %}
+
+{% macro verdict(v) -%}
+{%- if v and v != 'unchecked' %}<span class="chip v-{{ v }}">{{ VERDICT_LABEL.get(v, v) }}</span>{% else %}<span class="faint">не проверена</span>{% endif -%}
+{%- endmacro %}
+
+{% macro src(s) -%}<span class="badge src-{{ s }}">{{ SOURCE_LABEL.get(s, s) }}</span>{%- endmacro %}
+
+{% macro sources(js) -%}
+<span class="badges">{% for k, v in (js|loads({})).items() %}<span class="badge src-{{ k }}" title="{{ v }}">{{ SOURCE_LABEL.get(k, k) }} {{ v }}</span>{% endfor %}</span>
+{%- endmacro %}
+
+{% macro langs(js) -%}
+{%- set d = js|loads({}) -%}{% for k, v in d|dictsort(by='value', reverse=true) %}{{ LANG_LABEL.get(k, k) }}{% if not loop.last %} · {% endif %}{% endfor %}
+{%- endmacro %}
+
+{% macro csrf() -%}<input type="hidden" name="csrf" value="{{ sess.csrf }}">{%- endmacro %}

@@ -1,0 +1,41 @@
+{% import "_ui.html" as ui with context %}<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="csrf" content="{{ sess.csrf }}">
+<meta name="robots" content="noindex">
+<title>{% block title %}Панель{% endblock %} - Fraud Radar</title>
+<link rel="icon" type="image/svg+xml" href="/static/logo.svg">
+<link rel="stylesheet" href="/static/app.css?v=4">
+<script src="/static/vendor/htmx.min.js" defer></script>
+{% block head %}{% endblock %}
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="/panel">{{ ui.logo() }}<span>Fraud Radar</span></a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="/panel" {% if nav == 'campaigns' %}aria-current="page"{% endif %}>{{ ui.icon('stack') }}Кампании</a>
+      <a href="/panel/queue" {% if nav == 'queue' %}aria-current="page"{% endif %}>{{ ui.icon('bell') }}Предупреждения{% if nq %}<span class="count num">{{ nq }}</span>{% endif %}</a>
+      <a href="/panel/regions" {% if nav == 'regions' %}aria-current="page"{% endif %}>{{ ui.icon('map') }}Регионы</a>
+      <a href="/panel/metrics" {% if nav == 'metrics' %}aria-current="page"{% endif %}>{{ ui.icon('chart') }}Метрики</a>
+      <a href="/panel/log" {% if nav == 'log' %}aria-current="page"{% endif %}>{{ ui.icon('clock') }}Журнал</a>
+    </nav>
+    <div class="sidebar-foot">
+      <b>{{ sess.org_name }}</b>
+      <span>{{ sess.u }}{% if sess.kind == 'bank' %} · видит только свои бренды{% endif %}</span>
+      <a href="/panel/logout">Выйти</a>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">{% block topbar %}{% endblock %}</header>
+    <div class="content">{% block content %}{% endblock %}</div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/static/app.js?v=4" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Кампании{% endblock %}
+{% block topbar %}
+<div class="crumbs">
+  <h1 class="t-large">Кампании</h1>
+  <span class="t-cap">Похожие жалобы, объединённые по общим реквизитам мошенников и смыслу текста</span>
+</div>
+<div class="spacer"></div>
+<a class="btn" href="/opendata/aggregates.csv">{{ ui.icon('download') }}Открытые данные</a>
+{% endblock %}
+{% block content %}
+<div class="tiles">
+  <div class="tile tile-key"><div class="k">Живые кампании</div><div class="v">{{ counts.live_campaigns }}</div><div class="s">новые, активные и возобновившиеся</div></div>
+  <div class="tile"><div class="k">Всего кампаний</div><div class="v">{{ counts.campaigns }}</div><div class="s">{{ counts.in_campaigns }} сигналов внутри</div></div>
+  <div class="tile"><div class="k">Сигналов</div><div class="v">{{ counts.signals }}</div><div class="s">из них B и C: {{ counts.eligible }}</div></div>
+  <div class="tile"><div class="k">От граждан</div><div class="v">{{ counts.citizen }}</div><div class="s">каналы {{ counts.channel }} · датасет {{ counts.dataset }}{% if counts.synthetic %} · синтетика {{ counts.synthetic }}{% endif %}</div></div>
+  <div class="tile"><div class="k">Ждут решения</div><div class="v">{{ queued }}</div><div class="s"><a href="/panel/queue">очередь предупреждений</a></div></div>
+</div>
+
+<div class="card">
+  <form class="filters" hx-get="/panel/rows" hx-target="#rows" hx-trigger="change, input changed delay:300ms from:#q" data-sync-url="/panel">
+    <div class="seg" role="radiogroup" aria-label="Статус">
+      {% for val, label in [('', 'Все'), ('new', 'Новые'), ('active', 'Активные'), ('resumed', 'Возобновились'), ('quiet', 'Затихли')] %}
+      <input type="radio" name="status" id="st-{{ val or 'all' }}" value="{{ val }}" {% if f.status == val %}checked{% endif %}><label for="st-{{ val or 'all' }}">{{ label }}</label>
+      {% endfor %}
+    </div>
+    <select class="select" name="scheme" aria-label="Схема">
+      <option value="">Все схемы</option>
+      {% for s in FRAUD_SCHEMES %}<option value="{{ s }}" {% if f.scheme == s %}selected{% endif %}>{{ scheme_ru(s) }}</option>{% endfor %}
+    </select>
+    <select class="select" name="source" aria-label="Источник">
+      <option value="">Все источники</option>
+      {% for s in ['citizen', 'channel', 'dataset', 'synthetic'] %}<option value="{{ s }}" {% if f.source == s %}selected{% endif %}>{{ SOURCE_LABEL[s] }}</option>{% endfor %}
+    </select>
+    <select class="select" name="verdict" aria-label="Вердикт">
+      <option value="">Любой вердикт</option>
+      {% for v in ['unchecked', 'real', 'false'] %}<option value="{{ v }}" {% if f.verdict == v %}selected{% endif %}>{{ VERDICT_LABEL[v] }}</option>{% endfor %}
+    </select>
+    <select class="select" name="sort" aria-label="Сортировка">
+      {% for v, l in [('last', 'Сначала свежие'), ('growth', 'Быстрее растут'), ('signals', 'Больше сигналов'), ('first', 'Сначала новые кампании')] %}<option value="{{ v }}" {% if f.sort == v %}selected{% endif %}>{{ l }}</option>{% endfor %}
+    </select>
+    <div class="search">{{ ui.icon('search') }}<input class="input" id="q" name="q" type="search" value="{{ f.q }}" placeholder="#номер, домен, телефон" aria-label="Поиск по номеру или индикатору"></div>
+  </form>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr>
+        <th>Кампания</th><th>Статус</th><th class="r">Сигналов</th><th class="r">Заявителей</th><th class="r">Доля C</th><th>Языки</th><th>Источники</th><th>Последний сигнал</th><th>Вердикт</th>
+      </tr></thead>
+      <tbody id="rows">{% include "_rows.html" %}</tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

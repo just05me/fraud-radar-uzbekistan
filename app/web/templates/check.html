@@ -1,0 +1,53 @@
+{% import "_ui.html" as ui %}<!doctype html>
+<html lang="{{ 'uz' if lang == 'uz' else 'ru' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="{{ W.subtitle }}">
+<title>Fraud Radar - {{ W.check }}</title>
+<link rel="icon" type="image/svg+xml" href="/static/logo.svg">
+<link rel="stylesheet" href="/static/app.css?v=4">
+</head>
+<body>
+<div class="pub">
+  <header class="pub-top">
+    <a class="brand" href="/?lang={{ lang }}">{{ ui.logo() }}<span>Fraud Radar</span></a>
+    <span class="spacer"></span>
+    <nav class="seg" aria-label="Til / Язык">
+      <a href="/?lang=uz" {% if lang == 'uz' %}aria-current="true"{% endif %} hreflang="uz">O'zb</a>
+      <a href="/?lang=ru" {% if lang == 'ru' %}aria-current="true"{% endif %} hreflang="ru">Рус</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>{{ W.title }}</h1>
+    <p>{{ W.subtitle }}</p>
+  </section>
+
+  <form id="check" class="compose" novalidate>
+    <label class="sr-only" for="text">{{ W.placeholder }}</label>
+    <textarea id="text" name="text" class="textarea" placeholder="{{ W.placeholder }}" maxlength="5000" autocomplete="off"></textarea>
+    <div class="compose-bar">
+      <label class="btn file-btn">{{ ui.icon('clip') }}{{ W.attach }}
+        <input type="file" name="file" id="file" accept="image/*,audio/*,.ogg,.oga,.opus,.mp3,.m4a,.wav,.apk,application/vnd.android.package-archive">
+      </label>
+      <span class="file-name" id="fname">{{ W.file_hint }}</span>
+      <span class="spacer"></span>
+      <button class="btn btn-primary btn-lg" type="submit" id="go"><span class="label">{{ W.check }}</span></button>
+    </div>
+  </form>
+  <p class="privacy">{{ ui.icon('lock') }}<span>{{ W.privacy }}</span></p>
+
+  <div id="result" aria-live="polite"></div>
+
+  <footer class="pub-foot">
+    <a href="/opendata/aggregates.csv">{{ W.opendata }}</a>
+    {% if bot_url %}<a href="{{ bot_url }}" rel="noopener">{{ W.bot }}</a>{% endif %}
+    <a href="/panel">{{ W.panel }}</a>
+  </footer>
+</div>
+<script id="i18n" type="application/json">{{ i18n|tojson }}</script>
+<script src="/static/check.js?v=4" defer></script>
+</body>
+</html>

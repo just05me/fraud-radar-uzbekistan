@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Регионы{% endblock %}
+{% block head %}<script src="/static/vendor/chart.umd.min.js" defer></script>{% endblock %}
+{% block topbar %}
+<div class="crumbs">
+  <h1 class="t-large">Регионы и официальная статистика</h1>
+  <span class="t-cap">Сигналы Fraud Radar рядом с открытыми данными. Официальные цифры - только из указанных источников.</span>
+</div>
+{% endblock %}
+{% block content %}
+<div class="grid-2" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+  <section class="card">
+    <div class="card-head"><h2 class="t-head">Зарегистрированные мошенничества, вся страна</h2></div>
+    {% if siat %}
+      <div class="chart-box"><canvas id="siat" aria-label="Число зарегистрированных мошенничеств по годам"></canvas></div>
+      <script type="application/json" id="siat-data">{{ siat_json|safe }}</script>
+      <table class="table" style="margin-top:12px">
+        <thead><tr><th>Год</th><th class="r">Мошенничеств</th></tr></thead>
+        <tbody>{% for r in siat %}<tr><td>{{ r.year }}</td><td class="r num">{{ '{:,}'.format(r.frauds|int).replace(',', ' ') }}</td></tr>{% endfor %}</tbody>
+      </table>
+      {% for n in siat_notes %}<p class="note" style="margin:8px 0 0">{{ n }}</p>{% endfor %}
+    {% else %}
+      <div class="empty">Файл data/opendata/siat_901.csv не загружен</div>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2 class="t-head">Сигналы граждан по регионам</h2><span class="spacer"></span><span class="t-cap">по анкете заявителя</span></div>
+    {% set tot = sig.values()|map(attribute='n')|sum %}
+    {% if tot %}
+    <div class="bars">
+      {% for code in REGIONS %}{% set v = sig.get(code) %}
+      <div class="bar"><span>{{ t('ru', 'region', code) }}</span><span class="track"><span class="fill" style="width:{{ ((v.n if v else 0) / tot * 100)|round(1) }}%"></span></span><span class="n">{{ v.n if v else 0 }}</span></div>
+      {% endfor %}
+    </div>
+    <p class="note" style="margin-top:12px">Регион указывают только те, кто заполнил необязательную анкету. Это не официальная статистика и не распределение по населению.</p>
+    {% else %}
+    <div class="empty"><div class="t-head">Пока нет данных</div>Регион появляется, когда гражданин заполняет анкету после проверки в боте или на сайте.</div>
+    {% endif %}
+  </section>
+</div>
+
+<section class="card" style="margin-top:16px">
+  <div class="card-head"><h2 class="t-head">Региональная база из открытых данных</h2></div>
+  {% if base %}
+    {% set cols = base[0].keys()|list %}
+    <div class="table-wrap"><table class="table">
+      <thead><tr>{% for k in cols %}<th>{{ 'Регион' if k == 'region' else k }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for r in base %}<tr>{% for k in cols %}<td class="{{ 'num' if r[k] and r[k].replace('.', '').isdigit() else '' }}">{{ t('ru', 'region', r[k]) if k == 'region' else r[k] }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table></div>
+    {% for n in base_notes %}<p class="note" style="margin:8px 0 0">{{ n }}</p>{% endfor %}
+  {% else %}
+    <div class="empty">Региональных данных о мошенничестве в открытом доступе нет: индикатор SIAT 901 публикуется только по стране, набор data.egov.uz 2-001-9247 «Мошенничество» пустой. Поэтому региональная картина здесь - только по сигналам граждан.</div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,19 @@
+# Public Telegram channels read through the web preview https://t.me/s/<username>.
+# Checked 20.12.2026 ~03:00: the preview opens and posts are visible.
+# Not available as preview (closed or wrong username): cyber_102, cert_cbu, uzcert, iiv_uz (2 posts only).
+# Only posts that look like fraud warnings become signals; the rest are stored as seen.
+
+[[channel]]
+username = "iivuz"
+title = "IIV | Rasmiy kanal (МВД Узбекистана)"
+archive_pages = 15
+
+[[channel]]
+username = "centralbankuzbekistan"
+title = "Центральный банк Узбекистана"
+archive_pages = 10
+
+[[channel]]
+username = "uzcert_uz"
+title = "UZCERT (последний пост 12.09.2025, архив)"
+archive_pages = 6

@@ -1,0 +1,41 @@
+# Fraud Radar - настраиваемые параметры. [стартовое] = подбирается на данных.
+
+[risk]
+min_chars = 15            # меньше значимых символов и нет индикаторов -> уровень N
+clip_low = 0.01
+clip_high = 0.99
+
+[campaign]
+min_signals = 5           # [стартовое] карточка при >=5 сигналах за окно
+window_hours = 72         # [стартовое]
+quiet_days = 7
+new_hours = 24
+resumed_hours = 24
+cos_threshold = 0.85      # [стартовое] перезаписывается artifacts/thresholds.json
+lookback_days = 30
+
+[warning]
+auto_share_c = 0.70       # [стартовое]
+auto_reporters = 10       # [стартовое]
+cooldown_hours = 24
+rate_per_sec = 20
+max_chars = 600
+
+[limits]
+signals_per_hour = 20     # [стартовое] сверх лимита сохраняем с counted=0
+api_per_minute = 30
+image_mb = 10
+audio_mb = 20
+apk_mb = 50
+bot_file_mb = 20
+audio_seconds = 180
+
+[ingest]
+interval_min = 3
+archive_pages = 12
+pause_sec = 2
+
+[scheduler]
+status_min = 10
+feeds_hours = 6
+backup_min = 60

@@ -1,0 +1,15 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+data/fraudradar.db*
+data/backup/
+data/models/
+data/raw/
+data/.secrets.toml
+.pytest_cache/
+data/.panel_users.toml
+data/feeds/
+*.bak-*
+.claude/
+.impeccable/

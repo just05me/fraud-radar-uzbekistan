@@ -1,0 +1,31 @@
+{% import "_ui.html" as ui %}<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Вход - Fraud Radar</title>
+<link rel="icon" type="image/svg+xml" href="/static/logo.svg">
+<link rel="stylesheet" href="/static/app.css?v=4">
+</head>
+<body>
+<div class="login-wrap">
+  <div class="login materialize">
+    <div class="logo">{{ ui.logo(56) }}</div>
+    <h1 class="t-large">Fraud Radar</h1>
+    <p class="muted" style="margin:6px 0 0">Панель аналитика: кампании, индикаторы, предупреждения</p>
+    <form method="post" action="/panel/login" autocomplete="on">
+      <label class="sr-only" for="login">Логин</label>
+      <input class="input" id="login" name="login" placeholder="Логин" autocomplete="username" required autofocus>
+      <label class="sr-only" for="password">Пароль</label>
+      <input class="input" id="password" name="password" type="password" placeholder="Пароль" autocomplete="current-password" required>
+      {% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+      <button class="btn btn-primary btn-lg" type="submit">Войти</button>
+    </form>
+    <p class="note" style="margin-top:18px">Доступ выдаётся организациям: оператор, ЦБ, МВД, банки. Банк видит только кампании со своими брендами.</p>
+    <p class="note"><a href="/">Проверить сообщение</a></p>
+  </div>
+</div>
+</body>
+</html>

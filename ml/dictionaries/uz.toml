@@ -1,0 +1,20 @@
+# Словарь признаков UZ (латиница; кириллица транслитерируется до сопоставления). ЧЕРНОВИК ИИ - утвердить командой.
+
+[features]
+ask_code = ["sms kod", "sms-kod", "smsdagi kod", "sms orqali kelgan kod", "kodni ayting", "kodni yuboring", "kodni bering", "kodni kiriting", "bir martalik kod", "maxfiy kod", "parolni", "parol", "pin kod", "pin-kod", "kodni aytib", "kelgan kodni", "kodni yozing", "kodni yubor", "kod kelmayapti", "telegram orqali kiring", "tasdiqlash uchun kiring", "kodni tashla"]
+card_data = ["amal qilish muddati", "karta muddati", "muddatini", "cvv", "cvc", "orqa tomonidagi", "karta ma'lumotlari", "karta rekvizitlari", "to'liq karta raqami", "kartangiz rasmini", "karta raqami va", "uch raqam", "kartangizni tasdiqlang", "karta ma'lumotlarini kiriting", "kartani tasdiqlang", "ma'lumotlarini kiriting", "karta raqamini"]
+transfer = ["o'tkazing", "o'tkazib bering", "pul o'tkaz", "oldindan to'lov", "avans", "kartaga", "pul tashlang", "to'lov qiling", "to'lang", "komissiya", "yetkazib berish uchun", "hisobni to'ldiring", "pul yuboring", "depozit", "garov", "sug'urta to'lovi", "xavfsiz hisob", "zaklat", "qo'ying", "qo'yilma", "kiritasiz", "sug'urta", "to'lovdan keyin", "pul tashla"]
+install = ["ilovani o'rnating", "ilovani yuklab", "dasturni o'rnating", "dasturni yuklab", "faylni yuklab", "faylni o'rnating", "yuklab oling", "o'rnatib oling", "ilovani yangilang", "anydesk", "rustdesk", "teamviewer", "masofaviy", "apk"]
+urgency = ["shoshilinch", "zudlik bilan", "darhol", "24 soat ichida", "1 soat ichida", "bugunoq", "oxirgi kun", "tezda", "hoziroq", "ulguring", "aks holda", "kun oxirigacha", "imkon qadar tez", "kechiktirmasdan", "tezroq", "bugun", "juda kerak", "tezda och"]
+threat = ["bloklanadi", "bloklangan", "bloklandi", "jinoiy", "jinoyat", "sudga", "sud qarori", "jarima", "qamoq", "qarzdorlik", "qarzingiz", "militsiya", "politsiya", "ichki ishlar", "prokuratura", "tergov", "shubhali", "ruxsatsiz", "to'xtatiladi", "kredit rasmiylashtirildi", "yechib olindi", "cheklanadi", "o'chiriladi", "yopiladi", "qoidabuzarlik"]
+prize = ["yutuq", "yutdingiz", "yutib oldingiz", "sovrin", "sovg'a", "daromad", "kuniga", "passiv daromad", "investitsiya", "bonus", "kompensatsiya", "pul ishlash", "lotereya", "keshbek", "to'lov olasiz", "kafolatlangan", "mukofot", "ma'qullandi", "sovg'a qilindi", "oyiga", "foyda keltiradi", "foyda olasiz", "to'lov tayinlandi", "bepul o'rgataman", "xavfsiz daromad"]
+safe = ["hech kimga aytmang", "hech kimga bermang", "hech qachon so'ramaydi", "hech qachon so'ramaymiz", "hech kimga bildirmang", "hech kimga ko'rsatmang", "hech kimga aytmaslik"]
+
+[schemes]
+malware_apk = ["apk", "ilovani o'rnating", "faylni yuklab", "rasmlarni ko'ring", "suratlar", "bu sizmi", "videoni ko'ring", "sizning rasmingiz", "ilovani yuklab", "posilka", "jo'natma", "hujjatni ko'ring"]
+tg_takeover = ["ovoz bering", "ovoz berish", "telegram premium", "konkurs", "akkauntingiz", "telegram hisobingiz", "hisobga kirish", "tanlov", "sovg'a telegram", "stars", "kirish kodi", "verifikatsiya"]
+prepayment = ["oldindan to'lov", "yetkazib berish", "sotaman", "sotiladi", "e'lon", "buyurtma", "avans", "bron qilish", "ijara", "olx", "mahsulot", "tovar", "xaridor", "sotuvchi"]
+trading = ["kripto", "birja", "treyding", "treyder", "investitsiya", "aksiyalar", "daromad kafolat", "usdt", "bitcoin", "p2p", "broker", "signal"]
+pyramid = ["do'stlaringizni taklif", "taklif qiling", "referal", "piramida", "kuniga %", "ikki barobar", "matritsa", "jamoa", "lider", "darajasi"]
+bank_call = ["bank xodimi", "xavfsizlik xizmati", "kartangiz bloklandi", "shubhali operatsiya", "bank nomidan", "markaziy bank", "call-markaz", "operator", "bank operatori", "moliyaviy monitoring", "tergovchi", "militsiya xodimi"]
+online_credit = ["kredit", "mikroqarz", "qarz", "kredit rasmiylashtirildi", "kreditni bekor", "onlayn kredit", "nasiya", "muddatli to'lov", "kredit tarixi"]

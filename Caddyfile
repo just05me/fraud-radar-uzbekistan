@@ -1,0 +1,10 @@
+# hoolee.uz starts working once its A records (@ and www) point to 52.59.86.239; sslip.io works right away.
+hoolee.uz, www.hoolee.uz, 52-59-86-239.sslip.io {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+	reverse_proxy app:8000
+}

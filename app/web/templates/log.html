@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Журнал{% endblock %}
+{% block topbar %}
+<div class="crumbs">
+  <h1 class="t-large">Журнал действий</h1>
+  <span class="t-cap">Входы, вердикты, объединения, выгрузки и рассылки. Последние 200 записей.</span>
+</div>
+{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Время</th><th>Кто</th><th>Действие</th><th>Объект</th><th>Детали</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+    <tr>
+      <td class="nowrap num">{{ r.ts|dt('%d.%m %H:%M:%S') }}</td>
+      <td>{{ r.actor }}</td>
+      <td><span class="badge">{{ r.action }}</span></td>
+      <td class="nowrap">{% if r.object_type == 'campaign' and r.object_id %}<a href="/panel/c/{{ r.object_id }}">кампания #{{ r.object_id }}</a>{% elif r.object_type %}{{ r.object_type }} #{{ r.object_id }}{% endif %}</td>
+      <td class="mono t-cap" style="max-width:420px;overflow-wrap:anywhere">{{ r.payload if r.payload and r.payload != "{}" else "" }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5"><div class="empty">Журнал пуст</div></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,215 @@
+{
+ "generated_at": 1797717743,
+ "embed": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+ "labeling_note": "Разметка автоматическая, ручной проверки не было. Синтетические сообщения (шаблоны, черновик ИИ) размечены по шаблону. Цитаты мошеннических сообщений из постов FraudLens (российские каналы) помечены как мошенничество, схема - по словарю и типу FraudLens. Легитимные примеры - посты официальных каналов (МВД, ЦБ, Click) без признаков мошенничества. На синтетике метрики завышены: тексты шаблонные.",
+ "data": {
+  "total": 1808,
+  "train": 1342,
+  "test": 466,
+  "by_source": {
+   "synthetic": 1247,
+   "dataset": 444,
+   "legit": 117
+  },
+  "by_lang": {
+   "uz_lat": 458,
+   "uz_cyr": 393,
+   "ru": 874,
+   "mixed": 79,
+   "other": 4
+  },
+  "by_scheme": {
+   "malware_apk": 126,
+   "not_fraud": 373,
+   "online_credit": 160,
+   "tg_takeover": 138,
+   "bank_call": 321,
+   "other": 224,
+   "prepayment": 172,
+   "trading": 157,
+   "pyramid": 137
+  }
+ },
+ "scheme": {
+  "accuracy": 0.813,
+  "macro_f1": 0.821,
+  "fraud_only_macro_f1": 0.751,
+  "per_class": {
+   "malware_apk": {
+    "precision": 1.0,
+    "recall": 0.953,
+    "f1": 0.976,
+    "support": 43
+   },
+   "tg_takeover": {
+    "precision": 0.826,
+    "recall": 0.731,
+    "f1": 0.776,
+    "support": 52
+   },
+   "prepayment": {
+    "precision": 0.923,
+    "recall": 0.923,
+    "f1": 0.923,
+    "support": 26
+   },
+   "trading": {
+    "precision": 1.0,
+    "recall": 0.942,
+    "f1": 0.97,
+    "support": 52
+   },
+   "pyramid": {
+    "precision": 0.914,
+    "recall": 1.0,
+    "f1": 0.955,
+    "support": 32
+   },
+   "bank_call": {
+    "precision": 0.75,
+    "recall": 0.814,
+    "f1": 0.78,
+    "support": 59
+   },
+   "online_credit": {
+    "precision": 1.0,
+    "recall": 0.302,
+    "f1": 0.464,
+    "support": 53
+   },
+   "other": {
+    "precision": 0.65,
+    "recall": 0.987,
+    "f1": 0.784,
+    "support": 79
+   },
+   "not_fraud": {
+    "precision": 0.768,
+    "recall": 0.757,
+    "f1": 0.763,
+    "support": 70
+   }
+  },
+  "by_lang": {
+   "ru": {
+    "n": 195,
+    "macro_f1": 0.809,
+    "accuracy": 0.826
+   },
+   "uz_lat": {
+    "n": 129,
+    "macro_f1": 0.656,
+    "accuracy": 0.798
+   },
+   "uz_cyr": {
+    "n": 120,
+    "macro_f1": 0.726,
+    "accuracy": 0.8
+   },
+   "mixed": {
+    "n": 21,
+    "macro_f1": 0.231,
+    "accuracy": 0.857
+   }
+  }
+ },
+ "risk": {
+  "n": 466,
+  "auc": 0.828,
+  "t_a": 0.05,
+  "t_c": 0.1,
+  "precision_C": 0.9416058394160584,
+  "fraud_in_A": 0.022727272727272728,
+  "levels": {
+   "A": {
+    "n": 44,
+    "fraud": 1
+   },
+   "B": {
+    "n": 11,
+    "fraud": 8
+   },
+   "C": {
+    "n": 411,
+    "fraud": 387
+   }
+  },
+  "by_lang": {
+   "ru": {
+    "n": 195,
+    "precision_C": 1.0,
+    "fraud_in_A": 0.07692307692307693,
+    "auc": 0.9945054945054945
+   },
+   "uz_lat": {
+    "n": 129,
+    "precision_C": 0.9145299145299145,
+    "fraud_in_A": 0.0,
+    "auc": 0.7633814783347493
+   },
+   "uz_cyr": {
+    "n": 120,
+    "precision_C": 0.9469026548672567,
+    "fraud_in_A": 0.0,
+    "auc": 0.5837526959022286
+   },
+   "mixed": {
+    "n": 21,
+    "precision_C": 0.0,
+    "fraud_in_A": 0.0,
+    "auc": null
+   }
+  },
+  "by_source": {
+   "dataset": {
+    "n": 111,
+    "precision_C": 1.0,
+    "fraud_in_A": 1.0,
+    "scheme_acc": 0.892
+   },
+   "legit": {
+    "n": 34,
+    "precision_C": 0.0,
+    "fraud_in_A": 0.0,
+    "scheme_acc": 0.853
+   },
+   "synthetic": {
+    "n": 321,
+    "precision_C": 0.9584775086505191,
+    "fraud_in_A": 0.0,
+    "scheme_acc": 0.782
+   }
+  },
+  "weights": {
+   "apk": 1.089,
+   "lookalike": 2.338,
+   "punycode": 0.0,
+   "in_feed": 0.0,
+   "shortener": 0.0,
+   "official": -1.338,
+   "ask_code": -0.108,
+   "card_data": -0.91,
+   "transfer": 1.672,
+   "install": 1.285,
+   "urgency": 0.784,
+   "threat": 1.218,
+   "prize": 1.166,
+   "safe": -2.283,
+   "p_not_fraud": -6.11,
+   "max_cos_confirmed": 2.114
+  }
+ },
+ "clusters": {
+  "cos_threshold": 0.85,
+  "pair_precision": 0.9922667955534075,
+  "pairs": 2069,
+  "note": "Чистота = доля пар сообщений с косинусом выше порога, у которых совпадает схема (тест, только мошеннические)."
+ },
+ "notes": [
+  "Реальных размеченных сообщений из Узбекистана нет: узбекские мошеннические примеры только синтетические.",
+  "FraudLens - посты российских каналов; цитаты в них - примеры мошеннических сообщений, не жалобы граждан Узбекистана.",
+  "Признак «похоже на подтверждённую схему» при обучении смоделирован: 30% групп считались подтверждёнными аналитиком.",
+  "Метрики на синтетике завышены: шаблонные тексты легче реальных. Цифры на реальных данных - в разбивке по источникам.",
+  "Тест - отложенные целиком шаблоны и посты (25% групп), поэтому почти-дубликатов обучения в тесте нет."
+ ]
+}
