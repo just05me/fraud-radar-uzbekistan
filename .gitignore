@@ -1,15 +1,34 @@
+# Секреты и ключи - никогда не в git (ключи живут только в .env на сервере)
 .env
-.venv/
-__pycache__/
-*.pyc
+.env.*
+!.env.example
+data/.secrets.toml
+data/.panel_users.toml
+*.pem
+*.key
+
+# Данные: база, бэкапы, модель, сырые и сторонние данные (FraudLens, посты Telegram, фиды угроз)
 data/fraudradar.db*
+*.db
+*.db-wal
+*.db-shm
+*.sqlite3
 data/backup/
 data/models/
 data/raw/
-data/.secrets.toml
-.pytest_cache/
-data/.panel_users.toml
 data/feeds/
 *.bak-*
+
+# Внутренние материалы команды - не для публичного репозитория
+docs/execution-plan-24h.md
+docs/team-gdocs/
+docs/hackathon/
+docs/archive/
+
+# Окружение, кэши и служебные папки инструментов
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
 .claude/
 .impeccable/
