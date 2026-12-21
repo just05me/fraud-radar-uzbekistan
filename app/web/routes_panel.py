@@ -16,8 +16,8 @@ from app.core.texts import t
 from app.core.types import FRAUD_SCHEMES
 from app.state import state
 from app.warnings.service import sanitize
-from app.web.common import (COOKIE, SESSION_AGE, TYPE_LABEL, brand_scope, check_csrf, get_lang, loads, make_session, opt_user,
-                            page, read_session, require_user, shell_texts, templates)
+from app.web.common import (COOKIE, SESSION_AGE, TYPE_LABEL, brand_scope, can_edit_catalog, check_csrf, get_lang, loads,
+                            make_session, opt_user, page, read_session, require_user, shell_texts, templates)
 
 router = APIRouter(prefix="/panel")
 EXPORT_TYPES = ("phone", "card", "domain", "url", "handle", "apk_hash")
@@ -33,6 +33,30 @@ async def campaign_or_404(cid: int, sess: dict):
     if scope is not None and not set(loads(c["brands"], [])) & set(scope):
         raise HTTPException(404)
     return c
+
+
+async def campaign_in_scope(cid: int | None, sess: dict | None):
+    """The campaign (following merges) if this session may see it, else None. Same rule as the bot."""
+    seen: set[int] = set()
+    while cid and cid not in seen:
+        seen.add(cid)
+        c = await state.repo.get_campaign(cid)
+        if not c:
+            return None
+        if c["merged_into"]:
+            cid = c["merged_into"]
+            continue
+        scope = brand_scope(sess)
+        return c if scope is None or set(loads(c["brands"], [])) & set(scope) else None
+    return None
+
+
+async def warning_or_404(wid: int, sess: dict):
+    """A bank analyst may act only on warnings of its own campaigns: approve sends to every subscriber."""
+    w = await state.repo.get_warning(wid)
+    if not w or not await campaign_in_scope(w["campaign_id"], sess):
+        raise HTTPException(404)
+    return w
 
 
 # ---------------- auth
@@ -104,8 +128,9 @@ async def campaign_rows(request: Request, sess: dict = Depends(require_user), sc
 async def campaign(request: Request, cid: int, sess: dict = Depends(require_user)):
     c = await campaign_or_404(cid, sess)
     daily = await state.repo.campaign_daily(cid)
-    chart = {"labels": [d["d"] for d in daily], "all": [d["n"] for d in daily], "c": [d["c"] or 0 for d in daily]}
     lang = get_lang(request)
+    chart = {"labels": [d["d"] for d in daily], "all": [d["n"] for d in daily], "c": [d["c"] or 0 for d in daily],
+             "label_c": t(lang, "card", "chart_c"), "label_rest": t(lang, "card", "chart_rest")}
     ctx = {"c": c, "chart": orjson.dumps(chart).decode(), "days": len(daily), "br": loads(c["brands"], []),
            "scheme_name": t(lang, "scheme", c["scheme"] or "other"), "advice": t(lang, "advice", c["scheme"] or "other")}
     if not sess:
@@ -126,6 +151,8 @@ async def campaign(request: Request, cid: int, sess: dict = Depends(require_user
 
 @router.get("/c/{cid}/export.{fmt}")
 async def export(cid: int, fmt: str, sess: dict = Depends(require_user)):
+    if fmt not in ("csv", "json"):
+        raise HTTPException(404)
     c = await campaign_or_404(cid, sess)
     inds = [r for r in await state.repo.campaign_indicators(cid) if r["type"] in EXPORT_TYPES]
     await state.repo.log(sess["u"], "export_" + fmt, "campaign", cid, {"indicators": len(inds)}, sess.get("org"))
@@ -183,6 +210,8 @@ async def merge(request: Request, cid: int, other: str = Form(...), csrf: str = 
         oid = int(other.strip().lstrip("#"))
     except ValueError:
         return RedirectResponse(f"/panel/c/{cid}?err=merge", status_code=303)
+    if not await campaign_in_scope(oid, sess):
+        return RedirectResponse(f"/panel/c/{cid}?err=merge", status_code=303)
     new = await state.engine.merge(cid, oid, sess["u"])
     return RedirectResponse(f"/panel/c/{new or cid}?ok=merge" if new else f"/panel/c/{cid}?err=merge", status_code=303)
 
@@ -190,6 +219,10 @@ async def merge(request: Request, cid: int, other: str = Form(...), csrf: str = 
 @router.post("/s/{sid}/split")
 async def split(request: Request, sid: int, csrf: str = Form(""), cid: int = Form(0), sess: dict = Depends(require_user)):
     check_csrf(request, sess, csrf)
+    if brand_scope(sess) is not None:
+        sig = await state.repo.get_signal(sid)
+        if not sig or not await campaign_in_scope(sig["campaign_id"], sess):
+            raise HTTPException(404)
     ok = await state.engine.split(sid, sess["u"])
     return RedirectResponse(f"/panel/c/{cid}?ok=split" if ok else f"/panel/c/{cid}?err=split", status_code=303)
 
@@ -210,8 +243,9 @@ async def warn(request: Request, cid: int, csrf: str = Form(""), sess: dict = De
 # ---------------- warnings queue
 @router.get("/queue", response_class=HTMLResponse)
 async def queue(request: Request, sess: dict = Depends(require_user)):
-    queued = await state.repo.warnings_list(("queued",))
-    done = await state.repo.warnings_list(("sent", "recalled", "rejected"))
+    queued = [w for w in await state.repo.warnings_list(("queued",)) if await campaign_in_scope(w["campaign_id"], sess)]
+    done = [w for w in await state.repo.warnings_list(("sent", "recalled", "rejected"))
+            if await campaign_in_scope(w["campaign_id"], sess)]
     subs = await state.repo.val("SELECT COUNT(*) FROM subscriber", (), 0)
     return await page(request, "queue.html", sess, nav="queue", queued=queued, done=done, subs=subs)
 
@@ -220,6 +254,7 @@ async def queue(request: Request, sess: dict = Depends(require_user)):
 async def approve(request: Request, wid: int, text_ru: str = Form(""), text_uz: str = Form(""), csrf: str = Form(""),
                   sess: dict = Depends(require_user)):
     check_csrf(request, sess, csrf)
+    await warning_or_404(wid, sess)
     n = await state.warnings.send(wid, sess["u"], text_ru or None, text_uz or None)
     return RedirectResponse(f"/panel/queue?ok=sent&n={n}", status_code=303)
 
@@ -227,6 +262,7 @@ async def approve(request: Request, wid: int, text_ru: str = Form(""), text_uz: 
 @router.post("/w/{wid}/reject")
 async def reject(request: Request, wid: int, csrf: str = Form(""), sess: dict = Depends(require_user)):
     check_csrf(request, sess, csrf)
+    await warning_or_404(wid, sess)
     await state.warnings.reject(wid, sess["u"])
     return RedirectResponse("/panel/queue?ok=rejected", status_code=303)
 
@@ -234,6 +270,7 @@ async def reject(request: Request, wid: int, csrf: str = Form(""), sess: dict = 
 @router.post("/w/{wid}/recall")
 async def recall(request: Request, wid: int, csrf: str = Form(""), sess: dict = Depends(require_user)):
     check_csrf(request, sess, csrf)
+    await warning_or_404(wid, sess)
     n = await state.warnings.recall(wid, sess["u"])
     return RedirectResponse(f"/panel/queue?ok=recalled&n={n}", status_code=303)
 
@@ -266,7 +303,8 @@ async def regions(request: Request, sess: dict = Depends(require_user)):
     sig = {r["region"]: {"n": r["n"], "reporters": r["reporters"]} for r in await state.repo.region_signals()}
     return await page(request, "regions.html", sess, nav="regions", base=base, base_notes=_csv_notes(od / "regions_baseline.csv"),
                 siat=siat, siat_notes=_csv_notes(od / "siat_901.csv"), sig=sig,
-                siat_json=orjson.dumps({"labels": [r["year"] for r in siat], "values": [int(r["frauds"]) for r in siat]}).decode())
+                siat_json=orjson.dumps({"labels": [r["year"] for r in siat], "values": [int(r["frauds"]) for r in siat],
+                                        "label": t(get_lang(request), "shell", "reg_chart_label")}).decode())
 
 
 @router.get("/metrics", response_class=HTMLResponse)
@@ -287,7 +325,7 @@ async def metrics(request: Request, sess: dict = Depends(require_user)):
 
 @router.get("/log", response_class=HTMLResponse)
 async def action_log(request: Request, sess: dict = Depends(require_user)):
-    rows = await state.repo.q("SELECT * FROM action_log ORDER BY id DESC LIMIT 200")
+    rows = await state.repo.action_log_rows(sess.get("org") if brand_scope(sess) is not None else None)
     return await page(request, "log.html", sess, nav="log", rows=rows)
 
 
@@ -305,6 +343,8 @@ async def update_scheme(
     sess: dict = Depends(require_user),
 ):
     check_csrf(request, sess, csrf)
+    if not can_edit_catalog(sess):
+        raise HTTPException(403)
     row = await state.repo.get_scheme(sid)
     if not row:
         raise HTTPException(404)

@@ -52,10 +52,19 @@ class RiskModel:
         p = 1.0 / (1.0 + math.exp(-max(-30.0, min(30.0, z))))
         return min(self.hi, max(self.lo, p))
 
-    def level(self, p: float, hard: str | None) -> str:
-        if hard or p >= self.t_c:
+    def level(self, p: float, hard: str | None, evidence: bool = True) -> str:
+        """C («высокий риск») needs a hard rule or at least one concrete red flag: on the model score alone the most a
+        message gets is B («подозрительно»), so an ordinary delivery notice is never called high risk."""
+        if hard:
             return "C"
+        if p >= self.t_c:
+            return "C" if evidence else "B"
         return "A" if p < self.t_a else "B"
+
+    @staticmethod
+    def evidence(f: dict) -> bool:
+        """A concrete red flag (the same list the reasons explain)."""
+        return any(f.get(n, 0.0) > (0.6 if n == "max_cos_confirmed" else 0) for n in RED_FLAGS)
 
     def contributions(self, f: dict) -> dict[str, float]:
         return {n: round(float(w * f.get(n, 0.0)), 4) for w, n in zip(self.w, self.names)}

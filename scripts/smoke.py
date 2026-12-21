@@ -15,9 +15,10 @@ with httpx.Client(base_url=base, timeout=40, follow_redirects=False) as c:
     h = c.get("/health")
     print("health", h.status_code, h.json())
     ok &= h.status_code == 200
-    # shared screens are public; analyst screens redirect to the login page
-    for path, want in (("/", 200), ("/?lang=uz", 200), ("/panel", 200), ("/panel/regions", 200), ("/panel/metrics", 200),
-                       ("/more", 200), ("/panel/login", 200), ("/panel/queue", 303), ("/panel/log", 303), ("/opendata/aggregates.csv", 200)):
+    # the check, the scheme catalogue and open data are public; every analyst screen redirects to the login page
+    for path, want in (("/", 200), ("/?lang=uz", 200), ("/schemes", 200), ("/schemes/1", 200), ("/more", 200), ("/panel/login", 200),
+                       ("/panel", 303), ("/panel/regions", 303), ("/panel/metrics", 303), ("/panel/queue", 303), ("/panel/log", 303),
+                       ("/opendata/aggregates.csv", 200)):
         r = c.get(path)
         print(path, r.status_code)
         ok &= r.status_code == want

@@ -1,0 +1,1250 @@
+[
+ {
+  "area": "public",
+  "name": "GET / renders the check form with i18n",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "public",
+  "name": "HEAD / is allowed",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "public",
+  "name": "?lang=uz switches the interface and stores the choice",
+  "ok": true,
+  "detail": "fr_lang=uz; Max-Age=31536000; Path=/; SameSite=lax"
+ },
+ {
+  "area": "public",
+  "name": "public shell hides analyst screens",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "public",
+  "name": "/schemes lists 9 CB categories",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "public",
+  "name": "/schemes/1 opens",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "public",
+  "name": "/schemes/2 opens",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "public",
+  "name": "/schemes/3 opens",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "public",
+  "name": "/schemes/4 opens",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "public",
+  "name": "/schemes/5 opens",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "public",
+  "name": "/schemes/6 opens",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "public",
+  "name": "/schemes/7 opens",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "public",
+  "name": "/schemes/8 opens",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "public",
+  "name": "/schemes/9 opens",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "public",
+  "name": "/schemes/malware_apk opens",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "public",
+  "name": "/schemes/gaming opens",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "public",
+  "name": "/schemes/0 is 404",
+  "ok": true,
+  "detail": "404"
+ },
+ {
+  "area": "public",
+  "name": "/schemes/999 is 404",
+  "ok": true,
+  "detail": "404"
+ },
+ {
+  "area": "public",
+  "name": "/schemes/abc is 404",
+  "ok": true,
+  "detail": "404"
+ },
+ {
+  "area": "public",
+  "name": "/schemes/not_fraud is 404",
+  "ok": true,
+  "detail": "404"
+ },
+ {
+  "area": "public",
+  "name": "scheme search q='установка' finds /schemes/1",
+  "ok": false,
+  "detail": "not found"
+ },
+ {
+  "area": "public",
+  "name": "scheme search q='Установка' finds /schemes/1",
+  "ok": false,
+  "detail": "not found"
+ },
+ {
+  "area": "public",
+  "name": "scheme search q='УСТАНОВКА' finds /schemes/1",
+  "ok": false,
+  "detail": "not found"
+ },
+ {
+  "area": "public",
+  "name": "scheme search q='apk' finds /schemes/1",
+  "ok": true,
+  "detail": "not found"
+ },
+ {
+  "area": "public",
+  "name": "scheme search q='APK' finds /schemes/1",
+  "ok": true,
+  "detail": "not found"
+ },
+ {
+  "area": "public",
+  "name": "scheme search q='Захват' finds /schemes/3",
+  "ok": false,
+  "detail": "not found"
+ },
+ {
+  "area": "public",
+  "name": "scheme search q='захват' finds /schemes/3",
+  "ok": false,
+  "detail": "not found"
+ },
+ {
+  "area": "public",
+  "name": "scheme search q='telegram' finds /schemes/3",
+  "ok": true,
+  "detail": "not found"
+ },
+ {
+  "area": "public",
+  "name": "scheme search q='Telegram' finds /schemes/3",
+  "ok": true,
+  "detail": "not found"
+ },
+ {
+  "area": "public",
+  "name": "scheme search q='кредит' finds /schemes/7",
+  "ok": true,
+  "detail": "not found"
+ },
+ {
+  "area": "public",
+  "name": "scheme search q='Платежи' finds /schemes/8",
+  "ok": false,
+  "detail": "not found"
+ },
+ {
+  "area": "public",
+  "name": "/more renders",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "public",
+  "name": "/health ok with counters",
+  "ok": true,
+  "detail": "{'status': 'ok', 'db': True, 'gemini': False, 'bot': 'off', 'embed': 'sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2', 'feeds_age_h': 0.1, 'feeds': {'urls': 300, 'hashes': 0}, 'queue': 0, 'uptime_s': 184, 'signals': 6429, 'eligible': 6138, 'citizen': 5, 'channel': 38, 'dataset': 6327, 'synthetic': 59, 'campaigns': 7, 'live_campaigns': 5, 'in_campaigns': 961}"
+ },
+ {
+  "area": "public",
+  "name": "/opendata/aggregates.csv: header and only cells n>=10",
+  "ok": true,
+  "detail": "[['scheme', 'region', 'week', 'age_group', 'gender', 'reports']]"
+ },
+ {
+  "area": "public",
+  "name": "opendata attachment header",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "public",
+  "name": "webhook without secret is 403",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "public",
+  "name": "webhook with wrong secret is 403",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "public",
+  "name": "static /static/app.css",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "public",
+  "name": "static /static/app.js",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "public",
+  "name": "static /static/check.js",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "public",
+  "name": "static /static/logo.svg",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "public",
+  "name": "static /static/vendor/htmx.min.js",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "public",
+  "name": "static /static/vendor/chart.umd.min.js",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "public",
+  "name": "static /static/vendor/cytoscape.min.js",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "public",
+  "name": "unknown path is 404",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "public",
+  "name": "API docs are off",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "api_check",
+  "name": "empty text -> 400 empty",
+  "ok": true,
+  "detail": "{\"status\":\"failed\",\"error\":\"empty\",\"message\":\"Перешлите полный текст сообщения, ссылку или скриншот.\"}"
+ },
+ {
+  "area": "api_check",
+  "name": "whitespace only -> 400",
+  "ok": true,
+  "detail": "400"
+ },
+ {
+  "area": "api_check",
+  "name": "«привет» -> N, no category",
+  "ok": true,
+  "detail": "{'status': 'insufficient', 'error': None, 'level': 'N', 'title': 'Недостаточно данных для оценки', 'short': 'нет данных', 'verdict': 'Не хватает данных', 'scheme': None, 'scheme_name': None, 'reasons': [], 'advice': None, 'campaign': None, 'reported': None, 'extracted': None, 'apk': None, 'message': 'Перешлите полный текст сообщения, ссылку или скриншот.', 'status_label': 'Явных признаков мошенничества не обнаружено', 'category_label': 'Не удалось определить', 'scheme_id': None, 'detected_signs': [], 'indicators': [], 'similar_count': 0, 'campaign_info': None, 'recommendations': ['Перепроверьт"
+ },
+ {
+  "area": "api_check",
+  "name": "first check sets an HttpOnly fr_web cookie",
+  "ok": true,
+  "detail": "fr_web=8c33db7a464e493781c70ecf4a4a4aa4; HttpOnly; Max-Age=31536000; Path=/; SameSite=lax"
+ },
+ {
+  "area": "api_check",
+  "name": "RU bank-call message -> B/C, «звонок от банка», no risk number",
+  "ok": true,
+  "detail": "{'level': 'C', 'scheme': 'bank_call', 'scheme_id': 2}"
+ },
+ {
+  "area": "api_check",
+  "name": "phone shown masked to citizen",
+  "ok": true,
+  "detail": "[{'type': 'domain', 'label': 'Домен', 'value': 'payme-uz.click'}, {'type': 'brand', 'label': 'Упомянутый бренд', 'value': 'payme'}, {'type': 'brand', 'label': 'Упомянутый бренд', 'value': 'click'}]"
+ },
+ {
+  "area": "api_check",
+  "name": "domain indicator shown",
+  "ok": true,
+  "detail": "[{'type': 'domain', 'label': 'Домен', 'value': 'payme-uz.click'}, {'type': 'brand', 'label': 'Упомянутый бренд', 'value': 'payme'}, {'type': 'brand', 'label': 'Упомянутый бренд', 'value': 'click'}]"
+ },
+ {
+  "area": "api_check",
+  "name": "detected signs and recommendations present",
+  "ok": true,
+  "detail": "{'status': 'ok', 'error': None, 'level': 'C', 'title': 'Уровень C - высокий риск: вероятно, мошенничество', 'short': 'высокий', 'verdict': 'Похоже на мошенничество', 'scheme': 'bank_call', 'scheme_name': 'звонок или сообщение «от банка»', 'reasons': ['домен похож на payme.uz, но не официальный', 'угроза блокировкой, штрафом или делом', 'просьба сообщить код из SMS или пароль'], 'advice': 'Банк никогда не просит код из SMS, CVV или перевод на «безопасный счёт». Положите трубку и сами позвоните в банк по номеру с карты.', 'campaign': 'Похоже на сообщения, о которых уже сообщили 21 чел. за 3 дн.'"
+ },
+ {
+  "area": "api_check",
+  "name": "UZ lat bank-call -> B/C bank_call, uz labels",
+  "ok": true,
+  "detail": "{'level': 'C', 'scheme': 'bank_call', 'status_label': 'Yuqori xavf'}"
+ },
+ {
+  "area": "api_check",
+  "name": "UZ cyr bank-call -> B/C bank_call, uz labels",
+  "ok": true,
+  "detail": "{'level': 'C', 'scheme': 'bank_call', 'status_label': 'Yuqori xavf'}"
+ },
+ {
+  "area": "api_check",
+  "name": "benign everyday messages are not B/C (8 cases)",
+  "ok": false,
+  "detail": "[('Ваш заказ №48213 доставлен в пункт выдач', 'C', 'other'), ('Mama, bugun kechqurun uyga kech qaytaman', 'C', 'pyramid')]"
+ },
+ {
+  "area": "api_check",
+  "name": "Cyrillic «е» in paymе.uz -> B/C with a look-alike reason",
+  "ok": true,
+  "detail": "['домен похож на payme.uz, но не официальный', 'в адресе смешаны алфавиты или punycode']"
+ },
+ {
+  "area": "api_check",
+  "name": "bare punycode link -> B/C",
+  "ok": true,
+  "detail": "{'level': 'C', 'detected_signs': ['в адресе смешаны алфавиты или punycode']}"
+ },
+ {
+  "area": "api_check",
+  "name": "bare look-alike link -> B/C",
+  "ok": true,
+  "detail": "C"
+ },
+ {
+  "area": "api_check",
+  "name": "official payme.uz alone is not C",
+  "ok": true,
+  "detail": "{'level': 'A', 'detected_signs': ['Проверено: ссылки и домены, номера и карты, просьбы о деньгах и кодах, сходство с известными схемами.']}"
+ },
+ {
+  "area": "api_check",
+  "name": "no full card or phone number in the citizen answer",
+  "ok": true,
+  "detail": "[{'type': 'card', 'label': 'Карта', 'value': '8600 **** **** 9012'}]"
+ },
+ {
+  "area": "api_check",
+  "name": "scammer card shown masked as indicator",
+  "ok": true,
+  "detail": "[{'type': 'card', 'label': 'Карта', 'value': '8600 **** **** 9012'}]"
+ },
+ {
+  "area": "api_check",
+  "name": "20k-char text answered (cut to 5000)",
+  "ok": true,
+  "detail": "(200, 179)"
+ },
+ {
+  "area": "api_check",
+  "name": "emoji-only -> N",
+  "ok": true,
+  "detail": "N"
+ },
+ {
+  "area": "api_check",
+  "name": "HTML in text accepted as plain text",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "api_check",
+  "name": "image without Gemini -> failed + «перешлите текстом»",
+  "ok": true,
+  "detail": "{'status': 'failed', 'error': 'extract_unavailable', 'level': 'N', 'title': 'Недостаточно данных для оценки', 'short': 'нет данных', 'verdict': 'Не хватает данных', 'scheme': None, 'scheme_name': None, 'reasons': [], 'advice': None, 'campaign': None, 'reported': None, 'extracted': None, 'apk': None, 'message': 'Не получилось прочитать изображение или аудио. Перешлите, пожалуйста, текст сообщения.'}"
+ },
+ {
+  "area": "api_check",
+  "name": "image + text without Gemini -> text still analysed",
+  "ok": true,
+  "detail": "ok"
+ },
+ {
+  "area": "api_check",
+  "name": "audio without Gemini -> failed + «перешлите текстом»",
+  "ok": true,
+  "detail": "{'status': 'failed', 'error': 'extract_unavailable', 'level': 'N', 'title': 'Недостаточно данных для оценки', 'short': 'нет данных', 'verdict': 'Не хватает данных', 'scheme': None, 'scheme_name': None, 'reasons': [], 'advice': None, 'campaign': None, 'reported': None, 'extracted': None, 'apk': None, 'message': 'Не получилось прочитать изображение или аудио. Перешлите, пожалуйста, текст сообщения.'}"
+ },
+ {
+  "area": "api_check",
+  "name": "APK with READ_SMS -> C, dangerous permission shown",
+  "ok": true,
+  "detail": "{'status': 'ok', 'error': None, 'level': 'C', 'title': 'Уровень C - высокий риск: вероятно, мошенничество', 'short': 'высокий', 'verdict': 'Похоже на мошенничество', 'scheme': 'malware_apk', 'scheme_name': 'вредоносное приложение (APK)', 'reasons': ['файл .apk или приложение не из магазина'], 'advice': 'Не устанавливайте файл. Если уже установили - отключите интернет, удалите приложение и позвоните в свой банк по номеру с обратной стороны карты.', 'campaign': None, 'reported': None, 'extracted': None, 'apk': {'package': None, 'dangerous': ['READ_SMS']}, 'message': None, 'status_label': 'Высоки"
+ },
+ {
+  "area": "api_check",
+  "name": "unsupported file -> failed/unsupported",
+  "ok": true,
+  "detail": "{'status': 'failed', 'error': 'unsupported', 'level': 'N', 'title': 'Недостаточно данных для оценки', 'short': 'нет данных', 'verdict': 'Не хватает данных', 'scheme': None, 'scheme_name': None, 'reasons': [], 'advice': None, 'campaign': None, 'reported': None, 'extracted': None, 'apk': None, 'message': 'Этот формат не поддерживается. Пришлите текст, скриншот, аудио или APK.'}"
+ },
+ {
+  "area": "api_check",
+  "name": "image over 10 MB -> 413",
+  "ok": true,
+  "detail": "413"
+ },
+ {
+  "area": "api_check",
+  "name": "31st request per minute from one IP -> 429",
+  "ok": true,
+  "detail": "[200, 200, 429]"
+ },
+ {
+  "area": "api_check",
+  "name": "one web reporter: first 20/h counted, the rest counted=0",
+  "ok": true,
+  "detail": "[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0]"
+ },
+ {
+  "area": "api_check",
+  "name": "/api/profile stores age, gender, region",
+  "ok": true,
+  "detail": "('25_34', 'female', 'samarkand', 1)"
+ },
+ {
+  "area": "api_check",
+  "name": "/api/profile ignores invalid values",
+  "ok": true,
+  "detail": "('25_34', 'female', 'samarkand')"
+ },
+ {
+  "area": "api_check",
+  "name": "/api/profile without cookie -> 400",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "area": "api_check",
+  "name": "/api/subscribe on the website -> 400 telegram_only",
+  "ok": true,
+  "detail": "{\"ok\":false,\"error\":\"telegram_only\"}"
+ },
+ {
+  "area": "api_check",
+  "name": "mini app check with valid initData -> channel miniapp, hashed reporter",
+  "ok": true,
+  "detail": "{'channel': 'miniapp', 'reporter_id': 'e52d0b814f998b0f1061dd7878c986c7'}"
+ },
+ {
+  "area": "api_check",
+  "name": "mini app subscribe stores chat_id and language",
+  "ok": true,
+  "detail": "{'chat_id': 7770001, 'lang': 'uz'}"
+ },
+ {
+  "area": "api_check",
+  "name": "mini app unsubscribe removes chat_id",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "api_check",
+  "name": "tampered initData is treated as a plain web check",
+  "ok": true,
+  "detail": "web"
+ },
+ {
+  "area": "api_check",
+  "name": "expired initData cannot subscribe",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "storage",
+  "name": "no processing_error on citizen signals",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "area": "storage",
+  "name": "reporter's own card masked in stored text",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "area": "storage",
+  "name": "scammer card stored in full as indicator (analyst only)",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "area": "storage",
+  "name": "reporter's own card not stored as indicator",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "area": "panel",
+  "name": "/panel without session -> 303 /panel/login",
+  "ok": true,
+  "detail": "303"
+ },
+ {
+  "area": "panel",
+  "name": "HTMX without session -> 401 + HX-Redirect",
+  "ok": true,
+  "detail": "(401, {'date': 'Sun, 20 Dec 2026 09:25:42 GMT', 'server': 'uvicorn', 'hx-redirect': '/panel/login', 'content-length': '25', 'content-type': 'application/json'})"
+ },
+ {
+  "area": "panel",
+  "name": "/panel/regions needs login",
+  "ok": true,
+  "detail": "303"
+ },
+ {
+  "area": "panel",
+  "name": "/panel/metrics needs login",
+  "ok": true,
+  "detail": "303"
+ },
+ {
+  "area": "panel",
+  "name": "/panel/queue needs login",
+  "ok": true,
+  "detail": "303"
+ },
+ {
+  "area": "panel",
+  "name": "/panel/log needs login",
+  "ok": true,
+  "detail": "303"
+ },
+ {
+  "area": "panel",
+  "name": "/panel/c/1 needs login",
+  "ok": true,
+  "detail": "303"
+ },
+ {
+  "area": "panel",
+  "name": "/panel/c/1/export.csv needs login",
+  "ok": true,
+  "detail": "303"
+ },
+ {
+  "area": "panel",
+  "name": "/panel/c/1/graph.json needs login",
+  "ok": true,
+  "detail": "303"
+ },
+ {
+  "area": "panel",
+  "name": "login form renders",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "panel",
+  "name": "wrong password -> 401",
+  "ok": true,
+  "detail": "401"
+ },
+ {
+  "area": "panel",
+  "name": "failed login is logged",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "area": "panel",
+  "name": "correct login -> 303 /panel + HttpOnly SameSite=Lax cookie",
+  "ok": true,
+  "detail": "fr_panel=.ejyrvipvsljknuqnt0zjzcxt0lhkl0pxsjluucrozesbsuuxpbylluqxqwti8xjzu4gibkwjpskkqykpiscjpklevjrijavowb2lovwckakyacnfrwlabmrofnqkh1fyvkrfzy5biwgut49fuqnslqanmch5.ayeffw.xktudmm2bgrumnxsvz_o6msd2j0; httponly; max-age=43200; path=/; samesite=lax"
+ },
+ {
+  "area": "panel",
+  "name": "login page redirects a signed-in analyst",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "panel",
+  "name": "campaign list renders (live)",
+  "ok": true,
+  "detail": "(200, 6)"
+ },
+ {
+  "area": "panel",
+  "name": "status=all shows every campaign",
+  "ok": true,
+  "detail": "(8, 8)"
+ },
+ {
+  "area": "panel",
+  "name": "/panel/rows status=new",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "panel",
+  "name": "/panel/rows status=active",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "panel",
+  "name": "/panel/rows status=quiet",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "panel",
+  "name": "/panel/rows status=resumed",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "panel",
+  "name": "/panel/rows status=live",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "panel",
+  "name": "filter scheme=malware_apk",
+  "ok": true,
+  "detail": "(1, 1)"
+ },
+ {
+  "area": "panel",
+  "name": "filter scheme=tg_takeover",
+  "ok": true,
+  "detail": "(2, 2)"
+ },
+ {
+  "area": "panel",
+  "name": "filter scheme=prepayment",
+  "ok": true,
+  "detail": "(2, 2)"
+ },
+ {
+  "area": "panel",
+  "name": "filter scheme=trading",
+  "ok": true,
+  "detail": "(0, 0)"
+ },
+ {
+  "area": "panel",
+  "name": "filter scheme=pyramid",
+  "ok": true,
+  "detail": "(0, 0)"
+ },
+ {
+  "area": "panel",
+  "name": "filter scheme=bank_call",
+  "ok": true,
+  "detail": "(2, 2)"
+ },
+ {
+  "area": "panel",
+  "name": "filter scheme=online_credit",
+  "ok": true,
+  "detail": "(1, 1)"
+ },
+ {
+  "area": "panel",
+  "name": "filter scheme=other",
+  "ok": true,
+  "detail": "(0, 0)"
+ },
+ {
+  "area": "panel",
+  "name": "filter source=citizen",
+  "ok": true,
+  "detail": "(2, 2)"
+ },
+ {
+  "area": "panel",
+  "name": "filter source=channel",
+  "ok": true,
+  "detail": "(0, 0)"
+ },
+ {
+  "area": "panel",
+  "name": "filter source=dataset",
+  "ok": true,
+  "detail": "(2, 2)"
+ },
+ {
+  "area": "panel",
+  "name": "filter source=synthetic",
+  "ok": true,
+  "detail": "(5, 5)"
+ },
+ {
+  "area": "panel",
+  "name": "sort=last",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "panel",
+  "name": "sort=signals",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "panel",
+  "name": "sort=growth",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "panel",
+  "name": "sort=first",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "panel",
+  "name": "sort=bogus",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "panel",
+  "name": "search by #id",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "area": "panel",
+  "name": "search by indicator 'click-uz.top'",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "area": "panel",
+  "name": "search by indicator 'CLICK-UZ.TOP'",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "area": "panel",
+  "name": "search query is escaped in the page",
+  "ok": true,
+  "detail": "reflected"
+ },
+ {
+  "area": "panel",
+  "name": "campaign card #1 renders",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "panel",
+  "name": "export.csv #1",
+  "ok": true,
+  "detail": "(200, [['type', 'value', 'first_seen', 'last_seen', 'signals', 'in_threat_feed', 'campaign_id', 'scheme', 'campaign_first_signal', 'campaign_last_signal', 'campaign_signals']])"
+ },
+ {
+  "area": "panel",
+  "name": "export.json #1",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "panel",
+  "name": "graph.json #1",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "panel",
+  "name": "campaign card #2 renders",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "panel",
+  "name": "export.csv #2",
+  "ok": true,
+  "detail": "(200, [['type', 'value', 'first_seen', 'last_seen', 'signals', 'in_threat_feed', 'campaign_id', 'scheme', 'campaign_first_signal', 'campaign_last_signal', 'campaign_signals']])"
+ },
+ {
+  "area": "panel",
+  "name": "export.json #2",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "panel",
+  "name": "graph.json #2",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "panel",
+  "name": "campaign card #3 renders",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "panel",
+  "name": "export.csv #3",
+  "ok": true,
+  "detail": "(200, [['type', 'value', 'first_seen', 'last_seen', 'signals', 'in_threat_feed', 'campaign_id', 'scheme', 'campaign_first_signal', 'campaign_last_signal', 'campaign_signals']])"
+ },
+ {
+  "area": "panel",
+  "name": "export.json #3",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "panel",
+  "name": "graph.json #3",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "panel",
+  "name": "campaign card #4 renders",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "panel",
+  "name": "export.csv #4",
+  "ok": true,
+  "detail": "(200, [['type', 'value', 'first_seen', 'last_seen', 'signals', 'in_threat_feed', 'campaign_id', 'scheme', 'campaign_first_signal', 'campaign_last_signal', 'campaign_signals']])"
+ },
+ {
+  "area": "panel",
+  "name": "export.json #4",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "panel",
+  "name": "graph.json #4",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "panel",
+  "name": "campaign card #5 renders",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "panel",
+  "name": "export.csv #5",
+  "ok": true,
+  "detail": "(200, [['type', 'value', 'first_seen', 'last_seen', 'signals', 'in_threat_feed', 'campaign_id', 'scheme', 'campaign_first_signal', 'campaign_last_signal', 'campaign_signals']])"
+ },
+ {
+  "area": "panel",
+  "name": "export.json #5",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "panel",
+  "name": "graph.json #5",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "panel",
+  "name": "campaign card #6 renders",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "panel",
+  "name": "export.csv #6",
+  "ok": true,
+  "detail": "(200, [['type', 'value', 'first_seen', 'last_seen', 'signals', 'in_threat_feed', 'campaign_id', 'scheme', 'campaign_first_signal', 'campaign_last_signal', 'campaign_signals']])"
+ },
+ {
+  "area": "panel",
+  "name": "export.json #6",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "panel",
+  "name": "graph.json #6",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "panel",
+  "name": "campaign card #7 renders",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "panel",
+  "name": "export.csv #7",
+  "ok": true,
+  "detail": "(200, [['type', 'value', 'first_seen', 'last_seen', 'signals', 'in_threat_feed', 'campaign_id', 'scheme', 'campaign_first_signal', 'campaign_last_signal', 'campaign_signals']])"
+ },
+ {
+  "area": "panel",
+  "name": "export.json #7",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "panel",
+  "name": "graph.json #7",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "panel",
+  "name": "campaign card #8 renders",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "panel",
+  "name": "export.csv #8",
+  "ok": true,
+  "detail": "(200, [['type', 'value', 'first_seen', 'last_seen', 'signals', 'in_threat_feed', 'campaign_id', 'scheme', 'campaign_first_signal', 'campaign_last_signal', 'campaign_signals']])"
+ },
+ {
+  "area": "panel",
+  "name": "export.json #8",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "panel",
+  "name": "graph.json #8",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "panel",
+  "name": "export.xml -> 404",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "panel",
+  "name": "missing campaign -> 404",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "panel",
+  "name": "/panel/queue renders for analyst",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "panel",
+  "name": "/panel/regions renders for analyst",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "panel",
+  "name": "/panel/metrics renders for analyst",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "panel",
+  "name": "/panel/log renders for analyst",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "panel",
+  "name": "/more renders for analyst",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "panel",
+  "name": "/schemes renders for analyst",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "area": "panel",
+  "name": "regions shows the open-data captions",
+  "ok": false,
+  "detail": "captions missing"
+ },
+ {
+  "area": "panel",
+  "name": "verdict without CSRF -> 403",
+  "ok": true,
+  "detail": "403"
+ },
+ {
+  "area": "panel",
+  "name": "verdict with a forged CSRF -> 403",
+  "ok": true,
+  "detail": "403"
+ },
+ {
+  "area": "panel",
+  "name": "verdict real saved and logged",
+  "ok": true,
+  "detail": "(303, 'real', 1)"
+ },
+ {
+  "area": "logic",
+  "name": "indicator of a confirmed (real) campaign -> C",
+  "ok": false,
+  "detail": "('+998884102821', 'N', [])"
+ },
+ {
+  "area": "panel",
+  "name": "unknown verdict ignored",
+  "ok": true,
+  "detail": "real"
+ },
+ {
+  "area": "panel",
+  "name": "merge with garbage -> err=merge",
+  "ok": true,
+  "detail": "/panel/c/3?err=merge"
+ },
+ {
+  "area": "panel",
+  "name": "merge with itself -> err=merge",
+  "ok": true,
+  "detail": "/panel/c/3?err=merge"
+ },
+ {
+  "area": "panel",
+  "name": "merge #3+#4: younger merged into older, signals moved",
+  "ok": true,
+  "detail": "('/panel/c/3?ok=merge', 3, 32, 0)"
+ },
+ {
+  "area": "panel",
+  "name": "merged campaign counters = its signals",
+  "ok": true,
+  "detail": "(32, 32)"
+ },
+ {
+  "area": "panel",
+  "name": "merged campaign URL redirects to the kept one",
+  "ok": true,
+  "detail": "(303, '/panel/c/3')"
+ },
+ {
+  "area": "panel",
+  "name": "split takes the signal out and blocks re-merge",
+  "ok": true,
+  "detail": "('/panel/c/3?ok=split', None, 1)"
+ },
+ {
+  "area": "panel",
+  "name": "split of unknown signal -> err=split",
+  "ok": true,
+  "detail": "/panel/c/3?err=split"
+ },
+ {
+  "area": "panel",
+  "name": "warning draft goes to the queue",
+  "ok": true,
+  "detail": "{'id': 1, 'campaign_id': 3, 'text_ru': 'Сейчас распространяется схема: онлайн-кредит на ваше имя. Как выглядит: Кредит за 15 минут без поручителей. Нужна только предоплата за оформление *** сум, пишите @humo_help Karta: ***…. Что делать: Не сообщайте коды и данные карты. Проверьте свои кредиты в банке или на my.gov.uz, при подозрении сразу обратитесь в банк.', 'text_uz': \"Hozir ushbu sxema tarqalmoqda: nomingizga onlayn kredit. Qanday ko'rinadi: Кредит за 15 минут без поручителей. Нужна только предоплата за оформление *** сум, пишите @humo_help Karta: ***…. Nima qilish kerak: Kodlar va karta m"
+ },
+ {
+  "area": "logic",
+  "name": "warning text has no card/phone numbers",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "area": "logic",
+  "name": "warning text <= 600 chars",
+  "ok": true,
+  "detail": "(320, 346)"
+ },
+ {
+  "area": "panel",
+  "name": "approve -> sent",
+  "ok": true,
+  "detail": "sent"
+ },
+ {
+  "area": "logic",
+  "name": "number added by the analyst is removed before sending",
+  "ok": true,
+  "detail": ".gov.uz, при подозрении сразу обратитесь в банк. Звоните ***"
+ },
+ {
+  "area": "panel",
+  "name": "recall -> recalled",
+  "ok": true,
+  "detail": "{'state': 'recalled', 'recalled_at': 1797758744}"
+ },
+ {
+  "area": "panel",
+  "name": "second recall is a no-op",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "panel",
+  "name": "reject -> rejected",
+  "ok": true,
+  "detail": "rejected"
+ },
+ {
+  "area": "panel",
+  "name": "scheme edit saved by analyst",
+  "ok": true,
+  "detail": "/schemes/1?ok=saved"
+ },
+ {
+  "area": "security",
+  "name": "analyst-entered HTML is escaped on the public scheme page",
+  "ok": true,
+  "detail": "raw tag rendered"
+ },
+ {
+  "area": "panel",
+  "name": "unpublished scheme hidden from the public",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "panel",
+  "name": "unpublished scheme visible to the analyst",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "panel",
+  "name": "scheme edit without CSRF -> 403",
+  "ok": true,
+  "detail": "403"
+ },
+ {
+  "area": "panel",
+  "name": "bot sign-in link without a bot -> clear error",
+  "ok": true,
+  "detail": "503"
+ },
+ {
+  "area": "panel",
+  "name": "action log shows analyst actions",
+  "ok": false,
+  "detail": "missing"
+ },
+ {
+  "area": "security",
+  "name": "tampered session cookie -> login",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "panel",
+  "name": "logout clears the session",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "bank",
+  "name": "bank analyst signs in",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "bank",
+  "name": "bank sees only campaigns with its brands",
+  "ok": true,
+  "detail": "([3], [3])"
+ },
+ {
+  "area": "bank",
+  "name": "bank cannot open another campaign",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "bank",
+  "name": "bank cannot export another campaign",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "bank",
+  "name": "bank cannot see the graph of another campaign",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "bank",
+  "name": "list scope and card scope agree",
+  "ok": true,
+  "detail": "([3], [3])"
+ },
+ {
+  "area": "load",
+  "name": "50 concurrent /api/check without errors",
+  "ok": false,
+  "detail": "[500, 500]"
+ },
+ {
+  "area": "load",
+  "name": "50 concurrent: p50 451 ms, p95 519 ms, all in 0.8 s",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "area": "load",
+  "name": "single text check latency p50 45 ms, max 382 ms (target p95 <= 1000)",
+  "ok": true,
+  "detail": "[24, 30, 31, 41, 45, 45, 54, 69, 69, 71, 382]"
+ }
+]

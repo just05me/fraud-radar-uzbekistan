@@ -1,0 +1,152 @@
+[
+ {
+  "name": "TLS hoolee.uz valid, 89 days left",
+  "ok": true,
+  "detail": "((('countryName', 'US'),), (('organizationName', \"Let's Encrypt\"),), (('commonName', 'YE1'),))"
+ },
+ {
+  "name": "TLS www.hoolee.uz valid, 89 days left",
+  "ok": true,
+  "detail": "((('countryName', 'US'),), (('organizationName', \"Let's Encrypt\"),), (('commonName', 'YE2'),))"
+ },
+ {
+  "name": "TLS 52-59-86-239.sslip.io valid, 89 days left",
+  "ok": true,
+  "detail": "((('countryName', 'US'),), (('organizationName', \"Let's Encrypt\"),), (('commonName', 'YE2'),))"
+ },
+ {
+  "name": "http:// redirects to https://",
+  "ok": true,
+  "detail": "(308, 'https://hoolee.uz/')"
+ },
+ {
+  "name": "header strict-transport-security",
+  "ok": true,
+  "detail": "{'alt-svc': 'h3=\":443\"; ma=2592000', 'content-encoding': 'gzip', 'content-type': 'text/html; charset=utf-8', 'date': 'Sun, 20 Dec 2026 09:30:02 GMT', 'referrer-policy': 'strict-origin-when-cross-origin', 'server': 'uvicorn', 'strict-transport-security': 'max-age=31536000', 'vary': 'Accept-Encoding', 'via': '1.1 Caddy', 'x-content-type-options': 'nosniff', 'transfer-encoding': 'chunked'}"
+ },
+ {
+  "name": "header x-content-type-options",
+  "ok": true,
+  "detail": "{'alt-svc': 'h3=\":443\"; ma=2592000', 'content-encoding': 'gzip', 'content-type': 'text/html; charset=utf-8', 'date': 'Sun, 20 Dec 2026 09:30:02 GMT', 'referrer-policy': 'strict-origin-when-cross-origin', 'server': 'uvicorn', 'strict-transport-security': 'max-age=31536000', 'vary': 'Accept-Encoding', 'via': '1.1 Caddy', 'x-content-type-options': 'nosniff', 'transfer-encoding': 'chunked'}"
+ },
+ {
+  "name": "header referrer-policy",
+  "ok": true,
+  "detail": "{'alt-svc': 'h3=\":443\"; ma=2592000', 'content-encoding': 'gzip', 'content-type': 'text/html; charset=utf-8', 'date': 'Sun, 20 Dec 2026 09:30:02 GMT', 'referrer-policy': 'strict-origin-when-cross-origin', 'server': 'uvicorn', 'strict-transport-security': 'max-age=31536000', 'vary': 'Accept-Encoding', 'via': '1.1 Caddy', 'x-content-type-options': 'nosniff', 'transfer-encoding': 'chunked'}"
+ },
+ {
+  "name": "header content-security-policy (clickjacking/CSP)",
+  "ok": false,
+  "detail": "absent"
+ },
+ {
+  "name": "header x-frame-options (clickjacking/CSP)",
+  "ok": false,
+  "detail": "absent"
+ },
+ {
+  "name": "server header does not leak versions",
+  "ok": false,
+  "detail": "uvicorn"
+ },
+ {
+  "name": "GET / -> 200 (238 ms)",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "name": "GET /?lang=uz -> 200 (143 ms)",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "name": "GET /schemes -> 200 (124 ms)",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "name": "GET /schemes/1 -> 200 (222 ms)",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "name": "GET /schemes/8 -> 200 (115 ms)",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "name": "GET /more -> 200 (122 ms)",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "name": "GET /health -> 200 (153 ms)",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "name": "GET /opendata/aggregates.csv -> 200 (226 ms)",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "name": "GET /panel -> 303 (137 ms)",
+  "ok": true,
+  "detail": "303"
+ },
+ {
+  "name": "GET /panel/login -> 200 (168 ms)",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "name": "GET /panel/queue -> 303 (206 ms)",
+  "ok": true,
+  "detail": "303"
+ },
+ {
+  "name": "GET /static/app.css -> 200 (219 ms)",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "name": "GET /static/check.js -> 200 (138 ms)",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "name": "GET /docs -> 404 (121 ms)",
+  "ok": true,
+  "detail": "404"
+ },
+ {
+  "name": "GET /openapi.json -> 404 (111 ms)",
+  "ok": true,
+  "detail": "404"
+ },
+ {
+  "name": "health: ok, db, gemini, bot=webhook, MiniLM",
+  "ok": true,
+  "detail": "{'status': 'ok', 'db': True, 'gemini': True, 'bot': 'webhook', 'embed': 'sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2', 'feeds_age_h': 12.0, 'feeds': {'urls': 300, 'hashes': 0}, 'queue': 0, 'uptime_s': 4819, 'signals': 6432, 'eligible': 6141, 'citizen': 8, 'channel': 38, 'dataset': 6327, 'synthetic': 59, 'campaigns': 7, 'live_campaigns': 5, 'in_campaigns': 961}"
+ },
+ {
+  "name": "threat feeds fresh (<= 6 h): 12.0 h",
+  "ok": false,
+  "detail": "12.0"
+ },
+ {
+  "name": "MalwareBazaar hashes loaded: 0",
+  "ok": false,
+  "detail": "{'urls': 300, 'hashes': 0}"
+ },
+ {
+  "name": "prod scheme search 'Захват' finds /schemes/3",
+  "ok": false,
+  "detail": "not found"
+ },
+ {
+  "name": "opendata csv has data rows",
+  "ok": false,
+  "detail": "scheme,region,week,age_group,gender,reports\r\n"
+ }
+]

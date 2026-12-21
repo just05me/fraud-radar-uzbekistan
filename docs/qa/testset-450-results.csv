@@ -1,0 +1,451 @@
+id,class_id,class_name,expected,status,level,scheme,scheme_conf,risk,lang,shown_category,correct_scheme,detected,reasons,hard_rule,similar,campaign_hint,signal_id,campaign_id,stored,ms,source_type
+FR-0001,1,Установка вредоносных программ,malware_apk,ok,C,malware_apk,0.829,0.8086,ru,malware_apk,True,True,install,,5,,,,False,74.9,Обращение гражданина
+FR-0002,1,Установка вредоносных программ,malware_apk,ok,C,prepayment,0.775,0.484,ru,prepayment,False,True,p_not_fraud,,0,,,,False,78.7,Описание инцидента
+FR-0003,1,Установка вредоносных программ,malware_apk,ok,C,bank_call,0.498,0.6001,ru,bank_call,False,True,threat,,2,,,,False,109.1,Жалоба пользователя
+FR-0004,1,Установка вредоносных программ,malware_apk,ok,C,other,0.919,0.7833,ru,other,False,True,prize,,3,,,,False,77.4,Сводка случая
+FR-0005,1,Установка вредоносных программ,malware_apk,ok,C,bank_call,0.357,0.4298,ru,bank_call,False,True,p_not_fraud,,1,,,,False,120.0,Сообщение в поддержку
+FR-0006,1,Установка вредоносных программ,malware_apk,ok,C,bank_call,0.319,0.4809,ru,bank_call,False,True,p_not_fraud,,0,,,,False,65.3,Обращение гражданина
+FR-0007,1,Установка вредоносных программ,malware_apk,ok,C,bank_call,0.706,0.7965,ru,bank_call,False,True,threat,,2,,,,False,76.1,Описание инцидента
+FR-0008,1,Установка вредоносных программ,malware_apk,ok,C,bank_call,0.757,0.7742,ru,bank_call,False,True,threat,,5,,,,False,63.0,Жалоба пользователя
+FR-0009,1,Установка вредоносных программ,malware_apk,ok,C,bank_call,0.471,0.4873,ru,bank_call,False,True,p_not_fraud,,5,,,,False,56.8,Сводка случая
+FR-0010,1,Установка вредоносных программ,malware_apk,ok,C,other,0.887,0.7892,ru,other,False,True,prize,,1,,,,False,63.9,Сообщение в поддержку
+FR-0011,1,Установка вредоносных программ,malware_apk,ok,C,malware_apk,0.726,0.9346,ru,malware_apk,True,True,install|threat,,5,,,,False,110.1,Обращение гражданина
+FR-0012,1,Установка вредоносных программ,malware_apk,ok,C,prepayment,0.815,0.5157,ru,prepayment,False,True,p_not_fraud,,3,,,,False,60.1,Описание инцидента
+FR-0013,1,Установка вредоносных программ,malware_apk,ok,B,tg_takeover,0.131,0.0552,ru,tg_takeover,False,True,p_not_fraud,,0,,,,False,64.4,Жалоба пользователя
+FR-0014,1,Установка вредоносных программ,malware_apk,ok,C,other,0.931,0.7888,ru,other,False,True,prize,,5,,,,False,100.4,Сводка случая
+FR-0015,1,Установка вредоносных программ,malware_apk,ok,C,bank_call,0.267,0.3934,ru,bank_call,False,True,p_not_fraud,,1,,,,False,130.1,Сообщение в поддержку
+FR-0016,1,Установка вредоносных программ,malware_apk,ok,C,bank_call,0.721,0.7954,ru,bank_call,False,True,threat,,1,,,,False,66.9,Обращение гражданина
+FR-0017,1,Установка вредоносных программ,malware_apk,ok,C,tg_takeover,0.241,0.3994,ru,tg_takeover,False,True,p_not_fraud,,1,,,,False,71.0,Описание инцидента
+FR-0018,1,Установка вредоносных программ,malware_apk,ok,C,bank_call,0.468,0.4515,ru,bank_call,False,True,p_not_fraud,,5,,,,False,100.8,Жалоба пользователя
+FR-0019,1,Установка вредоносных программ,malware_apk,ok,C,bank_call,0.397,0.3687,ru,bank_call,False,True,p_not_fraud,,1,,,,False,71.9,Сводка случая
+FR-0020,1,Установка вредоносных программ,malware_apk,ok,C,other,0.777,0.9274,ru,other,False,True,threat|prize,,1,,,,False,61.1,Сообщение в поддержку
+FR-0021,1,Установка вредоносных программ,malware_apk,ok,C,malware_apk,0.917,0.8092,ru,malware_apk,True,True,install,,3,,,,False,87.4,Обращение гражданина
+FR-0022,1,Установка вредоносных программ,malware_apk,ok,C,prepayment,0.657,0.416,ru,prepayment,False,True,p_not_fraud,,0,,,,False,86.9,Описание инцидента
+FR-0023,1,Установка вредоносных программ,malware_apk,ok,C,bank_call,0.548,0.6941,ru,bank_call,False,True,threat,,0,,,,False,82.5,Жалоба пользователя
+FR-0024,1,Установка вредоносных программ,malware_apk,ok,C,other,0.787,0.9254,ru,other,False,True,threat|prize,,5,,,,False,71.8,Сводка случая
+FR-0025,1,Установка вредоносных программ,malware_apk,ok,C,bank_call,0.469,0.4794,ru,bank_call,False,True,p_not_fraud,,5,,,,False,79.6,Сообщение в поддержку
+FR-0026,1,Установка вредоносных программ,malware_apk,ok,C,tg_takeover,0.316,0.4992,ru,tg_takeover,False,True,p_not_fraud,,5,,,,False,62.0,Обращение гражданина
+FR-0027,1,Установка вредоносных программ,malware_apk,ok,C,bank_call,0.495,0.5069,ru,bank_call,False,True,p_not_fraud,,5,,,,False,79.5,Описание инцидента
+FR-0028,1,Установка вредоносных программ,malware_apk,ok,C,bank_call,0.382,0.4148,ru,bank_call,False,True,p_not_fraud,,5,,,,False,47.8,Жалоба пользователя
+FR-0029,1,Установка вредоносных программ,malware_apk,ok,C,bank_call,0.723,0.7861,ru,bank_call,False,True,threat,,0,,,,False,49.1,Сводка случая
+FR-0030,1,Установка вредоносных программ,malware_apk,ok,C,other,0.918,0.7884,ru,other,False,True,prize,,2,,,,False,51.0,Сообщение в поддержку
+FR-0031,1,Установка вредоносных программ,malware_apk,ok,C,malware_apk,0.914,0.8087,ru,malware_apk,True,True,install,,2,,,,False,40.8,Обращение гражданина
+FR-0032,1,Установка вредоносных программ,malware_apk,ok,C,prepayment,0.811,0.7877,ru,prepayment,False,True,threat,,1,,,,False,51.8,Описание инцидента
+FR-0033,1,Установка вредоносных программ,malware_apk,ok,B,tg_takeover,0.118,0.0605,ru,tg_takeover,False,True,p_not_fraud,,1,,,,False,63.2,Жалоба пользователя
+FR-0034,1,Установка вредоносных программ,malware_apk,ok,C,other,0.931,0.7871,ru,other,False,True,prize,,5,,,,False,46.0,Сводка случая
+FR-0035,1,Установка вредоносных программ,malware_apk,ok,C,bank_call,0.275,0.3282,ru,bank_call,False,True,p_not_fraud,,0,,,,False,75.0,Сообщение в поддержку
+FR-0036,1,Установка вредоносных программ,malware_apk,ok,C,bank_call,0.703,0.7972,ru,bank_call,False,True,threat,,3,,,,False,68.9,Обращение гражданина
+FR-0037,1,Установка вредоносных программ,malware_apk,ok,C,bank_call,0.726,0.7874,ru,bank_call,False,True,threat,,3,,,,False,79.0,Описание инцидента
+FR-0038,1,Установка вредоносных программ,malware_apk,ok,C,bank_call,0.446,0.4627,ru,bank_call,False,True,p_not_fraud,,5,,,,False,47.9,Жалоба пользователя
+FR-0039,1,Установка вредоносных программ,malware_apk,ok,C,tg_takeover,0.333,0.4444,ru,tg_takeover,False,True,p_not_fraud,,5,,,,False,32.9,Сводка случая
+FR-0040,1,Установка вредоносных программ,malware_apk,ok,C,other,0.928,0.7904,ru,other,False,True,prize,,5,,,,False,59.0,Сообщение в поддержку
+FR-0041,1,Установка вредоносных программ,malware_apk,ok,C,malware_apk,0.883,0.8092,ru,malware_apk,True,True,install,,5,,,,False,37.1,Обращение гражданина
+FR-0042,1,Установка вредоносных программ,malware_apk,ok,C,prepayment,0.808,0.4847,ru,prepayment,False,True,p_not_fraud,,1,,,,False,54.8,Описание инцидента
+FR-0043,1,Установка вредоносных программ,malware_apk,ok,C,bank_call,0.295,0.1874,ru,bank_call,False,True,p_not_fraud,,5,,,,False,64.0,Жалоба пользователя
+FR-0044,1,Установка вредоносных программ,malware_apk,ok,C,other,0.915,0.7861,ru,other,False,True,prize,,5,,,,False,67.0,Сводка случая
+FR-0045,1,Установка вредоносных программ,malware_apk,ok,C,bank_call,0.675,0.7758,ru,bank_call,False,True,threat,,1,,,,False,61.4,Сообщение в поддержку
+FR-0046,1,Установка вредоносных программ,malware_apk,ok,C,tg_takeover,0.24,0.4068,ru,tg_takeover,False,True,p_not_fraud,,0,,,,False,54.5,Обращение гражданина
+FR-0047,1,Установка вредоносных программ,malware_apk,ok,C,bank_call,0.37,0.5073,ru,bank_call,False,True,p_not_fraud,,5,,,,False,61.0,Описание инцидента
+FR-0048,1,Установка вредоносных программ,malware_apk,ok,C,bank_call,0.397,0.372,ru,bank_call,False,True,p_not_fraud,,4,,,,False,39.0,Жалоба пользователя
+FR-0049,1,Установка вредоносных программ,malware_apk,ok,C,bank_call,0.748,0.7933,ru,bank_call,False,True,threat,,4,,,,False,39.8,Сводка случая
+FR-0050,1,Установка вредоносных программ,malware_apk,ok,C,other,0.775,0.9268,ru,other,False,True,threat|prize,,5,,,,False,62.6,Сообщение в поддержку
+FR-0051,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.377,0.2863,ru,bank_call,True,True,p_not_fraud,,5,,,,False,71.9,Обращение гражданина
+FR-0052,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.911,0.7968,ru,bank_call,True,True,threat,,5,,,,False,86.0,Описание инцидента
+FR-0053,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.791,0.774,ru,bank_call,True,True,threat,,5,,,,False,105.5,Жалоба пользователя
+FR-0054,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.862,0.7128,ru,bank_call,True,True,urgency,,5,,,,False,63.3,Сводка случая
+FR-0055,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.332,0.2868,ru,bank_call,True,True,p_not_fraud,,5,,,,False,67.6,Сообщение в поддержку
+FR-0056,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.435,0.4742,ru,bank_call,True,True,p_not_fraud,,5,,,,False,107.5,Обращение гражданина
+FR-0057,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.733,0.7931,ru,bank_call,True,True,threat,,5,,,,False,123.6,Описание инцидента
+FR-0058,2,Выполнение указаний по телефону,bank_call,ok,C,online_credit,0.867,0.5112,ru,online_credit,False,True,p_not_fraud,,5,,,,False,68.0,Жалоба пользователя
+FR-0059,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.737,0.7893,ru,bank_call,True,True,threat,,5,,,,False,83.1,Сводка случая
+FR-0060,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.881,0.7938,ru,bank_call,True,True,threat,,5,,,,False,99.7,Сообщение в поддержку
+FR-0061,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.34,0.2737,ru,bank_call,True,True,p_not_fraud,,5,,,,False,60.9,Обращение гражданина
+FR-0062,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.5,0.4088,ru,bank_call,True,True,p_not_fraud,,5,,,,False,97.9,Описание инцидента
+FR-0063,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.817,0.7822,ru,bank_call,True,True,threat,,5,,,,False,128.1,Жалоба пользователя
+FR-0064,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.857,0.7096,ru,bank_call,True,True,urgency,,5,,,,False,126.8,Сводка случая
+FR-0065,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.86,0.7943,ru,bank_call,True,True,threat,,5,,,,False,116.7,Сообщение в поддержку
+FR-0066,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.564,0.4899,ru,bank_call,True,True,p_not_fraud,,5,,,,False,54.3,Обращение гражданина
+FR-0067,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.405,0.4493,ru,bank_call,True,True,p_not_fraud,,5,,,,False,111.8,Описание инцидента
+FR-0068,2,Выполнение указаний по телефону,bank_call,ok,C,online_credit,0.875,0.5086,ru,online_credit,False,True,p_not_fraud,,5,,,,False,90.0,Жалоба пользователя
+FR-0069,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.667,0.7811,ru,bank_call,True,True,threat,,5,,,,False,104.8,Сводка случая
+FR-0070,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.852,0.7944,ru,bank_call,True,True,threat,,5,,,,False,97.0,Сообщение в поддержку
+FR-0071,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.334,0.2322,ru,bank_call,True,True,p_not_fraud,,5,,,,False,77.9,Обращение гражданина
+FR-0072,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.441,0.3862,ru,bank_call,True,True,p_not_fraud,,5,,,,False,105.6,Описание инцидента
+FR-0073,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.751,0.7771,ru,bank_call,True,True,threat,,5,,,,False,120.5,Жалоба пользователя
+FR-0074,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.878,0.7118,ru,bank_call,True,True,urgency,,5,,,,False,81.4,Сводка случая
+FR-0075,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.504,0.4173,ru,bank_call,True,True,p_not_fraud,,5,,,,False,74.3,Сообщение в поддержку
+FR-0076,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.523,0.4679,ru,bank_call,True,True,p_not_fraud,,5,,,,False,89.6,Обращение гражданина
+FR-0077,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.404,0.4431,ru,bank_call,True,True,p_not_fraud,,1,,,,False,81.1,Описание инцидента
+FR-0078,2,Выполнение указаний по телефону,bank_call,ok,C,online_credit,0.642,0.7974,ru,online_credit,False,True,threat,,5,,,,False,107.8,Жалоба пользователя
+FR-0079,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.69,0.7778,ru,bank_call,True,True,threat,,5,,,,False,97.3,Сводка случая
+FR-0080,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.881,0.7953,ru,bank_call,True,True,threat,,5,,,,False,86.0,Сообщение в поддержку
+FR-0081,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.874,0.7908,ru,bank_call,True,True,threat,,5,,,,False,103.0,Обращение гражданина
+FR-0082,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.459,0.3412,ru,bank_call,True,True,p_not_fraud,,5,,,,False,105.0,Описание инцидента
+FR-0083,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.805,0.7855,ru,bank_call,True,True,threat,,5,,,,False,96.9,Жалоба пользователя
+FR-0084,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.878,0.7105,ru,bank_call,True,True,urgency,,5,,,,False,82.0,Сводка случая
+FR-0085,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.326,0.3252,ru,bank_call,True,True,p_not_fraud,,5,,,,False,90.9,Сообщение в поддержку
+FR-0086,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.816,0.7978,ru,bank_call,True,True,threat,,5,,,,False,80.5,Обращение гражданина
+FR-0087,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.371,0.466,ru,bank_call,True,True,p_not_fraud,,4,,,,False,90.5,Описание инцидента
+FR-0088,2,Выполнение указаний по телефону,bank_call,ok,C,online_credit,0.831,0.5174,ru,online_credit,False,True,p_not_fraud,,5,,,,False,79.2,Жалоба пользователя
+FR-0089,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.825,0.7926,ru,bank_call,True,True,threat,,5,,,,False,59.8,Сводка случая
+FR-0090,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.849,0.7921,ru,bank_call,True,True,threat,,5,,,,False,75.8,Сообщение в поддержку
+FR-0091,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.357,0.2269,ru,bank_call,True,True,p_not_fraud,,5,,,,False,45.3,Обращение гражданина
+FR-0092,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.513,0.3569,ru,bank_call,True,True,p_not_fraud,,5,,,,False,72.7,Описание инцидента
+FR-0093,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.779,0.7808,ru,bank_call,True,True,threat,,5,,,,False,68.0,Жалоба пользователя
+FR-0094,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.977,0.8975,ru,bank_call,True,True,threat|urgency,,5,,,,False,128.4,Сводка случая
+FR-0095,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.351,0.2967,ru,bank_call,True,True,p_not_fraud,,3,,,,False,82.2,Сообщение в поддержку
+FR-0096,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.534,0.5,ru,bank_call,True,True,p_not_fraud,,5,,,,False,98.7,Обращение гражданина
+FR-0097,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.419,0.4421,ru,bank_call,True,True,p_not_fraud,,5,,,,False,83.1,Описание инцидента
+FR-0098,2,Выполнение указаний по телефону,bank_call,ok,C,online_credit,0.852,0.5103,ru,online_credit,False,True,p_not_fraud,,5,,,,False,88.2,Жалоба пользователя
+FR-0099,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.605,0.78,ru,bank_call,True,True,threat,,5,,,,False,115.1,Сводка случая
+FR-0100,2,Выполнение указаний по телефону,bank_call,ok,C,bank_call,0.875,0.7943,ru,bank_call,True,True,threat,,5,,,,False,68.2,Сообщение в поддержку
+FR-0101,3,Захват аккаунтов Telegram,tg_takeover,ok,C,tg_takeover,0.442,0.4888,ru,tg_takeover,True,True,p_not_fraud,,2,,,,False,106.5,Обращение гражданина
+FR-0102,3,Захват аккаунтов Telegram,tg_takeover,ok,C,tg_takeover,0.359,0.4514,ru,tg_takeover,True,True,p_not_fraud,,5,,,,False,105.9,Описание инцидента
+FR-0103,3,Захват аккаунтов Telegram,tg_takeover,ok,C,bank_call,0.36,0.3178,ru,bank_call,False,True,p_not_fraud,,5,,,,False,76.6,Жалоба пользователя
+FR-0104,3,Захват аккаунтов Telegram,tg_takeover,ok,C,bank_call,0.534,0.5044,ru,bank_call,False,True,p_not_fraud,,5,,,,False,124.0,Сводка случая
+FR-0105,3,Захват аккаунтов Telegram,tg_takeover,ok,C,other,0.667,0.9272,ru,other,False,True,threat|prize,,5,,,,False,127.0,Сообщение в поддержку
+FR-0106,3,Захват аккаунтов Telegram,tg_takeover,ok,C,tg_takeover,0.526,0.4019,ru,tg_takeover,True,True,p_not_fraud,,5,,,,False,92.0,Обращение гражданина
+FR-0107,3,Захват аккаунтов Telegram,tg_takeover,ok,C,bank_call,0.36,0.4844,ru,bank_call,False,True,p_not_fraud,,5,,,,False,95.3,Описание инцидента
+FR-0108,3,Захват аккаунтов Telegram,tg_takeover,ok,C,tg_takeover,0.325,0.4192,ru,tg_takeover,True,True,p_not_fraud,,5,,,,False,65.0,Жалоба пользователя
+FR-0109,3,Захват аккаунтов Telegram,tg_takeover,ok,C,other,0.441,0.8589,ru,other,False,True,transfer,,5,,,,False,82.6,Сводка случая
+FR-0110,3,Захват аккаунтов Telegram,tg_takeover,ok,C,tg_takeover,0.863,0.7204,ru,tg_takeover,True,True,urgency,,1,,,,False,72.5,Сообщение в поддержку
+FR-0111,3,Захват аккаунтов Telegram,tg_takeover,ok,C,tg_takeover,0.558,0.515,ru,tg_takeover,True,True,p_not_fraud,,5,,,,False,72.8,Обращение гражданина
+FR-0112,3,Захват аккаунтов Telegram,tg_takeover,ok,C,other,0.458,0.8596,ru,other,False,True,transfer,,5,,,,False,104.0,Описание инцидента
+FR-0113,3,Захват аккаунтов Telegram,tg_takeover,ok,C,tg_takeover,0.462,0.3109,ru,tg_takeover,True,True,p_not_fraud,,5,,,,False,67.1,Жалоба пользователя
+FR-0114,3,Захват аккаунтов Telegram,tg_takeover,ok,C,bank_call,0.532,0.505,ru,bank_call,False,True,p_not_fraud,,5,,,,False,123.5,Сводка случая
+FR-0115,3,Захват аккаунтов Telegram,tg_takeover,ok,C,other,0.681,0.9274,ru,other,False,True,threat|prize,,5,,,,False,76.3,Сообщение в поддержку
+FR-0116,3,Захват аккаунтов Telegram,tg_takeover,ok,C,tg_takeover,0.457,0.4609,ru,tg_takeover,True,True,p_not_fraud,,5,,,,False,60.0,Обращение гражданина
+FR-0117,3,Захват аккаунтов Telegram,tg_takeover,ok,C,bank_call,0.467,0.4986,ru,bank_call,False,True,p_not_fraud,,5,,,,False,63.0,Описание инцидента
+FR-0118,3,Захват аккаунтов Telegram,tg_takeover,ok,C,bank_call,0.615,0.785,ru,bank_call,False,True,threat,,5,,,,False,52.8,Жалоба пользователя
+FR-0119,3,Захват аккаунтов Telegram,tg_takeover,ok,C,bank_call,0.481,0.4908,ru,bank_call,False,True,p_not_fraud,,5,,,,False,89.0,Сводка случая
+FR-0120,3,Захват аккаунтов Telegram,tg_takeover,ok,C,tg_takeover,0.634,0.7186,ru,tg_takeover,True,True,urgency,,2,,,,False,95.9,Сообщение в поддержку
+FR-0121,3,Захват аккаунтов Telegram,tg_takeover,ok,C,bank_call,0.575,0.7965,ru,bank_call,False,True,threat,,5,,,,False,119.0,Обращение гражданина
+FR-0122,3,Захват аккаунтов Telegram,tg_takeover,ok,C,tg_takeover,0.304,0.452,ru,tg_takeover,True,True,p_not_fraud,,2,,,,False,92.6,Описание инцидента
+FR-0123,3,Захват аккаунтов Telegram,tg_takeover,ok,C,bank_call,0.268,0.2291,ru,bank_call,False,True,p_not_fraud,,5,,,,False,104.0,Жалоба пользователя
+FR-0124,3,Захват аккаунтов Telegram,tg_takeover,ok,C,bank_call,0.41,0.5053,ru,bank_call,False,True,p_not_fraud,,5,,,,False,94.0,Сводка случая
+FR-0125,3,Захват аккаунтов Telegram,tg_takeover,ok,C,other,0.834,0.9856,ru,other,False,True,transfer|threat|prize,,5,,,,False,62.9,Сообщение в поддержку
+FR-0126,3,Захват аккаунтов Telegram,tg_takeover,ok,C,tg_takeover,0.725,0.4589,ru,tg_takeover,True,True,p_not_fraud,,5,,,,False,114.3,Обращение гражданина
+FR-0127,3,Захват аккаунтов Telegram,tg_takeover,ok,C,bank_call,0.491,0.5005,ru,bank_call,False,True,p_not_fraud,,5,,,,False,132.1,Описание инцидента
+FR-0128,3,Захват аккаунтов Telegram,tg_takeover,ok,C,tg_takeover,0.275,0.3501,ru,tg_takeover,True,True,p_not_fraud,,4,,,,False,56.8,Жалоба пользователя
+FR-0129,3,Захват аккаунтов Telegram,tg_takeover,ok,C,bank_call,0.64,0.5021,ru,bank_call,False,True,p_not_fraud,,5,,,,False,72.1,Сводка случая
+FR-0130,3,Захват аккаунтов Telegram,tg_takeover,ok,C,bank_call,0.454,0.7194,ru,bank_call,False,True,urgency,,0,,,,False,69.8,Сообщение в поддержку
+FR-0131,3,Захват аккаунтов Telegram,tg_takeover,ok,C,tg_takeover,0.568,0.5106,ru,tg_takeover,True,True,p_not_fraud,,5,,,,False,56.0,Обращение гражданина
+FR-0132,3,Захват аккаунтов Telegram,tg_takeover,ok,C,bank_call,0.346,0.4794,ru,bank_call,False,True,p_not_fraud,,5,,,,False,78.0,Описание инцидента
+FR-0133,3,Захват аккаунтов Telegram,tg_takeover,ok,C,bank_call,0.35,0.3107,ru,bank_call,False,True,p_not_fraud,,5,,,,False,114.9,Жалоба пользователя
+FR-0134,3,Захват аккаунтов Telegram,tg_takeover,ok,C,bank_call,0.753,0.7972,ru,bank_call,False,True,threat,,5,,,,False,77.1,Сводка случая
+FR-0135,3,Захват аккаунтов Telegram,tg_takeover,ok,C,other,0.624,0.927,ru,other,False,True,threat|prize,,1,,,,False,76.4,Сообщение в поддержку
+FR-0136,3,Захват аккаунтов Telegram,tg_takeover,ok,C,tg_takeover,0.557,0.4376,ru,tg_takeover,True,True,p_not_fraud,,5,,,,False,70.0,Обращение гражданина
+FR-0137,3,Захват аккаунтов Telegram,tg_takeover,ok,C,bank_call,0.343,0.4926,ru,bank_call,False,True,p_not_fraud,,5,,,,False,72.4,Описание инцидента
+FR-0138,3,Захват аккаунтов Telegram,tg_takeover,ok,C,other,0.465,0.8538,ru,other,False,True,transfer,,5,,,,False,62.1,Жалоба пользователя
+FR-0139,3,Захват аккаунтов Telegram,tg_takeover,ok,C,tg_takeover,0.399,0.4762,ru,tg_takeover,True,True,p_not_fraud,,5,,,,False,44.9,Сводка случая
+FR-0140,3,Захват аккаунтов Telegram,tg_takeover,ok,C,tg_takeover,0.596,0.7186,ru,tg_takeover,True,True,urgency,,0,,,,False,43.0,Сообщение в поддержку
+FR-0141,3,Захват аккаунтов Telegram,tg_takeover,ok,C,other,0.381,0.8594,ru,other,False,True,transfer,,4,,,,False,88.8,Обращение гражданина
+FR-0142,3,Захват аккаунтов Telegram,tg_takeover,ok,C,tg_takeover,0.494,0.445,ru,tg_takeover,True,True,p_not_fraud,,3,,,,False,76.9,Описание инцидента
+FR-0143,3,Захват аккаунтов Telegram,tg_takeover,ok,C,bank_call,0.312,0.2747,ru,bank_call,False,True,p_not_fraud,,5,,,,False,93.0,Жалоба пользователя
+FR-0144,3,Захват аккаунтов Telegram,tg_takeover,ok,C,bank_call,0.411,0.4956,ru,bank_call,False,True,p_not_fraud,,5,,,,False,82.0,Сводка случая
+FR-0145,3,Захват аккаунтов Telegram,tg_takeover,ok,C,other,0.528,0.9273,ru,other,False,True,threat|prize,,5,,,,False,76.3,Сообщение в поддержку
+FR-0146,3,Захват аккаунтов Telegram,tg_takeover,ok,C,tg_takeover,0.428,0.4553,ru,tg_takeover,True,True,p_not_fraud,,5,,,,False,72.6,Обращение гражданина
+FR-0147,3,Захват аккаунтов Telegram,tg_takeover,ok,C,bank_call,0.689,0.7964,ru,bank_call,False,True,threat,,5,,,,False,72.0,Описание инцидента
+FR-0148,3,Захват аккаунтов Telegram,tg_takeover,ok,C,bank_call,0.24,0.3188,ru,bank_call,False,True,p_not_fraud,,3,,,,False,85.0,Жалоба пользователя
+FR-0149,3,Захват аккаунтов Telegram,tg_takeover,ok,C,bank_call,0.465,0.4613,ru,bank_call,False,True,p_not_fraud,,5,,,,False,87.5,Сводка случая
+FR-0150,3,Захват аккаунтов Telegram,tg_takeover,ok,C,tg_takeover,0.686,0.7204,ru,tg_takeover,True,True,urgency,,0,,,,False,55.4,Сообщение в поддержку
+FR-0151,4,Мошеннические предложения о трейдинге,trading,ok,C,other,0.885,0.7847,ru,other,False,True,prize,,3,,,,False,58.9,Обращение гражданина
+FR-0152,4,Мошеннические предложения о трейдинге,trading,ok,C,trading,0.784,0.4924,ru,trading,True,True,p_not_fraud,,0,,,,False,65.9,Описание инцидента
+FR-0153,4,Мошеннические предложения о трейдинге,trading,ok,C,trading,0.945,0.7913,ru,trading,True,True,prize,,5,,,,False,67.1,Жалоба пользователя
+FR-0154,4,Мошеннические предложения о трейдинге,trading,ok,C,trading,0.59,0.7898,ru,trading,True,True,prize,,0,,,,False,62.9,Сводка случая
+FR-0155,4,Мошеннические предложения о трейдинге,trading,ok,C,trading,0.161,0.1433,ru,trading,True,True,p_not_fraud,,1,,,,False,67.0,Сообщение в поддержку
+FR-0156,4,Мошеннические предложения о трейдинге,trading,ok,C,bank_call,0.34,0.3265,ru,bank_call,False,True,p_not_fraud,,0,,,,False,47.0,Обращение гражданина
+FR-0157,4,Мошеннические предложения о трейдинге,trading,ok,C,other,0.933,0.9529,ru,other,False,True,transfer|prize,,0,,,,False,110.0,Описание инцидента
+FR-0158,4,Мошеннические предложения о трейдинге,trading,ok,C,other,0.403,0.8258,ru,other,False,True,transfer,,1,,,,False,88.8,Жалоба пользователя
+FR-0159,4,Мошеннические предложения о трейдинге,trading,ok,C,trading,0.536,0.7897,ru,trading,True,True,prize,,3,,,,False,97.0,Сводка случая
+FR-0160,4,Мошеннические предложения о трейдинге,trading,ok,C,other,0.922,0.9528,ru,other,False,True,transfer|prize,,0,,,,False,75.6,Сообщение в поддержку
+FR-0161,4,Мошеннические предложения о трейдинге,trading,ok,C,other,0.887,0.7846,ru,other,False,True,prize,,1,,,,False,99.0,Обращение гражданина
+FR-0162,4,Мошеннические предложения о трейдинге,trading,ok,C,trading,0.846,0.5169,ru,trading,True,True,p_not_fraud,,0,,,,False,76.4,Описание инцидента
+FR-0163,4,Мошеннические предложения о трейдинге,trading,ok,C,trading,0.379,0.8584,ru,trading,True,True,transfer,,4,,,,False,104.9,Жалоба пользователя
+FR-0164,4,Мошеннические предложения о трейдинге,trading,ok,C,trading,0.815,0.5113,ru,trading,True,True,p_not_fraud,,2,,,,False,94.6,Сводка случая
+FR-0165,4,Мошеннические предложения о трейдинге,trading,ok,C,bank_call,0.146,0.1625,ru,bank_call,False,True,p_not_fraud,,0,,,,False,109.5,Сообщение в поддержку
+FR-0166,4,Мошеннические предложения о трейдинге,trading,ok,C,trading,0.735,0.7895,ru,trading,True,True,prize,,0,,,,False,95.7,Обращение гражданина
+FR-0167,4,Мошеннические предложения о трейдинге,trading,ok,C,other,0.808,0.9529,ru,other,False,True,transfer|prize,,0,,,,False,88.9,Описание инцидента
+FR-0168,4,Мошеннические предложения о трейдинге,trading,ok,C,other,0.478,0.8138,ru,other,False,True,transfer,,1,,,,False,83.0,Жалоба пользователя
+FR-0169,4,Мошеннические предложения о трейдинге,trading,ok,C,trading,0.552,0.7891,ru,trading,True,True,prize,,2,,,,False,88.6,Сводка случая
+FR-0170,4,Мошеннические предложения о трейдинге,trading,ok,C,other,0.818,0.7848,ru,other,False,True,prize,,1,,,,False,67.5,Сообщение в поддержку
+FR-0171,4,Мошеннические предложения о трейдинге,trading,ok,C,other,0.895,0.7826,ru,other,False,True,prize,,3,,,,False,85.0,Обращение гражданина
+FR-0172,4,Мошеннические предложения о трейдинге,trading,ok,C,trading,0.822,0.5001,ru,trading,True,True,p_not_fraud,,0,,,,False,86.7,Описание инцидента
+FR-0173,4,Мошеннические предложения о трейдинге,trading,ok,C,trading,0.682,0.4938,ru,trading,True,True,p_not_fraud,,5,,,,False,85.1,Жалоба пользователя
+FR-0174,4,Мошеннические предложения о трейдинге,trading,ok,C,trading,0.788,0.4963,ru,trading,True,True,p_not_fraud,,5,,,,False,92.9,Сводка случая
+FR-0175,4,Мошеннические предложения о трейдинге,trading,ok,C,bank_call,0.186,0.2484,ru,bank_call,False,True,p_not_fraud,,1,,,,False,81.0,Сообщение в поддержку
+FR-0176,4,Мошеннические предложения о трейдинге,trading,ok,C,other,0.4,0.8571,ru,other,False,True,transfer,,0,,,,False,56.0,Обращение гражданина
+FR-0177,4,Мошеннические предложения о трейдинге,trading,ok,C,other,0.946,0.9528,ru,other,False,True,transfer|prize,,0,,,,False,52.9,Описание инцидента
+FR-0178,4,Мошеннические предложения о трейдинге,trading,ok,C,other,0.435,0.8143,ru,other,False,True,transfer,,0,,,,False,41.0,Жалоба пользователя
+FR-0179,4,Мошеннические предложения о трейдинге,trading,ok,C,trading,0.965,0.7916,ru,trading,True,True,prize,,3,,,,False,68.0,Сводка случая
+FR-0180,4,Мошеннические предложения о трейдинге,trading,ok,C,trading,0.595,0.7851,ru,trading,True,True,prize,,0,,,,False,71.3,Сообщение в поддержку
+FR-0181,4,Мошеннические предложения о трейдинге,trading,ok,C,other,0.902,0.7823,ru,other,False,True,prize,,5,,,,False,59.8,Обращение гражданина
+FR-0182,4,Мошеннические предложения о трейдинге,trading,ok,C,trading,0.98,0.7916,ru,trading,True,True,prize,,0,,,,False,57.9,Описание инцидента
+FR-0183,4,Мошеннические предложения о трейдинге,trading,ok,C,trading,0.961,0.7914,ru,trading,True,True,prize,,2,,,,False,64.5,Жалоба пользователя
+FR-0184,4,Мошеннические предложения о трейдинге,trading,ok,C,trading,0.796,0.4844,ru,trading,True,True,p_not_fraud,,1,,,,False,71.3,Сводка случая
+FR-0185,4,Мошеннические предложения о трейдинге,trading,ok,C,bank_call,0.182,0.1479,ru,bank_call,False,True,p_not_fraud,,0,,,,False,62.1,Сообщение в поддержку
+FR-0186,4,Мошеннические предложения о трейдинге,trading,ok,C,trading,0.267,0.4518,ru,trading,True,True,p_not_fraud,,2,,,,False,60.9,Обращение гражданина
+FR-0187,4,Мошеннические предложения о трейдинге,trading,ok,C,other,0.94,0.9528,ru,other,False,True,transfer|prize,,1,,,,False,62.1,Описание инцидента
+FR-0188,4,Мошеннические предложения о трейдинге,trading,ok,C,other,0.492,0.8293,ru,other,False,True,transfer,,1,,,,False,53.4,Жалоба пользователя
+FR-0189,4,Мошеннические предложения о трейдинге,trading,ok,C,other,0.847,0.9529,ru,other,False,True,transfer|prize,,1,,,,False,101.3,Сводка случая
+FR-0190,4,Мошеннические предложения о трейдинге,trading,ok,C,other,0.819,0.7716,ru,other,False,True,prize,,0,,,,False,46.0,Сообщение в поддержку
+FR-0191,4,Мошеннические предложения о трейдинге,trading,ok,C,other,0.909,0.7867,ru,other,False,True,prize,,3,,,,False,47.7,Обращение гражданина
+FR-0192,4,Мошеннические предложения о трейдинге,trading,ok,C,trading,0.661,0.8617,ru,trading,True,True,transfer,,0,,,,False,53.3,Описание инцидента
+FR-0193,4,Мошеннические предложения о трейдинге,trading,ok,C,trading,0.684,0.4606,ru,trading,True,True,p_not_fraud,,5,,,,False,61.0,Жалоба пользователя
+FR-0194,4,Мошеннические предложения о трейдинге,trading,ok,C,trading,0.711,0.4847,ru,trading,True,True,p_not_fraud,,5,,,,False,55.0,Сводка случая
+FR-0195,4,Мошеннические предложения о трейдинге,trading,ok,C,trading,0.661,0.7854,ru,trading,True,True,prize,,2,,,,False,52.0,Сообщение в поддержку
+FR-0196,4,Мошеннические предложения о трейдинге,trading,ok,C,trading,0.766,0.7901,ru,trading,True,True,prize,,1,,,,False,66.5,Обращение гражданина
+FR-0197,4,Мошеннические предложения о трейдинге,trading,ok,C,other,0.96,0.9528,ru,other,False,True,transfer|prize,,0,,,,False,70.3,Описание инцидента
+FR-0198,4,Мошеннические предложения о трейдинге,trading,ok,C,other,0.391,0.8093,ru,other,False,True,transfer,,1,,,,False,73.0,Жалоба пользователя
+FR-0199,4,Мошеннические предложения о трейдинге,trading,ok,C,trading,0.583,0.7908,ru,trading,True,True,prize,,5,,,,False,114.0,Сводка случая
+FR-0200,4,Мошеннические предложения о трейдинге,trading,ok,C,other,0.842,0.774,ru,other,False,True,prize,,1,,,,False,64.0,Сообщение в поддержку
+FR-0201,5,Обещание приумножить деньги,pyramid,ok,C,other,0.913,0.9528,ru,other,False,True,transfer|prize,,1,,,,False,60.4,Обращение гражданина
+FR-0202,5,Обещание приумножить деньги,pyramid,ok,C,other,0.793,0.7867,ru,other,False,True,prize,,0,,,,False,81.9,Описание инцидента
+FR-0203,5,Обещание приумножить деньги,pyramid,ok,C,other,0.87,0.7736,ru,other,False,True,prize,,5,,,,False,78.0,Жалоба пользователя
+FR-0204,5,Обещание приумножить деньги,pyramid,ok,C,trading,0.737,0.4895,ru,trading,False,True,p_not_fraud,,0,,,,False,83.4,Сводка случая
+FR-0205,5,Обещание приумножить деньги,pyramid,ok,C,pyramid,0.6,0.8571,ru,pyramid,True,True,transfer,,0,,,,False,71.0,Сообщение в поддержку
+FR-0206,5,Обещание приумножить деньги,pyramid,ok,C,other,0.838,0.9529,ru,other,False,True,transfer|prize,,0,,,,False,61.1,Обращение гражданина
+FR-0207,5,Обещание приумножить деньги,pyramid,ok,C,other,0.852,0.78,ru,other,False,True,prize,,0,,,,False,84.8,Описание инцидента
+FR-0208,5,Обещание приумножить деньги,pyramid,ok,C,other,0.803,0.766,ru,other,False,True,prize,,1,,,,False,59.9,Жалоба пользователя
+FR-0209,5,Обещание приумножить деньги,pyramid,ok,C,other,0.942,0.9528,ru,other,False,True,transfer|prize,,1,,,,False,86.6,Сводка случая
+FR-0210,5,Обещание приумножить деньги,pyramid,ok,C,pyramid,0.687,0.8588,ru,pyramid,True,True,transfer,,0,,,,False,68.5,Сообщение в поддержку
+FR-0211,5,Обещание приумножить деньги,pyramid,ok,C,other,0.9,0.9529,ru,other,False,True,transfer|prize,,0,,,,False,68.0,Обращение гражданина
+FR-0212,5,Обещание приумножить деньги,pyramid,ok,C,other,0.893,0.7841,ru,other,False,True,prize,,0,,,,False,83.8,Описание инцидента
+FR-0213,5,Обещание приумножить деньги,pyramid,ok,C,other,0.92,0.9528,ru,other,False,True,transfer|prize,,1,,,,False,68.2,Жалоба пользователя
+FR-0214,5,Обещание приумножить деньги,pyramid,ok,C,trading,0.57,0.7871,ru,trading,False,True,prize,,0,,,,False,64.8,Сводка случая
+FR-0215,5,Обещание приумножить деньги,pyramid,ok,C,other,0.558,0.9529,ru,other,False,True,transfer|prize,,0,,,,False,83.5,Сообщение в поддержку
+FR-0216,5,Обещание приумножить деньги,pyramid,ok,C,other,0.42,0.8534,ru,other,False,True,transfer,,0,,,,False,74.5,Обращение гражданина
+FR-0217,5,Обещание приумножить деньги,pyramid,ok,C,bank_call,0.282,0.2336,ru,bank_call,False,True,p_not_fraud,,3,,,,False,63.0,Описание инцидента
+FR-0218,5,Обещание приумножить деньги,pyramid,ok,C,other,0.937,0.9527,ru,other,False,True,transfer|prize,,2,,,,False,60.9,Жалоба пользователя
+FR-0219,5,Обещание приумножить деньги,pyramid,ok,C,other,0.897,0.9529,ru,other,False,True,transfer|prize,,0,,,,False,81.5,Сводка случая
+FR-0220,5,Обещание приумножить деньги,pyramid,ok,C,other,0.761,0.9528,ru,other,False,True,transfer|prize,,0,,,,False,68.3,Сообщение в поддержку
+FR-0221,5,Обещание приумножить деньги,pyramid,ok,C,other,0.947,0.9529,ru,other,False,True,transfer|prize,,0,,,,False,38.2,Обращение гражданина
+FR-0222,5,Обещание приумножить деньги,pyramid,ok,C,other,0.848,0.7876,ru,other,False,True,prize,,0,,,,False,66.2,Описание инцидента
+FR-0223,5,Обещание приумножить деньги,pyramid,ok,C,other,0.85,0.7678,ru,other,False,True,prize,,0,,,,False,90.6,Жалоба пользователя
+FR-0224,5,Обещание приумножить деньги,pyramid,ok,C,trading,0.684,0.461,ru,trading,False,True,p_not_fraud,,0,,,,False,106.0,Сводка случая
+FR-0225,5,Обещание приумножить деньги,pyramid,ok,C,other,0.788,0.9528,ru,other,False,True,transfer|prize,,0,,,,False,90.0,Сообщение в поддержку
+FR-0226,5,Обещание приумножить деньги,pyramid,ok,C,pyramid,0.399,0.8567,ru,pyramid,True,True,transfer,,0,,,,False,85.9,Обращение гражданина
+FR-0227,5,Обещание приумножить деньги,pyramid,ok,C,other,0.846,0.7778,ru,other,False,True,prize,,0,,,,False,76.1,Описание инцидента
+FR-0228,5,Обещание приумножить деньги,pyramid,ok,C,other,0.748,0.7795,ru,other,False,True,prize,,4,,,,False,68.5,Жалоба пользователя
+FR-0229,5,Обещание приумножить деньги,pyramid,ok,C,other,0.924,0.9528,ru,other,False,True,transfer|prize,,1,,,,False,71.3,Сводка случая
+FR-0230,5,Обещание приумножить деньги,pyramid,ok,C,pyramid,0.58,0.8556,ru,pyramid,True,True,transfer,,0,,,,False,74.9,Сообщение в поддержку
+FR-0231,5,Обещание приумножить деньги,pyramid,ok,C,other,0.837,0.9529,ru,other,False,True,transfer|prize,,0,,,,False,89.1,Обращение гражданина
+FR-0232,5,Обещание приумножить деньги,pyramid,ok,C,other,0.875,0.786,ru,other,False,True,prize,,0,,,,False,43.0,Описание инцидента
+FR-0233,5,Обещание приумножить деньги,pyramid,ok,C,other,0.875,0.7732,ru,other,False,True,prize,,4,,,,False,55.0,Жалоба пользователя
+FR-0234,5,Обещание приумножить деньги,pyramid,ok,C,trading,0.524,0.8578,ru,trading,False,True,transfer,,0,,,,False,67.0,Сводка случая
+FR-0235,5,Обещание приумножить деньги,pyramid,ok,C,other,0.613,0.9529,ru,other,False,True,transfer|prize,,0,,,,False,82.4,Сообщение в поддержку
+FR-0236,5,Обещание приумножить деньги,pyramid,ok,C,other,0.9,0.9528,ru,other,False,True,transfer|prize,,0,,,,False,99.4,Обращение гражданина
+FR-0237,5,Обещание приумножить деньги,pyramid,ok,C,bank_call,0.24,0.2388,ru,bank_call,False,True,p_not_fraud,,0,,,,False,54.9,Описание инцидента
+FR-0238,5,Обещание приумножить деньги,pyramid,ok,C,other,0.864,0.7646,ru,other,False,True,prize,,3,,,,False,89.0,Жалоба пользователя
+FR-0239,5,Обещание приумножить деньги,pyramid,ok,C,other,0.898,0.9529,ru,other,False,True,transfer|prize,,1,,,,False,90.9,Сводка случая
+FR-0240,5,Обещание приумножить деньги,pyramid,ok,C,other,0.725,0.9528,ru,other,False,True,transfer|prize,,0,,,,False,90.6,Сообщение в поддержку
+FR-0241,5,Обещание приумножить деньги,pyramid,ok,C,other,0.947,0.9529,ru,other,False,True,transfer|prize,,0,,,,False,74.5,Обращение гражданина
+FR-0242,5,Обещание приумножить деньги,pyramid,ok,C,other,0.911,0.9529,ru,other,False,True,transfer|prize,,0,,,,False,82.8,Описание инцидента
+FR-0243,5,Обещание приумножить деньги,pyramid,ok,C,other,0.842,0.7677,ru,other,False,True,prize,,1,,,,False,65.1,Жалоба пользователя
+FR-0244,5,Обещание приумножить деньги,pyramid,ok,C,trading,0.656,0.7893,ru,trading,False,True,prize,,0,,,,False,80.4,Сводка случая
+FR-0245,5,Обещание приумножить деньги,pyramid,ok,C,pyramid,0.702,0.8594,ru,pyramid,True,True,transfer,,0,,,,False,84.4,Сообщение в поддержку
+FR-0246,5,Обещание приумножить деньги,pyramid,ok,C,other,0.45,0.8537,ru,other,False,True,transfer,,0,,,,False,72.0,Обращение гражданина
+FR-0247,5,Обещание приумножить деньги,pyramid,ok,C,other,0.52,0.8448,ru,other,False,True,transfer,,1,,,,False,90.8,Описание инцидента
+FR-0248,5,Обещание приумножить деньги,pyramid,ok,C,other,0.799,0.7789,ru,other,False,True,prize,,5,,,,False,84.0,Жалоба пользователя
+FR-0249,5,Обещание приумножить деньги,pyramid,ok,C,other,0.899,0.9528,ru,other,False,True,transfer|prize,,0,,,,False,91.5,Сводка случая
+FR-0250,5,Обещание приумножить деньги,pyramid,ok,C,pyramid,0.573,0.8551,ru,pyramid,True,True,transfer,,0,,,,False,104.3,Сообщение в поддержку
+FR-0251,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,1.0,0.5421,ru,prepayment,True,True,p_not_fraud,,5,,,,False,66.8,Обращение гражданина
+FR-0252,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.887,0.5048,ru,prepayment,True,True,p_not_fraud,,2,,,,False,95.1,Описание инцидента
+FR-0253,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,1.0,0.8631,ru,prepayment,True,True,transfer,,3,,,,False,50.9,Жалоба пользователя
+FR-0254,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.992,0.5399,ru,prepayment,True,True,p_not_fraud,,5,,,,False,62.1,Сводка случая
+FR-0255,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.821,0.8592,ru,prepayment,True,True,transfer,,0,,,,False,63.8,Сообщение в поддержку
+FR-0256,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.991,0.5365,ru,prepayment,True,True,p_not_fraud,,0,,,,False,48.9,Обращение гражданина
+FR-0257,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.258,0.2607,ru,prepayment,True,True,p_not_fraud,,0,,,,False,73.0,Описание инцидента
+FR-0258,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.897,0.4742,ru,prepayment,True,True,p_not_fraud,,1,,,,False,72.8,Жалоба пользователя
+FR-0259,6,Предоплата при покупках в интернете,prepayment,ok,C,bank_call,0.313,0.4079,ru,bank_call,False,True,p_not_fraud,,4,,,,False,80.6,Сводка случая
+FR-0260,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,1.0,0.8631,ru,prepayment,True,True,transfer,,5,,,,False,91.3,Сообщение в поддержку
+FR-0261,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.917,0.5147,ru,prepayment,True,True,p_not_fraud,,4,,,,False,43.1,Обращение гражданина
+FR-0262,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.253,0.3613,ru,prepayment,True,True,p_not_fraud,,1,,,,False,45.0,Описание инцидента
+FR-0263,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,1.0,0.8631,ru,prepayment,True,True,transfer,,3,,,,False,46.0,Жалоба пользователя
+FR-0264,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.992,0.538,ru,prepayment,True,True,p_not_fraud,,5,,,,False,59.0,Сводка случая
+FR-0265,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.837,0.8599,ru,prepayment,True,True,transfer,,0,,,,False,60.9,Сообщение в поддержку
+FR-0266,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,1.0,0.5419,ru,prepayment,True,True,p_not_fraud,,1,,,,False,56.1,Обращение гражданина
+FR-0267,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.918,0.5043,ru,prepayment,True,True,p_not_fraud,,0,,,,False,62.8,Описание инцидента
+FR-0268,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.908,0.4978,ru,prepayment,True,True,p_not_fraud,,5,,,,False,63.9,Жалоба пользователя
+FR-0269,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.784,0.5011,ru,prepayment,True,True,p_not_fraud,,0,,,,False,53.0,Сводка случая
+FR-0270,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.999,0.863,ru,prepayment,True,True,transfer,,3,,,,False,96.5,Сообщение в поддержку
+FR-0271,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.995,0.5403,ru,prepayment,True,True,p_not_fraud,,3,,,,False,68.4,Обращение гражданина
+FR-0272,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.893,0.5096,ru,prepayment,True,True,p_not_fraud,,0,,,,False,76.9,Описание инцидента
+FR-0273,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.999,0.863,ru,prepayment,True,True,transfer,,0,,,,False,86.9,Жалоба пользователя
+FR-0274,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.99,0.5369,ru,prepayment,True,True,p_not_fraud,,5,,,,False,84.1,Сводка случая
+FR-0275,6,Предоплата при покупках в интернете,prepayment,ok,C,other,0.342,0.8486,ru,other,False,True,transfer,,0,,,,False,57.0,Сообщение в поддержку
+FR-0276,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,1.0,0.542,ru,prepayment,True,True,p_not_fraud,,1,,,,False,55.0,Обращение гражданина
+FR-0277,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.994,0.537,ru,prepayment,True,True,p_not_fraud,,0,,,,False,75.3,Описание инцидента
+FR-0278,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.901,0.4872,ru,prepayment,True,True,p_not_fraud,,4,,,,False,64.5,Жалоба пользователя
+FR-0279,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.856,0.5059,ru,prepayment,True,True,p_not_fraud,,5,,,,False,60.2,Сводка случая
+FR-0280,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,1.0,0.8631,ru,prepayment,True,True,transfer,,5,,,,False,85.1,Сообщение в поддержку
+FR-0281,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.996,0.5405,ru,prepayment,True,True,p_not_fraud,,5,,,,False,99.6,Обращение гражданина
+FR-0282,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.907,0.509,ru,prepayment,True,True,p_not_fraud,,1,,,,False,71.0,Описание инцидента
+FR-0283,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,1.0,0.8631,ru,prepayment,True,True,transfer,,4,,,,False,53.0,Жалоба пользователя
+FR-0284,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.83,0.4904,ru,prepayment,True,True,p_not_fraud,,5,,,,False,100.4,Сводка случая
+FR-0285,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.839,0.859,ru,prepayment,True,True,transfer,,0,,,,False,120.4,Сообщение в поддержку
+FR-0286,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.986,0.5324,ru,prepayment,True,True,p_not_fraud,,1,,,,False,43.4,Обращение гражданина
+FR-0287,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.886,0.4582,ru,prepayment,True,True,p_not_fraud,,0,,,,False,52.5,Описание инцидента
+FR-0288,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.278,0.3157,ru,prepayment,True,True,p_not_fraud,,2,,,,False,52.9,Жалоба пользователя
+FR-0289,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.873,0.518,ru,prepayment,True,True,p_not_fraud,,5,,,,False,49.1,Сводка случая
+FR-0290,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,1.0,0.8631,ru,prepayment,True,True,transfer,,3,,,,False,96.8,Сообщение в поддержку
+FR-0291,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.898,0.5144,ru,prepayment,True,True,p_not_fraud,,3,,,,False,65.6,Обращение гражданина
+FR-0292,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.91,0.5193,ru,prepayment,True,True,p_not_fraud,,3,,,,False,98.3,Описание инцидента
+FR-0293,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,1.0,0.863,ru,prepayment,True,True,transfer,,0,,,,False,108.0,Жалоба пользователя
+FR-0294,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.991,0.5381,ru,prepayment,True,True,p_not_fraud,,5,,,,False,113.6,Сводка случая
+FR-0295,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.874,0.8606,ru,prepayment,True,True,transfer,,0,,,,False,66.4,Сообщение в поддержку
+FR-0296,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,1.0,0.542,ru,prepayment,True,True,p_not_fraud,,2,,,,False,64.9,Обращение гражданина
+FR-0297,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.892,0.484,ru,prepayment,True,True,p_not_fraud,,0,,,,False,61.9,Описание инцидента
+FR-0298,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.917,0.4963,ru,prepayment,True,True,p_not_fraud,,2,,,,False,72.0,Жалоба пользователя
+FR-0299,6,Предоплата при покупках в интернете,prepayment,ok,C,bank_call,0.277,0.414,ru,bank_call,False,True,p_not_fraud,,1,,,,False,65.8,Сводка случая
+FR-0300,6,Предоплата при покупках в интернете,prepayment,ok,C,prepayment,0.999,0.8631,ru,prepayment,True,True,transfer,,3,,,,False,74.0,Сообщение в поддержку
+FR-0301,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.816,0.7992,ru,online_credit,True,True,threat,,5,,,,False,85.5,Обращение гражданина
+FR-0302,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.887,0.5335,ru,online_credit,True,True,p_not_fraud,,5,,,,False,92.3,Описание инцидента
+FR-0303,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.943,0.5349,ru,online_credit,True,True,p_not_fraud,,5,,,,False,59.3,Жалоба пользователя
+FR-0304,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.483,0.7972,ru,online_credit,True,True,threat,,5,,,,False,65.9,Сводка случая
+FR-0305,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.563,0.7996,ru,online_credit,True,True,threat,,5,,,,False,90.0,Сообщение в поддержку
+FR-0306,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.879,0.5294,ru,online_credit,True,True,p_not_fraud,,5,,,,False,55.0,Обращение гражданина
+FR-0307,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.833,0.7984,ru,online_credit,True,True,threat,,2,,,,False,61.4,Описание инцидента
+FR-0308,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.959,0.5367,ru,online_credit,True,True,p_not_fraud,,5,,,,False,80.4,Жалоба пользователя
+FR-0309,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.804,0.5045,ru,online_credit,True,True,p_not_fraud,,5,,,,False,70.2,Сводка случая
+FR-0310,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.996,0.5417,ru,online_credit,True,True,p_not_fraud,,4,,,,False,65.9,Сообщение в поддержку
+FR-0311,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.995,0.5418,ru,online_credit,True,True,p_not_fraud,,5,,,,False,85.8,Обращение гражданина
+FR-0312,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.914,0.5358,ru,online_credit,True,True,p_not_fraud,,5,,,,False,118.5,Описание инцидента
+FR-0313,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.997,0.5416,ru,online_credit,True,True,p_not_fraud,,5,,,,False,89.4,Жалоба пользователя
+FR-0314,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.71,0.7982,ru,online_credit,True,True,threat,,5,,,,False,63.0,Сводка случая
+FR-0315,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.788,0.5316,ru,online_credit,True,True,p_not_fraud,,5,,,,False,63.9,Сообщение в поддержку
+FR-0316,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.909,0.5391,ru,online_credit,True,True,p_not_fraud,,5,,,,False,97.0,Обращение гражданина
+FR-0317,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.76,0.7984,ru,online_credit,True,True,threat,,5,,,,False,95.1,Описание инцидента
+FR-0318,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,bank_call,0.639,0.7932,ru,bank_call,False,True,threat,,5,,,,False,40.8,Жалоба пользователя
+FR-0319,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.715,0.4525,ru,online_credit,True,True,p_not_fraud,,5,,,,False,54.0,Сводка случая
+FR-0320,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.846,0.5192,ru,online_credit,True,True,p_not_fraud,,0,,,,False,47.9,Сообщение в поддержку
+FR-0321,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.748,0.799,ru,online_credit,True,True,threat,,5,,,,False,84.0,Обращение гражданина
+FR-0322,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.871,0.5273,ru,online_credit,True,True,p_not_fraud,,5,,,,False,61.9,Описание инцидента
+FR-0323,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.893,0.5147,ru,online_credit,True,True,p_not_fraud,,4,,,,False,92.9,Жалоба пользователя
+FR-0324,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.99,0.5413,ru,online_credit,True,True,p_not_fraud,,5,,,,False,83.0,Сводка случая
+FR-0325,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.842,0.5318,ru,online_credit,True,True,p_not_fraud,,5,,,,False,64.2,Сообщение в поддержку
+FR-0326,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.996,0.542,ru,online_credit,True,True,p_not_fraud,,5,,,,False,43.9,Обращение гражданина
+FR-0327,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.995,0.8001,ru,online_credit,True,True,threat,,5,,,,False,43.0,Описание инцидента
+FR-0328,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.331,0.3998,ru,online_credit,True,True,p_not_fraud,,3,,,,False,53.0,Жалоба пользователя
+FR-0329,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.993,0.5417,ru,online_credit,True,True,p_not_fraud,,5,,,,False,50.9,Сводка случая
+FR-0330,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.662,0.7988,ru,online_credit,True,True,threat,,5,,,,False,52.0,Сообщение в поддержку
+FR-0331,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.86,0.5231,ru,online_credit,True,True,p_not_fraud,,5,,,,False,82.9,Обращение гражданина
+FR-0332,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.923,0.539,ru,online_credit,True,True,p_not_fraud,,5,,,,False,81.4,Описание инцидента
+FR-0333,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.756,0.7977,ru,online_credit,True,True,threat,,5,,,,False,63.6,Жалоба пользователя
+FR-0334,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.584,0.7978,ru,online_credit,True,True,threat,,5,,,,False,43.8,Сводка случая
+FR-0335,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.749,0.522,ru,online_credit,True,True,p_not_fraud,,5,,,,False,101.9,Сообщение в поддержку
+FR-0336,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.854,0.5369,ru,online_credit,True,True,p_not_fraud,,1,,,,False,77.9,Обращение гражданина
+FR-0337,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.892,0.7984,ru,online_credit,True,True,threat,,5,,,,False,124.6,Описание инцидента
+FR-0338,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.455,0.4086,ru,online_credit,True,True,p_not_fraud,,5,,,,False,83.4,Жалоба пользователя
+FR-0339,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.811,0.5033,ru,online_credit,True,True,p_not_fraud,,5,,,,False,57.0,Сводка случая
+FR-0340,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.839,0.7991,ru,online_credit,True,True,threat,,4,,,,False,58.9,Сообщение в поддержку
+FR-0341,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.89,0.5256,ru,online_credit,True,True,p_not_fraud,,5,,,,False,58.9,Обращение гражданина
+FR-0342,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.997,0.542,ru,online_credit,True,True,p_not_fraud,,5,,,,False,74.9,Описание инцидента
+FR-0343,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.896,0.7989,ru,online_credit,True,True,threat,,5,,,,False,109.5,Жалоба пользователя
+FR-0344,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.751,0.4958,ru,online_credit,True,True,p_not_fraud,,5,,,,False,119.4,Сводка случая
+FR-0345,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.836,0.5379,ru,online_credit,True,True,p_not_fraud,,5,,,,False,121.5,Сообщение в поддержку
+FR-0346,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.693,0.7996,ru,online_credit,True,True,threat,,5,,,,False,112.5,Обращение гражданина
+FR-0347,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.853,0.7984,ru,online_credit,True,True,threat,,5,,,,False,82.0,Описание инцидента
+FR-0348,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.3,0.3003,ru,online_credit,True,True,p_not_fraud,,5,,,,False,64.8,Жалоба пользователя
+FR-0349,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.711,0.5002,ru,online_credit,True,True,p_not_fraud,,5,,,,False,66.3,Сводка случая
+FR-0350,7,Онлайн-кредиты на имя граждан,online_credit,ok,C,online_credit,0.995,0.5416,ru,online_credit,True,True,p_not_fraud,,3,,,,False,73.9,Сообщение в поддержку
+FR-0351,8,Платежи в онлайн-играх,other,ok,C,tg_takeover,0.153,0.1659,ru,tg_takeover,False,True,p_not_fraud,,5,,,,False,63.7,Обращение гражданина
+FR-0352,8,Платежи в онлайн-играх,other,ok,C,trading,0.185,0.1802,ru,trading,False,True,p_not_fraud,,0,,,,False,103.0,Описание инцидента
+FR-0353,8,Платежи в онлайн-играх,other,ok,C,tg_takeover,0.192,0.2889,ru,tg_takeover,False,True,p_not_fraud,,5,,,,False,58.1,Жалоба пользователя
+FR-0354,8,Платежи в онлайн-играх,other,ok,C,prepayment,1.0,0.8631,ru,prepayment,False,True,transfer,,2,,,,False,58.9,Сводка случая
+FR-0355,8,Платежи в онлайн-играх,other,ok,C,prepayment,0.826,0.8611,ru,prepayment,False,True,transfer,,0,,,,False,62.0,Сообщение в поддержку
+FR-0356,8,Платежи в онлайн-играх,other,ok,C,tg_takeover,0.251,0.3305,ru,tg_takeover,False,True,p_not_fraud,,0,,,,False,51.9,Обращение гражданина
+FR-0357,8,Платежи в онлайн-играх,other,ok,C,prepayment,1.0,0.542,ru,prepayment,False,True,p_not_fraud,,1,,,,False,63.9,Описание инцидента
+FR-0358,8,Платежи в онлайн-играх,other,ok,C,prepayment,0.943,0.7898,ru,prepayment,False,True,prize,,1,,,,False,57.0,Жалоба пользователя
+FR-0359,8,Платежи в онлайн-играх,other,ok,C,prepayment,0.823,0.5,ru,prepayment,False,True,p_not_fraud,,3,,,,False,60.0,Сводка случая
+FR-0360,8,Платежи в онлайн-играх,other,ok,C,trading,0.162,0.2825,ru,trading,False,True,p_not_fraud,,0,,,,False,98.9,Сообщение в поддержку
+FR-0361,8,Платежи в онлайн-играх,other,ok,C,prepayment,0.99,0.5365,ru,prepayment,False,True,p_not_fraud,,5,,,,False,119.4,Обращение гражданина
+FR-0362,8,Платежи в онлайн-играх,other,ok,C,prepayment,0.831,0.4676,ru,prepayment,False,True,p_not_fraud,,0,,,,False,99.5,Описание инцидента
+FR-0363,8,Платежи в онлайн-играх,other,ok,C,other,0.195,0.135,ru,other,True,True,p_not_fraud,,5,,,,False,96.8,Жалоба пользователя
+FR-0364,8,Платежи в онлайн-играх,other,ok,C,prepayment,0.725,0.4199,ru,prepayment,False,True,p_not_fraud,,0,,,,False,65.2,Сводка случая
+FR-0365,8,Платежи в онлайн-играх,other,ok,C,prepayment,0.849,0.8609,ru,prepayment,False,True,transfer,,0,,,,False,55.2,Сообщение в поддержку
+FR-0366,8,Платежи в онлайн-играх,other,ok,C,tg_takeover,0.302,0.3528,ru,tg_takeover,False,True,p_not_fraud,,1,,,,False,42.6,Обращение гражданина
+FR-0367,8,Платежи в онлайн-играх,other,ok,C,prepayment,1.0,0.8631,ru,prepayment,False,True,transfer,,0,,,,False,69.0,Описание инцидента
+FR-0368,8,Платежи в онлайн-играх,other,ok,C,other,0.917,0.7839,ru,other,True,True,prize,,0,,,,False,68.4,Жалоба пользователя
+FR-0369,8,Платежи в онлайн-играх,other,ok,C,bank_call,0.265,0.3915,ru,bank_call,False,True,p_not_fraud,,5,,,,False,109.4,Сводка случая
+FR-0370,8,Платежи в онлайн-играх,other,ok,C,prepayment,0.814,0.5031,ru,prepayment,False,True,p_not_fraud,,1,,,,False,97.9,Сообщение в поддержку
+FR-0371,8,Платежи в онлайн-играх,other,ok,C,tg_takeover,0.304,0.3685,ru,tg_takeover,False,True,p_not_fraud,,5,,,,False,81.6,Обращение гражданина
+FR-0372,8,Платежи в онлайн-играх,other,ok,C,tg_takeover,0.148,0.2641,ru,tg_takeover,False,True,p_not_fraud,,0,,,,False,76.3,Описание инцидента
+FR-0373,8,Платежи в онлайн-играх,other,ok,C,prepayment,0.802,0.4704,ru,prepayment,False,True,p_not_fraud,,5,,,,False,81.1,Жалоба пользователя
+FR-0374,8,Платежи в онлайн-играх,other,ok,C,prepayment,1.0,0.5421,ru,prepayment,False,True,p_not_fraud,,4,,,,False,56.0,Сводка случая
+FR-0375,8,Платежи в онлайн-играх,other,ok,C,prepayment,0.992,0.863,ru,prepayment,False,True,transfer,,0,,,,False,56.9,Сообщение в поддержку
+FR-0376,8,Платежи в онлайн-играх,other,ok,C,other,0.191,0.1935,ru,other,True,True,p_not_fraud,,0,,,,False,49.9,Обращение гражданина
+FR-0377,8,Платежи в онлайн-играх,other,ok,C,prepayment,0.975,0.5182,ru,prepayment,False,True,p_not_fraud,,0,,,,False,60.1,Описание инцидента
+FR-0378,8,Платежи в онлайн-играх,other,ok,C,other,0.892,0.7803,ru,other,True,True,prize,,0,,,,False,45.9,Жалоба пользователя
+FR-0379,8,Платежи в онлайн-играх,other,ok,C,tg_takeover,0.241,0.3823,ru,tg_takeover,False,True,p_not_fraud,,5,,,,False,52.9,Сводка случая
+FR-0380,8,Платежи в онлайн-играх,other,ok,C,prepayment,0.986,0.8626,ru,prepayment,False,True,transfer,,0,,,,False,71.9,Сообщение в поддержку
+FR-0381,8,Платежи в онлайн-играх,other,ok,C,tg_takeover,0.21,0.3197,ru,tg_takeover,False,True,p_not_fraud,,3,,,,False,96.0,Обращение гражданина
+FR-0382,8,Платежи в онлайн-играх,other,ok,C,tg_takeover,0.187,0.2688,ru,tg_takeover,False,True,p_not_fraud,,1,,,,False,76.2,Описание инцидента
+FR-0383,8,Платежи в онлайн-играх,other,ok,C,prepayment,0.98,0.8621,ru,prepayment,False,True,transfer,,5,,,,False,46.9,Жалоба пользователя
+FR-0384,8,Платежи в онлайн-играх,other,ok,C,prepayment,0.758,0.4939,ru,prepayment,False,True,p_not_fraud,,0,,,,False,58.8,Сводка случая
+FR-0385,8,Платежи в онлайн-играх,other,ok,C,prepayment,0.863,0.8616,ru,prepayment,False,True,transfer,,1,,,,False,74.0,Сообщение в поддержку
+FR-0386,8,Платежи в онлайн-играх,other,ok,C,prepayment,0.84,0.4985,ru,prepayment,False,True,p_not_fraud,,0,,,,False,75.5,Обращение гражданина
+FR-0387,8,Платежи в онлайн-играх,other,ok,C,prepayment,1.0,0.5419,ru,prepayment,False,True,p_not_fraud,,1,,,,False,78.3,Описание инцидента
+FR-0388,8,Платежи в онлайн-играх,other,ok,C,other,0.673,0.7834,ru,other,True,True,prize,,0,,,,False,88.2,Жалоба пользователя
+FR-0389,8,Платежи в онлайн-играх,other,ok,C,bank_call,0.292,0.2498,ru,bank_call,False,True,p_not_fraud,,5,,,,False,100.3,Сводка случая
+FR-0390,8,Платежи в онлайн-играх,other,ok,C,trading,0.166,0.1897,ru,trading,False,True,p_not_fraud,,0,,,,False,54.5,Сообщение в поддержку
+FR-0391,8,Платежи в онлайн-играх,other,ok,C,prepayment,0.769,0.4749,ru,prepayment,False,True,p_not_fraud,,5,,,,False,54.9,Обращение гражданина
+FR-0392,8,Платежи в онлайн-играх,other,ok,B,other,0.125,0.0775,ru,other,True,True,p_not_fraud,,0,,,,False,64.0,Описание инцидента
+FR-0393,8,Платежи в онлайн-играх,other,ok,B,other,0.151,0.0575,ru,other,True,True,p_not_fraud,,5,,,,False,54.9,Жалоба пользователя
+FR-0394,8,Платежи в онлайн-играх,other,ok,C,prepayment,0.772,0.4855,ru,prepayment,False,True,p_not_fraud,,0,,,,False,42.8,Сводка случая
+FR-0395,8,Платежи в онлайн-играх,other,ok,C,prepayment,0.833,0.8611,ru,prepayment,False,True,transfer,,2,,,,False,62.3,Сообщение в поддержку
+FR-0396,8,Платежи в онлайн-играх,other,ok,C,prepayment,0.988,0.8626,ru,prepayment,False,True,transfer,,0,,,,False,50.7,Обращение гражданина
+FR-0397,8,Платежи в онлайн-играх,other,ok,C,prepayment,0.985,0.5359,ru,prepayment,False,True,p_not_fraud,,0,,,,False,61.0,Описание инцидента
+FR-0398,8,Платежи в онлайн-играх,other,ok,C,other,0.918,0.7848,ru,other,True,True,prize,,0,,,,False,55.9,Жалоба пользователя
+FR-0399,8,Платежи в онлайн-играх,other,ok,C,prepayment,0.843,0.5032,ru,prepayment,False,True,p_not_fraud,,5,,,,False,77.0,Сводка случая
+FR-0400,8,Платежи в онлайн-играх,other,ok,C,prepayment,0.991,0.5385,ru,prepayment,False,True,p_not_fraud,,1,,,,False,55.9,Сообщение в поддержку
+FR-0401,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.7,0.7781,ru,bank_call,False,True,threat,,3,,,,False,52.0,Обращение гражданина
+FR-0402,9,Неустановленный вид мошенничества,other,ok,C,tg_takeover,0.186,0.2476,ru,tg_takeover,False,True,p_not_fraud,,0,,,,False,61.9,Описание инцидента
+FR-0403,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.715,0.7376,ru,bank_call,False,True,threat,,5,,,,False,59.1,Жалоба пользователя
+FR-0404,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.231,0.1261,ru,bank_call,False,True,p_not_fraud,,0,,,,False,106.4,Сводка случая
+FR-0405,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.315,0.2975,ru,bank_call,False,True,p_not_fraud,,0,,,,False,77.3,Сообщение в поддержку
+FR-0406,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.642,0.787,ru,bank_call,False,True,threat,,0,,,,False,81.5,Обращение гражданина
+FR-0407,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.383,0.2607,ru,bank_call,False,True,p_not_fraud,,4,,,,False,85.0,Описание инцидента
+FR-0408,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.197,0.1046,ru,bank_call,False,True,p_not_fraud,,5,,,,False,76.5,Жалоба пользователя
+FR-0409,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.235,0.2827,ru,bank_call,False,True,p_not_fraud,,0,,,,False,52.8,Сводка случая
+FR-0410,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.682,0.7619,ru,bank_call,False,True,threat,,5,,,,False,54.0,Сообщение в поддержку
+FR-0411,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.724,0.7805,ru,bank_call,False,True,threat,,5,,,,False,36.9,Обращение гражданина
+FR-0412,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.246,0.3448,ru,bank_call,False,True,p_not_fraud,,0,,,,False,64.0,Описание инцидента
+FR-0413,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.253,0.173,ru,bank_call,False,True,p_not_fraud,,5,,,,False,84.5,Жалоба пользователя
+FR-0414,9,Неустановленный вид мошенничества,other,ok,B,bank_call,0.153,0.0715,ru,bank_call,False,True,p_not_fraud,,0,,,,False,75.4,Сводка случая
+FR-0415,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.169,0.3126,ru,bank_call,False,True,p_not_fraud,,2,,,,False,51.0,Сообщение в поддержку
+FR-0416,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.667,0.7782,ru,bank_call,False,True,threat,,0,,,,False,47.9,Обращение гражданина
+FR-0417,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.31,0.191,ru,bank_call,False,True,p_not_fraud,,4,,,,False,67.0,Описание инцидента
+FR-0418,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.267,0.1868,ru,bank_call,False,True,p_not_fraud,,5,,,,False,53.1,Жалоба пользователя
+FR-0419,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.307,0.3006,ru,bank_call,False,True,p_not_fraud,,0,,,,False,73.7,Сводка случая
+FR-0420,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.693,0.7557,ru,bank_call,False,True,threat,,5,,,,False,73.5,Сообщение в поддержку
+FR-0421,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.737,0.7859,ru,bank_call,False,True,threat,,1,,,,False,58.3,Обращение гражданина
+FR-0422,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.242,0.2844,ru,bank_call,False,True,p_not_fraud,,0,,,,False,89.6,Описание инцидента
+FR-0423,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.269,0.1419,ru,bank_call,False,True,p_not_fraud,,5,,,,False,72.5,Жалоба пользователя
+FR-0424,9,Неустановленный вид мошенничества,other,ok,B,bank_call,0.183,0.0554,ru,bank_call,False,True,p_not_fraud,,4,,,,False,52.9,Сводка случая
+FR-0425,9,Неустановленный вид мошенничества,other,ok,C,prepayment,0.222,0.3804,ru,prepayment,False,True,p_not_fraud,,0,,,,False,49.0,Сообщение в поддержку
+FR-0426,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.7,0.7868,ru,bank_call,False,True,threat,,0,,,,False,30.0,Обращение гражданина
+FR-0427,9,Неустановленный вид мошенничества,other,ok,B,bank_call,0.236,0.0882,ru,bank_call,False,True,p_not_fraud,,0,,,,False,42.8,Описание инцидента
+FR-0428,9,Неустановленный вид мошенничества,other,ok,C,other,0.214,0.219,ru,other,True,True,p_not_fraud,,5,,,,False,49.9,Жалоба пользователя
+FR-0429,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.708,0.773,ru,bank_call,False,True,threat,,0,,,,False,62.9,Сводка случая
+FR-0430,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.656,0.7429,ru,bank_call,False,True,threat,,5,,,,False,130.0,Сообщение в поддержку
+FR-0431,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.559,0.7868,ru,bank_call,False,True,threat,,5,,,,False,124.6,Обращение гражданина
+FR-0432,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.673,0.7735,ru,bank_call,False,True,threat,,0,,,,False,85.4,Описание инцидента
+FR-0433,9,Неустановленный вид мошенничества,other,ok,B,bank_call,0.208,0.091,ru,bank_call,False,True,p_not_fraud,,5,,,,False,82.8,Жалоба пользователя
+FR-0434,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.255,0.1506,ru,bank_call,False,True,p_not_fraud,,0,,,,False,64.5,Сводка случая
+FR-0435,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.22,0.3148,ru,bank_call,False,True,p_not_fraud,,0,,,,False,67.5,Сообщение в поддержку
+FR-0436,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.68,0.7872,ru,bank_call,False,True,threat,,0,,,,False,52.0,Обращение гражданина
+FR-0437,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.301,0.1267,ru,bank_call,False,True,p_not_fraud,,5,,,,False,73.9,Описание инцидента
+FR-0438,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.203,0.2181,ru,bank_call,False,True,p_not_fraud,,5,,,,False,92.9,Жалоба пользователя
+FR-0439,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.274,0.308,ru,bank_call,False,True,p_not_fraud,,0,,,,False,120.0,Сводка случая
+FR-0440,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.573,0.6439,ru,bank_call,False,True,threat,,1,,,,False,71.0,Сообщение в поддержку
+FR-0441,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.679,0.791,ru,bank_call,False,True,threat,,0,,,,False,54.9,Обращение гражданина
+FR-0442,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.245,0.3787,ru,bank_call,False,True,p_not_fraud,,2,,,,False,67.9,Описание инцидента
+FR-0443,9,Неустановленный вид мошенничества,other,ok,A,not_fraud,0.539,0.0422,ru,,False,False,checked,,3,,,,False,78.9,Жалоба пользователя
+FR-0444,9,Неустановленный вид мошенничества,other,ok,C,tg_takeover,0.183,0.1283,ru,tg_takeover,False,True,p_not_fraud,,0,,,,False,63.9,Сводка случая
+FR-0445,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.703,0.7811,ru,bank_call,False,True,threat,,1,,,,False,55.6,Сообщение в поддержку
+FR-0446,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.673,0.7823,ru,bank_call,False,True,threat,,0,,,,False,68.3,Обращение гражданина
+FR-0447,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.396,0.2324,ru,bank_call,False,True,p_not_fraud,,1,,,,False,94.7,Описание инцидента
+FR-0448,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.2,0.2197,ru,bank_call,False,True,p_not_fraud,,5,,,,False,59.5,Жалоба пользователя
+FR-0449,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.363,0.3051,ru,bank_call,False,True,p_not_fraud,,0,,,,False,62.7,Сводка случая
+FR-0450,9,Неустановленный вид мошенничества,other,ok,C,bank_call,0.686,0.7165,ru,bank_call,False,True,threat,,5,,,,False,60.1,Сообщение в поддержку

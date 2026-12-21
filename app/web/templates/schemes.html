@@ -18,9 +18,11 @@
 {% if rows %}
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px">
   {% for r in rows %}
+  {% set n = counts.get(r.code, 0) %}
   <a href="/schemes/{{ r.id }}" class="card" style="display:flex;flex-direction:column;gap:8px;padding:16px;text-decoration:none;color:inherit">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
       <span class="chip">Категория {{ r.id }}</span>
+      {% if n %}<span class="reported" data-reports="{{ n }}" style="background:var(--accent-bg);color:var(--accent);height:24px;padding:0 10px;font-size:12.5px">{{ ui.icon('people') }}{{ n|reports_label(lang) }}</span>{% endif %}
       {% if not r.published %}<span class="t-cap">скрыта</span>{% endif %}
     </div>
     <div class="t-head">{{ r.title }}</div>

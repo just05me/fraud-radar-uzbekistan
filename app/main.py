@@ -48,17 +48,23 @@ def backup_db() -> None:
 
 
 def start_scheduler():
+    from datetime import datetime, timedelta, timezone
+
     from apscheduler.schedulers.asyncio import AsyncIOScheduler
 
-    from app.analysis.feeds import refresh
+    from app.analysis.feeds import feeds, refresh
     from app.ingest.channels import poll_new
 
     s = AsyncIOScheduler(timezone="UTC")
+    # no next_run_time argument here: in APScheduler 3 next_run_time=None adds the job paused, and it never ran
     s.add_job(poll_new, "interval", minutes=settings.c("ingest", "interval_min", 3), args=[state], id="channels",
-              max_instances=1, coalesce=True, next_run_time=None)
+              max_instances=1, coalesce=True)
     s.add_job(state.engine.tick_statuses, "interval", minutes=settings.c("scheduler", "status_min", 10), id="statuses",
               max_instances=1, coalesce=True)
-    s.add_job(refresh, "interval", hours=settings.c("scheduler", "feeds_hours", 6), id="feeds", max_instances=1, coalesce=True)
+    feeds_h = settings.c("scheduler", "feeds_hours", 6)
+    stale = feeds.age_hours() is None or feeds.age_hours() >= feeds_h  # restarts must not keep postponing the refresh
+    first = {"next_run_time": datetime.now(timezone.utc) + timedelta(minutes=1)} if stale else {}
+    s.add_job(refresh, "interval", hours=feeds_h, id="feeds", max_instances=1, coalesce=True, **first)
     s.add_job(asyncio.to_thread, "interval", args=[backup_db], minutes=settings.c("scheduler", "backup_min", 60), id="backup",
               max_instances=1, coalesce=True)
     s.start()
@@ -73,7 +79,7 @@ async def lifespan(app: FastAPI):
     from app.bot import handlers as bot
 
     await bot.start(state)
-    sched = start_scheduler()
+    sched = app.state.scheduler = start_scheduler()
     await state.engine.tick_statuses()
     log.info("started: bot=%s gemini=%s domain=%s", settings.bot_mode, bool(settings.gemini_key), settings.domain or "-")
     try:

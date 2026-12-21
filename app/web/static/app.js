@@ -125,8 +125,8 @@
       type: "bar",
       data: { labels, datasets: simple
         ? [{ label: "", data: d.all, backgroundColor: css("--accent"), borderRadius: 4, maxBarThickness: 28 }]
-        : [{ label: "Уровень C", data: d.c, backgroundColor: css("--C"), borderRadius: 4, maxBarThickness: 28 },
-           { label: "Остальные", data: rest, backgroundColor: alpha(css("--accent") || "#0A84FF", 0.35), borderRadius: 4, maxBarThickness: 28 }] },
+        : [{ label: d.label_c || "Уровень C", data: d.c, backgroundColor: css("--C"), borderRadius: 4, maxBarThickness: 28 },
+           { label: d.label_rest || "Остальные", data: rest, backgroundColor: alpha(css("--accent") || "#0A84FF", 0.35), borderRadius: 4, maxBarThickness: 28 }] },
       options: base,
     });
   }
@@ -138,7 +138,7 @@
     base.plugins.legend.display = false;
     new Chart(siat, {
       type: "bar",
-      data: { labels: d.labels, datasets: [{ label: "Зарегистрировано мошенничеств", data: d.values, backgroundColor: css("--accent"), borderRadius: 6, maxBarThickness: 56 }] },
+      data: { labels: d.labels, datasets: [{ label: d.label || "Зарегистрировано мошенничеств", data: d.values, backgroundColor: css("--accent"), borderRadius: 6, maxBarThickness: 56 }] },
       options: base,
     });
   }

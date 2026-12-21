@@ -5,7 +5,7 @@
   <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
     <a class="icon-btn" href="/schemes" aria-label="Назад к базе схем">{{ ui.icon('back') }}</a>
     <div>
-      <div class="t-cap">Категория {{ s.id }}</div>
+      <div class="t-cap" data-reports="{{ reports }}">Категория {{ s.id }}{% if reports %} · {{ reports|reports_label(lang) }}{% endif %}</div>
       <h1 class="t-large">{{ s.title }}</h1>
     </div>
   </div>
@@ -41,7 +41,7 @@
   <a class="btn btn-primary btn-lg" href="/">Проверить сообщение</a>
 </section>
 
-{% if sess %}
+{% if can_edit %}
 <details class="card" style="padding:16px">
   <summary class="t-head" style="cursor:pointer">Редактировать категорию (аналитик)</summary>
   <form method="post" action="/panel/schemes/{{ s.id }}" style="display:flex;flex-direction:column;gap:10px;margin-top:12px">

@@ -1,0 +1,32 @@
+[
+ {
+  "area": "api_check",
+  "name": "/api/profile without a cookie -> 400",
+  "ok": true,
+  "detail": "400"
+ },
+ {
+  "area": "quality",
+  "name": "everyday messages: 6/30 flagged B/C (levels {'A': 24, 'C': 6})",
+  "ok": false,
+  "detail": "[{\"text\": \"Ваш заказ №48213 доставлен в пункт выдачи на Мустакиллик, 5.\", \"level\": \"C\", \"scheme\": \"other\", \"signs\": [\"текст не похож на обычные сообщения\"]}, {\"text\": \"Mama, bugun kechqurun uyga kech qaytaman, ovqatni muzlatgich\", \"level\": \"C\", \"scheme\": \"pyramid\", \"signs\": [\"просьба перевести деньги или внести предоплату\", \"давление срочностью\"]}, {\"text\": \"Ваш код для входа в приложение: 4821. Никому его не сообщайт\", \"level\": \"C\", \"scheme\": \"tg_takeover\", \"signs\": [\"текст не похож на обычные сообщения\"]}, {\"text\": \"Списание 45 000 сум, Korzinka, карта *1234. Баланс 1 250 000\", \"level\": \"C\", \"scheme\": \"bank_call\", \"signs\": [\"угроза блокировкой, штрафом или делом\"]}, {\"text\": \"Подписка на интернет продлена на месяц, спасибо что вы с нам\", \"level\": \"C\", \"scheme\": \"tg_takeover\", \"signs\": [\""
+ },
+ {
+  "area": "logic",
+  "name": "confirmed campaign phone -> C: 'Позвоните по номеру +375259669194'",
+  "ok": true,
+  "detail": "{'level': 'C', 'detected_signs': ['индикатор из кампании, подтверждённой аналитиком']}"
+ },
+ {
+  "area": "logic",
+  "name": "confirmed campaign phone -> C: 'Мне звонили с номера +375259669194, сказали ч'",
+  "ok": false,
+  "detail": "{'level': 'C', 'detected_signs': ['текст не похож на обычные сообщения']}"
+ },
+ {
+  "area": "load",
+  "name": "3 bursts x 50 concurrent checks: 14 errors [500]",
+  "ok": false,
+  "detail": "14"
+ }
+]

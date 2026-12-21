@@ -83,7 +83,8 @@ class Engine:
 
     def citizen_reporters(self, root: int | None) -> int:
         """Distinct real people in a cluster: synthetic demo, dataset and channel posts are not people."""
-        return len({self.sig[m].reporter for m in self.members.get(root, ()) if m in self.sig and self.sig[m].source == "citizen"})
+        members = list(self.members.get(root, ()))  # copied in one step: the event loop may grow the set meanwhile
+        return len({self.sig[m].reporter for m in members if m in self.sig and self.sig[m].source == "citizen"})
 
     @staticmethod
     def rkey(source: str, channel: str | None, reporter_id: str | None, sid: int) -> str:
@@ -351,23 +352,26 @@ class Engine:
         root = self.cluster_of.get(sid)
         return self.root_campaign.get(root) if root is not None else None
 
-    def _hint(self, cid: int) -> dict:
-        c = self.cstats[cid]
+    def _hint(self, cid: int | None) -> dict | None:
+        c = self.cstats.get(cid) if cid is not None else None  # the analyzer calls this from a worker thread
+        if not c:
+            return None
         days = max(1, math.ceil(((c.get("last_signal_at") or 0) - (c.get("first_signal_at") or 0)) / 86400))
-        return {"campaign_id": cid, "reporters": c.get("reporter_count") or 0, "days": days, "scheme": c.get("scheme")}
+        # «уже сообщили N чел.» counts people: demo, dataset and channel posts are not people
+        return {"campaign_id": cid, "reporters": self.citizen_reporters(c.get("root")), "days": days, "scheme": c.get("scheme")}
 
     def hint(self, scam_inds: list, similar: list[dict]) -> dict | None:
         for i in scam_inds:
             rep = self.ind_index.get((i.type, i.value))
             if rep is not None:
-                cid = self.campaign_of(rep)
-                if cid in self.cstats:
-                    return self._hint(cid)
+                h = self._hint(self.campaign_of(rep))
+                if h:
+                    return h
         for s in similar:
             if s["cos"] >= self.tau:
-                cid = self.campaign_of(s["signal_id"])
-                if cid in self.cstats:
-                    return self._hint(cid)
+                h = self._hint(self.campaign_of(s["signal_id"]))
+                if h:
+                    return h
         return None
 
     async def tick_statuses(self, now: float | None = None) -> int:

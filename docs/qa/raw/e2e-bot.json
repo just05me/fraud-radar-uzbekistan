@@ -1,0 +1,270 @@
+{
+ "results": [
+  {
+   "area": "bot_citizen",
+   "name": "/start offers the language choice",
+   "ok": true,
+   "detail": "['lang:uz', 'lang:ru']"
+  },
+  {
+   "area": "bot_citizen",
+   "name": "class 1: «Проверяю…» then a result (вредоносное приложение (APK))",
+   "ok": true,
+   "detail": "🔴 <b>Высокий риск</b>\nКатегория: вредоносное приложение (APK)\n\n<b>Что обнаружено</b>\n- просьба установить приложение\n\nПохожие обращения: 5\nСвязанные кампании: Совпадений не обнаружено\n\n<b>Рекомендации"
+  },
+  {
+   "area": "bot_citizen",
+   "name": "class 2: «Проверяю…» then a result (звонок или сообщение «от банка»)",
+   "ok": true,
+   "detail": "🔴 <b>Высокий риск</b>\nКатегория: звонок или сообщение «от банка»\n\n<b>Что обнаружено</b>\n- текст не похож на обычные сообщения\n\nПохожие обращения: 5\nСвязанные кампании: Совпадений не обнаружено\n\n<b>Рек"
+  },
+  {
+   "area": "bot_citizen",
+   "name": "class 3: «Проверяю…» then a result (угон Telegram-аккаунта)",
+   "ok": true,
+   "detail": "🔴 <b>Высокий риск</b>\nКатегория: угон Telegram-аккаунта\n\n<b>Что обнаружено</b>\n- текст не похож на обычные сообщения\n\nПохожие обращения: 3\nСвязанные кампании: Совпадений не обнаружено\n\n<b>Рекомендации"
+  },
+  {
+   "area": "bot_citizen",
+   "name": "class 4: «Проверяю…» then a result (другое мошенничество)",
+   "ok": true,
+   "detail": "🔴 <b>Высокий риск</b>\nКатегория: другое мошенничество\n\n<b>Что обнаружено</b>\n- обещание выигрыша или нереального дохода\n\nПохожие обращения: 5\nСвязанные кампании: Совпадений не обнаружено\n\n<b>Рекоменда"
+  },
+  {
+   "area": "bot_citizen",
+   "name": "class 5: «Проверяю…» then a result (другое мошенничество)",
+   "ok": true,
+   "detail": "🔴 <b>Высокий риск</b>\nКатегория: другое мошенничество\n\n<b>Что обнаружено</b>\n- просьба перевести деньги или внести предоплату\n- обещание выигрыша или нереального дохода\n\nПохожие обращения: 4\nСвязанные"
+  },
+  {
+   "area": "bot_citizen",
+   "name": "class 6: «Проверяю…» then a result (предоплата за покупку)",
+   "ok": true,
+   "detail": "🔴 <b>Высокий риск</b>\nКатегория: предоплата за покупку\n\n<b>Что обнаружено</b>\n- текст не похож на обычные сообщения\n\nПохожие обращения: 5\nСвязанные кампании: Совпадений не обнаружено\n\n<b>Рекомендации<"
+  },
+  {
+   "area": "bot_citizen",
+   "name": "class 7: «Проверяю…» then a result (онлайн-кредит на ваше имя)",
+   "ok": true,
+   "detail": "🔴 <b>Высокий риск</b>\nКатегория: онлайн-кредит на ваше имя\n\n<b>Что обнаружено</b>\n- угроза блокировкой, штрафом или делом\n\nПохожие обращения: 5\nСвязанные кампании: Совпадений не обнаружено\n\n<b>Рекомен"
+  },
+  {
+   "area": "bot_citizen",
+   "name": "class 8: «Проверяю…» then a result (угон Telegram-аккаунта)",
+   "ok": true,
+   "detail": "🔴 <b>Высокий риск</b>\nКатегория: угон Telegram-аккаунта\n\n<b>Что обнаружено</b>\n- текст не похож на обычные сообщения\n\nПохожие обращения: 5\nСвязанные кампании: Совпадений не обнаружено\n\n<b>Рекомендации"
+  },
+  {
+   "area": "bot_citizen",
+   "name": "class 9: «Проверяю…» then a result (звонок или сообщение «от банка»)",
+   "ok": true,
+   "detail": "🔴 <b>Высокий риск</b>\nКатегория: звонок или сообщение «от банка»\n\n<b>Что обнаружено</b>\n- угроза блокировкой, штрафом или делом\n\nПохожие обращения: 5\nСвязанные кампании: Совпадений не обнаружено\n\n<b>Р"
+  },
+  {
+   "area": "bot_citizen",
+   "name": "profile question asked exactly once",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "area": "bot_citizen",
+   "name": "profile answers stored",
+   "ok": true,
+   "detail": "{'id': '681f6af8fa084b2c260570a8e12a2c4d', 'lang': 'ru', 'age_group': '35_44', 'gender': 'male', 'region': 'fergana', 'subscribed': 0, 'asked_profile': 1, 'created_at': 1797759301}"
+  },
+  {
+   "area": "bot_citizen",
+   "name": "subscription offered after the profile",
+   "ok": true,
+   "detail": "['sub:yes', 'sub:no']"
+  },
+  {
+   "area": "bot_citizen",
+   "name": "subscribe stores chat_id",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "area": "bot_citizen",
+   "name": "edge input «html» answered",
+   "ok": true,
+   "detail": "🔴 <b>Высокий риск</b>\nКатегория: звонок или сообщение «от банка»\n\n<b>Что обнаружено</b>\n- просьба перевести деньги или внести предоплату\n- угроза блок"
+  },
+  {
+   "area": "bot_citizen",
+   "name": "edge input «long» answered",
+   "ok": true,
+   "detail": "🔴 <b>Высокий риск</b>\nКатегория: звонок или сообщение «от банка»\n\n<b>Что обнаружено</b>\n- угроза блокировкой, штрафом или делом\n\nПохожие обращения: Со"
+  },
+  {
+   "area": "bot_citizen",
+   "name": "edge input «hello» answered",
+   "ok": true,
+   "detail": "⚪ <b>Недостаточно данных для оценки</b>\nПерешлите полный текст сообщения, ссылку или скриншот.\n\n<i>Что удалось извлечь:</i> привет"
+  },
+  {
+   "area": "bot_citizen",
+   "name": "edge input «url» answered",
+   "ok": true,
+   "detail": "🔴 <b>Высокий риск</b>\nКатегория: угон Telegram-аккаунта\n\n<b>Что обнаружено</b>\n- домен похож на payme.uz, но не официальный\n\n<b>Индикаторы</b>\n- Домен"
+  },
+  {
+   "area": "bot_citizen",
+   "name": "edge input «only emoji» answered",
+   "ok": true,
+   "detail": "⚪ <b>Недостаточно данных для оценки</b>\nПерешлите полный текст сообщения, ссылку или скриншот.\n\n<i>Что удалось извлечь:</i> 😀😀"
+  },
+  {
+   "area": "bot_citizen",
+   "name": "edge input «uz-cyr» answered",
+   "ok": true,
+   "detail": "🔴 <b>Высокий риск</b>\nКатегория: звонок или сообщение «от банка»\n\n<b>Что обнаружено</b>\n- угроза блокировкой, штрафом или делом\n- просьба сообщить код"
+  },
+  {
+   "area": "bot_citizen",
+   "name": "«Сообщить о мошенничестве» keeps the check result visible",
+   "ok": false,
+   "detail": "the result message is replaced by «Обращение учтено»"
+  },
+  {
+   "area": "bot_citizen",
+   "name": "/stop unsubscribes",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "area": "bot_crawl",
+   "name": "citizen crawl: 23 screens",
+   "ok": true,
+   "detail": "Counter({'AnswerCallbackQuery': 23, 'EditMessageText': 22, 'SendDocument': 1})"
+  },
+  {
+   "area": "bot_analyst",
+   "name": "analyst signs in with /login",
+   "ok": true,
+   "detail": "Вы вошли как e2ebot · e2ebot org\n\n<b>Fraud Radar</b>\nВыберите раздел или пришлите сообщение для пров"
+  },
+  {
+   "area": "bot_crawl",
+   "name": "analyst crawl: 226 screens, documents 23",
+   "ok": true,
+   "detail": "Counter({'AnswerCallbackQuery': 226, 'EditMessageText': 204, 'SendDocument': 22})"
+  },
+  {
+   "area": "bot_crawl",
+   "name": "Telegram limits and HTML valid on every screen (27 issues)",
+   "ok": false,
+   "detail": "[{\"where\": \"analyst c:day:2\", \"what\": \"EditMessageText text 4849 chars > 4096\"}, {\"where\": \"analyst c:sig:2:0\", \"what\": \"EditMessageText text 8333 chars > 4096\"}, {\"where\": \"analyst c:gr:2\", \"what\": \"EditMessageText text 6847 chars > 4096\"}, {\"where\": \"analyst c:day:1\", \"what\": \"EditMessageText text 4445 chars > 4096\"}, {\"where\": \"analyst c:sig:1:0\", \"what\": \"EditMessageText text 8087 chars > 4096\"}, {\"where\": \"analyst c:sig:2:1\", \"what\": \"EditMessageText text 7497 chars > 4096\"}, {\"where\": \"analyst c:sig:1:1\", \"what\": \"EditMessageText text 7499 chars > 4096\"}, {\"where\": \"analyst c:sig:2:2\", \""
+  }
+ ],
+ "issues": [
+  {
+   "where": "analyst c:day:2",
+   "what": "EditMessageText text 4849 chars > 4096"
+  },
+  {
+   "where": "analyst c:sig:2:0",
+   "what": "EditMessageText text 8333 chars > 4096"
+  },
+  {
+   "where": "analyst c:gr:2",
+   "what": "EditMessageText text 6847 chars > 4096"
+  },
+  {
+   "where": "analyst c:day:1",
+   "what": "EditMessageText text 4445 chars > 4096"
+  },
+  {
+   "where": "analyst c:sig:1:0",
+   "what": "EditMessageText text 8087 chars > 4096"
+  },
+  {
+   "where": "analyst c:sig:2:1",
+   "what": "EditMessageText text 7497 chars > 4096"
+  },
+  {
+   "where": "analyst c:sig:1:1",
+   "what": "EditMessageText text 7499 chars > 4096"
+  },
+  {
+   "where": "analyst c:sig:2:2",
+   "what": "EditMessageText text 7779 chars > 4096"
+  },
+  {
+   "where": "analyst c:sig:1:2",
+   "what": "EditMessageText text 8083 chars > 4096"
+  },
+  {
+   "where": "analyst c:sig:2:3",
+   "what": "EditMessageText text 8556 chars > 4096"
+  },
+  {
+   "where": "analyst c:sig:1:3",
+   "what": "EditMessageText text 7997 chars > 4096"
+  },
+  {
+   "where": "analyst c:sig:2:4",
+   "what": "EditMessageText text 8087 chars > 4096"
+  },
+  {
+   "where": "analyst c:sig:1:4",
+   "what": "EditMessageText text 8309 chars > 4096"
+  },
+  {
+   "where": "analyst c:sig:2:5",
+   "what": "EditMessageText text 7991 chars > 4096"
+  },
+  {
+   "where": "analyst c:sig:1:5",
+   "what": "EditMessageText text 8472 chars > 4096"
+  },
+  {
+   "where": "analyst c:sig:2:6",
+   "what": "EditMessageText text 7606 chars > 4096"
+  },
+  {
+   "where": "analyst c:sig:1:6",
+   "what": "EditMessageText text 8287 chars > 4096"
+  },
+  {
+   "where": "analyst c:sig:2:7",
+   "what": "EditMessageText text 8167 chars > 4096"
+  },
+  {
+   "where": "analyst c:sig:1:7",
+   "what": "EditMessageText text 8102 chars > 4096"
+  },
+  {
+   "where": "analyst c:sig:2:8",
+   "what": "EditMessageText text 8270 chars > 4096"
+  },
+  {
+   "where": "analyst c:sig:1:8",
+   "what": "EditMessageText text 8367 chars > 4096"
+  },
+  {
+   "where": "analyst c:sig:2:9",
+   "what": "EditMessageText text 8351 chars > 4096"
+  },
+  {
+   "where": "analyst c:sig:1:9",
+   "what": "EditMessageText text 8660 chars > 4096"
+  },
+  {
+   "where": "analyst c:sig:2:10",
+   "what": "EditMessageText text 8008 chars > 4096"
+  },
+  {
+   "where": "analyst c:sig:1:10",
+   "what": "EditMessageText text 8009 chars > 4096"
+  },
+  {
+   "where": "analyst c:sig:2:11",
+   "what": "EditMessageText text 8200 chars > 4096"
+  },
+  {
+   "where": "analyst c:sig:1:11",
+   "what": "EditMessageText text 7989 chars > 4096"
+  }
+ ]
+}

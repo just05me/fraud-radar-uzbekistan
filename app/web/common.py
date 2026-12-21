@@ -90,7 +90,16 @@ def nf(n) -> str:
         return str(n)
 
 
-templates.env.filters.update(dt=dt, ago=ago, loads=loads, pct=pct, brand=brand, nf=nf)
+def reports_label(n, lang: str = "ru") -> str:
+    """«1 обращение», «3 обращения», «5 обращений»; in Uzbek «5 ta murojaat»."""
+    n = int(n or 0)
+    if lang == "uz":
+        return f"{nf(n)} ta murojaat"
+    word = "обращений" if 11 <= n % 100 <= 14 else {1: "обращение", 2: "обращения", 3: "обращения", 4: "обращения"}.get(n % 10, "обращений")
+    return f"{nf(n)} {word}"
+
+
+templates.env.filters.update(dt=dt, ago=ago, loads=loads, pct=pct, brand=brand, nf=nf, reports_label=reports_label)
 templates.env.globals.update(
     t=t, SCHEMES=SCHEMES, FRAUD_SCHEMES=FRAUD_SCHEMES, REGIONS=REGIONS, AGE_GROUPS=AGE_GROUPS,
     LANG_LABEL=LANG_LABEL, STATUS_LABEL=STATUS_LABEL, VERDICT_LABEL=VERDICT_LABEL, SOURCE_LABEL=SOURCE_LABEL,
@@ -154,7 +163,7 @@ async def page(request: Request, name: str, sess: dict | None, nav: str = "", st
     """Every screen renders through the same shell: sidebar on desktop and tablet, tab bar on phones."""
     from app.state import state  # late import: state imports the web layer indirectly
     lang = get_lang(request)
-    nq = await state.repo.val("SELECT COUNT(*) FROM warning WHERE state='queued'", (), 0) if sess else 0
+    nq = await state.repo.queued_count(brand_scope(sess)) if sess else 0
     bot_url = f"https://t.me/{state.bot_username}" if state.bot_username else None
     resp = templates.TemplateResponse(request, name, {"sess": sess, "nav": nav, "nq": nq, "lang": lang, "S": shell_texts(lang),
                                                       "bot_url": bot_url, **ctx}, status_code=status_code)
@@ -174,6 +183,11 @@ def brand_scope(sess: dict | None) -> list[str] | None:
     if not sess:
         return None
     return sess.get("brands") or [] if sess.get("kind") == "bank" else None
+
+
+def can_edit_catalog(sess: dict | None) -> bool:
+    """The public scheme catalogue is edited by administrators of the operator, CBU or MVD, never by a bank."""
+    return bool(sess) and sess.get("role") == "admin" and sess.get("kind") != "bank"
 
 
 # ---------------- Telegram mini app

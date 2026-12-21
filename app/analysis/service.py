@@ -106,7 +106,7 @@ class Analyzer:
         feats = risk_features(flags, links, probs.get("not_fraud", 0.0), max_cos)
         hard = self.hard_rule(inds, links, apk_info)
         p = self.risk.score(feats)
-        level = self.risk.level(p, hard)
+        level = self.risk.level(p, hard, self.risk.evidence(feats))
         if hard:
             p = max(p, self.risk.t_c)
         if level in ("B", "C") and scheme == "not_fraud":

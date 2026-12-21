@@ -140,13 +140,6 @@
       more.href = `/schemes/${r.scheme_id}`;
       actions.append(more);
     }
-    const rep = el("button", "btn", T.report_btn);
-    rep.type = "button";
-    rep.addEventListener("click", () => {
-      rep.disabled = true;
-      actions.after(el("div", "t-cap", T.report_done));
-    });
-    actions.append(rep);
     const again = el("button", "btn btn-lg", T.again);
     again.type = "button";
     again.addEventListener("click", showForm);

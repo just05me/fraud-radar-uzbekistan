@@ -117,3 +117,22 @@ def test_synthetic_wave_never_sends_a_warning_by_itself(run, db_path):
         assert not sent
         await repo.close()
     run(go())
+
+
+def test_hint_counts_only_real_people(run, db_path):
+    """«Уже сообщили N чел.» counts citizens: demo, dataset and channel signals are not people."""
+    async def go():
+        repo, engine, an, warnings, sent = await _setup(db_path)
+        now = int(time.time())
+        for i in range(6):
+            await _add(repo, engine, an, f"Payme xavfsizlik xizmati: kartangiz bloklanadi, SMS kodni ayting https://payme-uz.click/{i}",
+                       f"demo:{i}", now - 5000 + i * 60, source="synthetic")
+        res = an.analyze_text("Kartangiz bloklandi, SMS kodni ayting https://payme-uz.click/x", "citizen")
+        assert res.campaign_hint and res.campaign_hint["reporters"] == 0
+        for i in range(3):
+            await _add(repo, engine, an, f"Payme: kartangiz bloklanadi, SMS kodni ayting https://payme-uz.click/c{i}", f"person{i}",
+                       now - 100 + i)
+        res = an.analyze_text("Kartangiz bloklandi, SMS kodni ayting https://payme-uz.click/y", "citizen")
+        assert res.campaign_hint and res.campaign_hint["reporters"] == 3
+        await repo.close()
+    run(go())

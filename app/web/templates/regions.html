@@ -23,7 +23,7 @@
   </section>
 
   <section class="card">
-    <div class="card-head"><h2 class="t-head">{{ S.reg_citizens }}</h2></div>
+    <div class="card-head"><h2 class="t-head">{{ S.reg_citizens }}</h2><span class="spacer"></span><span class="t-cap">{{ S.reg_citizens_note }}</span></div>
     {% if sig %}
     {% set mx = sig.values()|map(attribute='n')|max %}
     <div class="bars">{% for code, v in sig.items()|sort(attribute='1.n', reverse=true) %}

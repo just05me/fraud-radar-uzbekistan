@@ -51,6 +51,9 @@ LOGIN_MAX = 5
 EXPORT_TYPES = ("phone", "card", "domain", "url", "handle", "apk_hash")
 PAGE = 5
 SIG_PAGE = 5
+DAILY_ROWS = 45
+GRAPH_INDS = 25
+TG_LIMIT = 4096  # Telegram refuses longer messages: the edit fails and the button seems dead
 IND_PAGE = 10
 LOG_PAGE = 10
 HIST_PAGE = 8
@@ -295,7 +298,7 @@ def result_kb(res: AnalysisResult, lang: str) -> InlineKeyboardMarkup:
     rows: list[list[InlineKeyboardButton]] = []
     if d["scheme_id"]:
         rows.append([btn(t(lang, "bot", "scheme_more_btn"), f"s:v:{d['scheme_id']}")])
-    rows.append([btn(t(lang, "bot", "report_btn"), "m:report"), btn(t(lang, "ui", "again"), "m:check")])
+    rows.append([btn(t(lang, "ui", "again"), "m:check")])  # the check itself is the report: it is already stored
     return ikb(rows)
 
 
@@ -334,12 +337,20 @@ async def build_input(m: Message, lang: str) -> SignalInput | str:
                        file_bytes=data, mime=mime, reporter_id=reporter_id(m.from_user.id), ui_lang=lang, filename=fname)
 
 
+def fit(text: str) -> str:
+    """Last guard for the 4096-character limit: cut at a line break (every line of our screens closes its own tags)."""
+    if len(text) <= TG_LIMIT:
+        return text
+    cut = text.rfind("\n", 0, TG_LIMIT - 8)
+    return text[:cut if cut > 0 else TG_LIMIT - 8].rstrip() + "\n…"
+
+
 async def safe_edit(cq: CallbackQuery, text: str, markup: InlineKeyboardMarkup | None = None) -> None:
     try:
-        await cq.message.edit_text(text, reply_markup=markup, disable_web_page_preview=True)
+        await cq.message.edit_text(fit(text), reply_markup=markup, disable_web_page_preview=True)
     except TelegramBadRequest as e:
         if "message is not modified" not in str(e).lower():
-            log.debug("edit failed: %s", e)
+            log.warning("edit failed: %s", e)
 
 
 async def send_doc(chat_id: int, filename: str, data: bytes | str, caption: str | None = None) -> None:
@@ -752,7 +763,7 @@ async def signals_view(cid: int, page: int, lang: str, sess: dict | None) -> tup
     if not slice_sigs:
         lines.append(esc(t(lang, "bot", "sig_empty")))
     for s in slice_sigs:
-        txt = s["text_masked"] or t(lang, "bot", "no_text")
+        txt = clip(" ".join((s["text_masked"] or t(lang, "bot", "no_text")).split()), 400)  # channel posts run to pages
         meta = f"{source_label(lang, s['source'])} · {dt(s['ts'], '%d.%m %H:%M')} · #{s['id']}"
         lines.append(f"{EMOJI.get(s['level'], '')} <b>{esc(s['level'])}</b> · {esc(txt)}\n  {esc(meta)}")
     mk: list[list[InlineKeyboardButton]] = []
@@ -779,6 +790,9 @@ async def daily_view(cid: int, lang: str, sess: dict | None) -> tuple[str, Inlin
     lines = [f"<b>{esc(t(lang, 'bot', 'daily_title'))}</b> · #{cid}"]
     if not daily:
         lines.append(esc(t(lang, "bot", "daily_empty")))
+    if len(daily) > DAILY_ROWS:  # a long campaign has hundreds of days: the latest ones fit one message
+        lines.append(esc(t(lang, "bot", "daily_more", n=DAILY_ROWS, total=len(daily))))
+        daily = daily[-DAILY_ROWS:]
     for d in daily:
         lines.append(esc(t(lang, "bot", "daily_row", d=d["d"], n=d["n"], c=d["c"] or 0)))
     markup = kb([[(t(lang, "bot", "back_campaign"), f"c:v:{cid}"), (t(lang, "bot", "btn_menu"), "m:home")]])
@@ -871,11 +885,15 @@ async def graph_view(cid: int, lang: str, sess: dict | None) -> tuple[str, Inlin
                 inds[iid][2].append(e["signal_id"])
         if inds:
             lines.append(f"\n<b>{esc(t(lang, 'bot', 'ind_title'))}</b>")
-            for typ, val, sig_ids in inds.values():
+            top = sorted(inds.values(), key=lambda x: -len(x[2]))
+            if len(top) > GRAPH_INDS:
+                lines.append(esc(t(lang, "bot", "graph_ind_more", n=GRAPH_INDS, total=len(top))))
+                top = top[:GRAPH_INDS]
+            for typ, val, sig_ids in top:
                 refs = " ".join(f"#{sid}" for sid in sig_ids[:8])
                 if len(sig_ids) > 8:
                     refs += " …"
-                lines.append(esc(t(lang, "bot", "graph_ind", type=type_label(lang, typ), value=val, signals=refs)))
+                lines.append(esc(t(lang, "bot", "graph_ind", type=type_label(lang, typ), value=clip(val, 60), signals=refs)))
     markup = kb([[(t(lang, "bot", "graph_json"), f"a:ex:graph:{cid}")],
                  [(t(lang, "bot", "back_campaign"), f"c:v:{cid}"), (t(lang, "bot", "btn_menu"), "m:home")]])
     return "\n".join(lines), markup
@@ -1022,7 +1040,7 @@ async def metrics_view(lang: str) -> tuple[str, InlineKeyboardMarkup]:
 
 
 async def log_view(page: int, lang: str, sess: dict | None) -> tuple[str, InlineKeyboardMarkup]:
-    rows_all = await STATE.repo.q("SELECT * FROM action_log ORDER BY id DESC LIMIT 200")
+    rows_all = await STATE.repo.action_log_rows(sess.get("org") if scope_of(sess) is not None else None)
     pages = max(1, math.ceil(len(rows_all) / LOG_PAGE))
     page = min(max(0, page), pages - 1)
     lines = [f"<b>{esc(t(lang, 'bot', 'btn_log'))}</b>"]
@@ -1514,8 +1532,9 @@ async def cb_menu(cq: CallbackQuery) -> None:
     elif data == "m:schemes":
         body, markup = await schemes_view(lang)
         await safe_edit(cq, body, markup)
-    elif data == "m:report":
-        await safe_edit(cq, t(lang, "bot", "report_done"), back_menu_kb(lang))
+    elif data == "m:report":  # button on results sent before 20.12: never wipe the result, just say what happened
+        await cq.answer(t(lang, "bot", "report_done"), show_alert=True)
+        return
     elif data == "m:camp":
         if await require_cb(cq, lang) is None:
             return

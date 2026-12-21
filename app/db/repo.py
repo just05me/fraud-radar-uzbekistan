@@ -311,6 +311,24 @@ class Repo:
         await self.x("INSERT INTO panel_user(login,pw_hash,org_id,role) VALUES (?,?,?,?) ON CONFLICT(login) DO UPDATE SET "
                      "pw_hash=excluded.pw_hash, org_id=excluded.org_id, role=excluded.role", (login, pw_hash, org_id, role))
 
+    async def queued_count(self, brands: list[str] | None = None) -> int:
+        """Queued warnings; brands limit it to a bank's campaigns (None = everything)."""
+        if brands is None:
+            return await self.val("SELECT COUNT(*) FROM warning WHERE state='queued'", (), 0)
+        if not brands:
+            return 0
+        ph = ",".join("?" * len(brands))
+        return await self.val("SELECT COUNT(*) FROM warning w JOIN campaign c ON c.id=w.campaign_id WHERE w.state='queued' "
+                              f"AND EXISTS (SELECT 1 FROM json_each(COALESCE(c.brands, '[]')) j WHERE j.value IN ({ph}))",
+                              tuple(brands), 0)
+
+    async def action_log_rows(self, org_id: int | None = None, limit: int = 200):
+        """The whole log for the operator; an organisation with a scope sees only what its own people did."""
+        if org_id is None:
+            return await self.q("SELECT * FROM action_log ORDER BY id DESC LIMIT ?", (limit,))
+        return await self.q("SELECT * FROM action_log WHERE org_id=? OR actor IN (SELECT login FROM panel_user WHERE org_id=?) "
+                            "ORDER BY id DESC LIMIT ?", (org_id, org_id, limit))
+
     # ---- stats
     async def counts(self) -> dict:
         r = await self.q1("SELECT COUNT(*) n, SUM(counted=1 AND level IN ('B','C')) elig, SUM(source='citizen') citizen, "
@@ -377,16 +395,18 @@ class Repo:
             await self.db.commit()
 
     async def list_schemes(self, q: str | None = None, only_published: bool = True) -> list:
-        sql = "SELECT * FROM scheme_catalog WHERE 1=1"
-        args: list = []
-        if only_published:
-            sql += " AND published=1"
-        if q and q.strip():
-            like = f"%{q.strip().lower()}%"
-            sql += " AND (LOWER(title) LIKE ? OR LOWER(summary) LIKE ? OR LOWER(description) LIKE ? OR LOWER(signs_json) LIKE ?)"
-            args.extend([like, like, like, like])
-        sql += " ORDER BY id ASC"
-        return await self.q(sql, tuple(args))
+        rows = await self.q("SELECT * FROM scheme_catalog" + (" WHERE published=1" if only_published else "") + " ORDER BY id ASC")
+        needle = " ".join((q or "").split()).casefold()
+        if not needle:
+            return rows
+        # SQLite LOWER/LIKE fold ASCII only («Установка» never matched «установка»); the catalogue is nine rows
+        return [r for r in rows if any(needle in (r[k] or "").casefold() for k in ("title", "summary", "description", "signs_json"))]
+
+    async def scheme_report_counts(self) -> dict[str, int]:
+        """Citizen reports per scheme code: counted checks rated B or C. Demo, dataset and channel posts are not reports."""
+        rows = await self.q("SELECT scheme, COUNT(*) n FROM signal WHERE source='citizen' AND counted=1 "
+                            "AND level IN ('B','C') GROUP BY scheme")
+        return {r["scheme"]: r["n"] for r in rows}
 
     async def get_scheme(self, id_or_code: int | str):
         if isinstance(id_or_code, int) or str(id_or_code).isdigit():

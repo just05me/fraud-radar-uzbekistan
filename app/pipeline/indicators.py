@@ -27,7 +27,7 @@ PHONE_LOCAL_RE = re.compile(
     r"[\s\-.]?(\d{3})[\s\-.]?(\d{2})[\s\-.]?(\d{2})(?!\d)"
 )
 PHONE_INTL_RE = re.compile(r"(?<![\d+])\+(?!998)(\d[\d\s\-().]{8,17}\d)(?!\d)")
-APK_RE = re.compile(r"(?i)\.apk\b")
+APK_RE = re.compile(r"(?i)\.apk\b|\bapk[\s-]?(?:файл|fayl|file)")  # «app.apk» and «apk-файл» / «apk fayl»
 
 _TME_SKIP = {"s", "c", "share", "addstickers", "addemoji", "joinchat", "iv", "proxy", "socks", "login"}
 
@@ -41,6 +41,20 @@ SCAMMER_MARKERS = (
 REPORTER_MARKERS = (
     "моя карта", "моей карт", "мою карт", "мой номер", "моего номер", "с моей", "мне ", "меня ",
     "mening kartam", "kartamdan", "kartamga", "mening raqamim", "raqamimga", "menga ", "meni ",
+)
+# The reporter's own card or number right before it: always masked, whatever else is around.
+OWN_MARKERS = (
+    "моя карта", "моей карт", "мою карт", "мой номер", "моего номер", "мой телефон", "моего телефон",
+    "mening kartam", "kartam", "mening raqamim", "raqamim", "менинг картам", "менинг рақамим", "рақамим",
+)
+# A number the reporter got a call or a message from, or was told to pay to, belongs to the other side even when the
+# reporter speaks about themselves: «мне звонили с номера …», «menga … raqamidan qo'ng'iroq qilishdi».
+INCOMING_MARKERS = (
+    "звонил", "звонок с", "звонок от", "звонят с", "с номера", "с телефона", "с этого номер", "написал", "пишут с",
+    "смс с", "sms с", "сообщение с", "прислал", "просил", "просят", "требова", "сказал", "мошенни", "звонивш",
+    "raqamidan", "raqamdan", "nomerdan", "nomeridan", "qo'ng'iroq qil", "telefon qil", "yozishdi", "so'rashdi",
+    "so'radi", "talab qil", "firibgar",
+    "рақамидан", "рақамдан", "қўнғироқ қил", "телефон қил", "ёзишди", "сўрашди", "сўради", "фирибгар",
 )
 
 
@@ -78,6 +92,10 @@ def _owner(text_low: str, start: int, end: int, source: str | None) -> str:
         return "scammer"
     before = text_low[max(0, start - 70):start]
     after = text_low[end:end + 25]
+    if any(m in before[-25:] for m in OWN_MARKERS):
+        return "reporter"
+    if any(m in before[-45:] or m in after for m in INCOMING_MARKERS):
+        return "scammer"
     rep = any(m in before[-35:] for m in REPORTER_MARKERS)
     scam = any(m in before or m in after for m in SCAMMER_MARKERS)
     if scam and not rep:

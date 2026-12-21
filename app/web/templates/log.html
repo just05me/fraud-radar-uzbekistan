@@ -5,9 +5,13 @@
 {% set ACT = {'login': 'вход', 'login_failed': 'неудачный вход', 'verdict': 'вердикт', 'merge': 'объединение', 'split': 'отделение сигнала',
               'export_csv': 'выгрузка CSV', 'export_json': 'выгрузка JSON', 'warning_drafted': 'черновик предупреждения',
               'warning_queued': 'предупреждение в очереди', 'warning_queue': 'предупреждение в очереди', 'warning_sent': 'предупреждение отправлено', 'warning_rejected': 'предупреждение отклонено',
-              'warning_recalled': 'предупреждение отозвано', 'warning_requeued': 'предупреждение возвращено в очередь', 'campaign_created': 'новая кампания'} %}
+              'warning_recalled': 'предупреждение отозвано', 'warning_requeued': 'предупреждение возвращено в очередь', 'campaign_created': 'новая кампания',
+              'campaign_merged': 'кампании объединены', 'warning_auto': 'автопредупреждение', 'warning_edited': 'текст предупреждения изменён',
+              'export_graph': 'выгрузка графа', 'scheme_updated': 'изменена схема в базе', 'login_link': 'ссылка для входа в бот',
+              'logout': 'выход'} %}
 {% set KEY = {'campaign': 'кампания', 'signals': 'сигналов', 'recipients': 'получателей', 'subscribers': 'подписчиков', 'indicators': 'индикаторов',
-              'reason': 'причина', 'verdict': 'вердикт', 'into': 'в'} %}
+              'reason': 'причина', 'verdict': 'вердикт', 'into': 'в', 'merged': 'присоединена', 'code': 'схема',
+              'a': 'кампания', 'b': 'с кампанией', 'ttl': 'срок, с'} %}
 <div class="clist">
   {% for r in rows %}
   {% set p = r.payload|loads({}) %}
@@ -16,7 +20,7 @@
     <span style="min-width:0">
       <span class="t" style="display:block;font-weight:500">{{ ACT.get(r.action, r.action) }}
         {% if r.object_type == 'campaign' and r.object_id %}<a href="/panel/c/{{ r.object_id }}">#{{ r.object_id }}</a>{% elif r.object_id %}<span class="faint">#{{ r.object_id }}</span>{% endif %}</span>
-      {% if p %}<span class="s">{% for k, v in p.items() %}<span>{{ KEY.get(k, k) }}: {{ v }}</span>{% endfor %}</span>{% endif %}
+      {% if p %}<span class="s">{% for k, v in p.items() %}<span>{{ KEY.get(k, k) }}: {{ VERDICT_LABEL.get(v, v) if k == 'verdict' else (scheme_ru(v) if k == 'code' else v) }}</span>{% endfor %}</span>{% endif %}
     </span>
     <span class="t-cap">{{ r.actor }}</span>
   </div>

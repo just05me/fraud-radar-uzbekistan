@@ -1,0 +1,552 @@
+{
+ "note": "Репетиция ingest на копии прод-базы (07:13 UTC); на прод не записывалось",
+ "campaigns": {
+  "eligible_rows": 449,
+  "rows_in_campaigns": 182,
+  "campaigns": 36,
+  "n_to_k": "182 -> 36",
+  "purity": 1.0,
+  "cards": [
+   {
+    "campaign_id": 8,
+    "testset_signals": 6,
+    "majority_class": 1,
+    "purity": 1.0,
+    "classes": {
+     "1": 6
+    },
+    "scheme": "bank_call",
+    "status": "new",
+    "signal_count": 6,
+    "sources": {
+     "synthetic": 6
+    }
+   },
+   {
+    "campaign_id": 31,
+    "testset_signals": 6,
+    "majority_class": 7,
+    "purity": 1.0,
+    "classes": {
+     "7": 6
+    },
+    "scheme": "online_credit",
+    "status": "new",
+    "signal_count": 6,
+    "sources": {
+     "synthetic": 6
+    }
+   },
+   {
+    "campaign_id": 9,
+    "testset_signals": 5,
+    "majority_class": 1,
+    "purity": 1.0,
+    "classes": {
+     "1": 5
+    },
+    "scheme": "bank_call",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   },
+   {
+    "campaign_id": 10,
+    "testset_signals": 5,
+    "majority_class": 2,
+    "purity": 1.0,
+    "classes": {
+     "2": 5
+    },
+    "scheme": "bank_call",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   },
+   {
+    "campaign_id": 11,
+    "testset_signals": 5,
+    "majority_class": 2,
+    "purity": 1.0,
+    "classes": {
+     "2": 5
+    },
+    "scheme": "bank_call",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   },
+   {
+    "campaign_id": 12,
+    "testset_signals": 5,
+    "majority_class": 2,
+    "purity": 1.0,
+    "classes": {
+     "2": 5
+    },
+    "scheme": "bank_call",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   },
+   {
+    "campaign_id": 13,
+    "testset_signals": 5,
+    "majority_class": 2,
+    "purity": 1.0,
+    "classes": {
+     "2": 5
+    },
+    "scheme": "bank_call",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   },
+   {
+    "campaign_id": 14,
+    "testset_signals": 5,
+    "majority_class": 2,
+    "purity": 1.0,
+    "classes": {
+     "2": 5
+    },
+    "scheme": "online_credit",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   },
+   {
+    "campaign_id": 15,
+    "testset_signals": 5,
+    "majority_class": 2,
+    "purity": 1.0,
+    "classes": {
+     "2": 5
+    },
+    "scheme": "bank_call",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   },
+   {
+    "campaign_id": 16,
+    "testset_signals": 5,
+    "majority_class": 3,
+    "purity": 1.0,
+    "classes": {
+     "3": 5
+    },
+    "scheme": "other",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   },
+   {
+    "campaign_id": 17,
+    "testset_signals": 5,
+    "majority_class": 3,
+    "purity": 1.0,
+    "classes": {
+     "3": 5
+    },
+    "scheme": "bank_call",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   },
+   {
+    "campaign_id": 18,
+    "testset_signals": 5,
+    "majority_class": 4,
+    "purity": 1.0,
+    "classes": {
+     "4": 5
+    },
+    "scheme": "other",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   },
+   {
+    "campaign_id": 19,
+    "testset_signals": 5,
+    "majority_class": 4,
+    "purity": 1.0,
+    "classes": {
+     "4": 5
+    },
+    "scheme": "trading",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   },
+   {
+    "campaign_id": 20,
+    "testset_signals": 5,
+    "majority_class": 4,
+    "purity": 1.0,
+    "classes": {
+     "4": 5
+    },
+    "scheme": "other",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   },
+   {
+    "campaign_id": 21,
+    "testset_signals": 5,
+    "majority_class": 5,
+    "purity": 1.0,
+    "classes": {
+     "5": 5
+    },
+    "scheme": "other",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   },
+   {
+    "campaign_id": 22,
+    "testset_signals": 5,
+    "majority_class": 5,
+    "purity": 1.0,
+    "classes": {
+     "5": 5
+    },
+    "scheme": "trading",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   },
+   {
+    "campaign_id": 23,
+    "testset_signals": 5,
+    "majority_class": 5,
+    "purity": 1.0,
+    "classes": {
+     "5": 5
+    },
+    "scheme": "other",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   },
+   {
+    "campaign_id": 24,
+    "testset_signals": 5,
+    "majority_class": 6,
+    "purity": 1.0,
+    "classes": {
+     "6": 5
+    },
+    "scheme": "prepayment",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   },
+   {
+    "campaign_id": 25,
+    "testset_signals": 5,
+    "majority_class": 6,
+    "purity": 1.0,
+    "classes": {
+     "6": 5
+    },
+    "scheme": "prepayment",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   },
+   {
+    "campaign_id": 26,
+    "testset_signals": 5,
+    "majority_class": 6,
+    "purity": 1.0,
+    "classes": {
+     "6": 5
+    },
+    "scheme": "prepayment",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   },
+   {
+    "campaign_id": 27,
+    "testset_signals": 5,
+    "majority_class": 6,
+    "purity": 1.0,
+    "classes": {
+     "6": 5
+    },
+    "scheme": "prepayment",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   },
+   {
+    "campaign_id": 28,
+    "testset_signals": 5,
+    "majority_class": 6,
+    "purity": 1.0,
+    "classes": {
+     "6": 5
+    },
+    "scheme": "prepayment",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   },
+   {
+    "campaign_id": 29,
+    "testset_signals": 5,
+    "majority_class": 6,
+    "purity": 1.0,
+    "classes": {
+     "6": 5
+    },
+    "scheme": "prepayment",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   },
+   {
+    "campaign_id": 30,
+    "testset_signals": 5,
+    "majority_class": 6,
+    "purity": 1.0,
+    "classes": {
+     "6": 5
+    },
+    "scheme": "prepayment",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   },
+   {
+    "campaign_id": 32,
+    "testset_signals": 5,
+    "majority_class": 7,
+    "purity": 1.0,
+    "classes": {
+     "7": 5
+    },
+    "scheme": "online_credit",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   },
+   {
+    "campaign_id": 33,
+    "testset_signals": 5,
+    "majority_class": 7,
+    "purity": 1.0,
+    "classes": {
+     "7": 5
+    },
+    "scheme": "online_credit",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   },
+   {
+    "campaign_id": 34,
+    "testset_signals": 5,
+    "majority_class": 7,
+    "purity": 1.0,
+    "classes": {
+     "7": 5
+    },
+    "scheme": "online_credit",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   },
+   {
+    "campaign_id": 35,
+    "testset_signals": 5,
+    "majority_class": 7,
+    "purity": 1.0,
+    "classes": {
+     "7": 5
+    },
+    "scheme": "online_credit",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   },
+   {
+    "campaign_id": 36,
+    "testset_signals": 5,
+    "majority_class": 7,
+    "purity": 1.0,
+    "classes": {
+     "7": 5
+    },
+    "scheme": "online_credit",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   },
+   {
+    "campaign_id": 37,
+    "testset_signals": 5,
+    "majority_class": 7,
+    "purity": 1.0,
+    "classes": {
+     "7": 5
+    },
+    "scheme": "online_credit",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   },
+   {
+    "campaign_id": 38,
+    "testset_signals": 5,
+    "majority_class": 8,
+    "purity": 1.0,
+    "classes": {
+     "8": 5
+    },
+    "scheme": "prepayment",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   },
+   {
+    "campaign_id": 39,
+    "testset_signals": 5,
+    "majority_class": 8,
+    "purity": 1.0,
+    "classes": {
+     "8": 5
+    },
+    "scheme": "prepayment",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   },
+   {
+    "campaign_id": 41,
+    "testset_signals": 5,
+    "majority_class": 9,
+    "purity": 1.0,
+    "classes": {
+     "9": 5
+    },
+    "scheme": "bank_call",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   },
+   {
+    "campaign_id": 40,
+    "testset_signals": 5,
+    "majority_class": 9,
+    "purity": 1.0,
+    "classes": {
+     "9": 5
+    },
+    "scheme": "bank_call",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   },
+   {
+    "campaign_id": 42,
+    "testset_signals": 5,
+    "majority_class": 9,
+    "purity": 1.0,
+    "classes": {
+     "9": 5
+    },
+    "scheme": "bank_call",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   },
+   {
+    "campaign_id": 43,
+    "testset_signals": 5,
+    "majority_class": 9,
+    "purity": 1.0,
+    "classes": {
+     "9": 5
+    },
+    "scheme": "bank_call",
+    "status": "new",
+    "signal_count": 5,
+    "sources": {
+     "synthetic": 5
+    }
+   }
+  ]
+ }
+}

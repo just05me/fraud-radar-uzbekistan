@@ -42,6 +42,28 @@ def test_reporter_card_masked_scammer_card_kept():
     assert "Азиз" not in masked
 
 
+def test_complaint_phrasing_keeps_the_scammer_number():
+    """«Мне звонили с номера …»: the number belongs to the other side; the reporter's own number stays masked."""
+    cases = [
+        ("Мне звонили с номера +998 88 410 28 21, представились службой безопасности банка", "+998884102821", "scammer"),
+        ("Мне позвонил +998884102821 и попросил код из смс", "+998884102821", "scammer"),
+        ("Menga +998884102821 raqamidan qo'ng'iroq qilishdi, bank xodimi deb tanishtirdi", "+998884102821", "scammer"),
+        ("Менга +998884102821 рақамидан қўнғироқ қилишди", "+998884102821", "scammer"),
+        ("Мой номер +998 93 555 44 33, перезвоните мне", "+998935554433", "reporter"),
+        ("Позвоните мне по номеру +998 93 555 44 33", "+998935554433", "reporter"),
+        ("Mening raqamim +998 93 555 44 33, menga qo'ng'iroq qiling", "+998935554433", "reporter"),
+        ("Мне звонили с номера +998 88 410 28 21, а мой номер +998 93 555 44 33", "+998935554433", "reporter"),
+    ]
+    for text, value, owner in cases:
+        got = {i.value: i.owner for i in indicators.extract(text, "citizen") if i.type == "phone"}
+        assert got.get(value) == owner, (text, got)
+    card = luhn_card(__import__("random").Random(3))
+    text = f"Меня попросили перевести деньги на карту {card}"
+    got = {i.value: i.owner for i in indicators.extract(text, "citizen") if i.type == "card"}
+    assert got[card.replace(" ", "")] == "scammer"
+    assert card in masking.apply(text, indicators.extract(text, "citizen"))  # kept for the analyst, not masked
+
+
 def test_cyrillic_e_in_payme_is_lookalike():
     info = links.analyze("https://paymе.uz/login")  # Cyrillic "е"
     assert not info.official
@@ -334,3 +356,27 @@ def test_gemini_key_is_not_logged(monkeypatch, caplog):
     assert seen_headers and all(h == secret for h in seen_headers)
     assert secret not in str(err.value)
     assert secret not in caplog.text
+
+
+def test_high_risk_needs_a_concrete_sign():
+    """C («высокий риск») only with a hard rule or a red flag; on the model score alone at most B."""
+    from app.analysis.risk import RiskModel
+    r = RiskModel()
+    assert r.level(0.95, None, evidence=False) == "B"
+    assert r.level(0.95, None, evidence=True) == "C"
+    assert r.level(0.0, "hard_feed", evidence=False) == "C"
+    assert r.evidence({"apk": 1.0}) and r.evidence({"max_cos_confirmed": 0.9})
+    assert not r.evidence({"max_cos_confirmed": 0.5, "p_not_fraud": 0.1, "official": 1.0, "safe": 1.0})
+
+
+def test_dictionaries_skip_everyday_words_and_read_complaints():
+    from app.analysis.features import base_flags
+    flags = lambda text, lang_="ru": base_flags(normalize(text, lang_), [], [], None, indicators.mentions_apk(text))  # noqa: E731
+    everyday = flags("Mama, bugun kechqurun uyga kech qaytaman, ovqatni muzlatgichga qo'yib qo'ying", "uz_lat")
+    assert not everyday["d_urgency"] and not everyday["d_transfer"]
+    assert not flags("Списание 45 000 сум, Korzinka, карта *1234. Баланс 1 250 000 сум")["d_threat"]
+    assert flags("Ваш код для входа: 4821. Никому его не сообщайте")["d_safe"]
+    assert flags("Сообщил код подтверждения человеку, представившемуся сотрудником банка")["d_ask_code"]
+    assert flags("Перевёл задаток за мебель, продавец пропал")["d_transfer"]
+    assert flags("Получил apk-файл от неизвестного отправителя и установил его")["i_apk"]
+    assert flags("Kodni aytdim, keyin kartamdan pul yechib olindi", "uz_lat")["d_ask_code"]

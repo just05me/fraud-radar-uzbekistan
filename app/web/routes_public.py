@@ -18,7 +18,7 @@ from app.core.schemes_catalog import build_check_details
 from app.core.texts import t
 from app.core.types import AGE_GROUPS, REGIONS, AnalysisResult, SignalInput
 from app.state import state
-from app.web.common import check_init_data, client_ip, get_lang, loads, page, read_session, shell_texts
+from app.web.common import can_edit_catalog, check_init_data, client_ip, get_lang, loads, page, read_session, shell_texts
 
 router = APIRouter()
 WEB_KEYS = ("title", "subtitle", "placeholder", "attach", "file_hint", "check", "checking", "privacy", "again", "panel", "opendata",
@@ -89,8 +89,6 @@ async def index(request: Request):
             "none_label": t(lang, "bot", "check_none"),
             "recs_label": t(lang, "bot", "check_recs"),
             "more_scheme": t(lang, "bot", "scheme_more_btn"),
-            "report_btn": t(lang, "bot", "report_btn"),
-            "report_done": "Обращение учтено и поможет выявлять новые волны мошенничества." if lang == "ru" else "Murojaatingiz inobatga olindi.",
             "ages": [[a, t(lang, "age", a)] for a in AGE_GROUPS],
             "genders": [[g, t(lang, "gender", g)] for g in ("male", "female")],
             "regions": [[r, t(lang, "region", r)] for r in REGIONS]}
@@ -101,7 +99,8 @@ async def index(request: Request):
 async def schemes_list(request: Request, q: str = ""):
     sess = read_session(request)
     rows = await state.repo.list_schemes(q=q or None, only_published=not bool(sess))
-    return await page(request, "schemes.html", sess, nav="schemes", rows=rows, q=q)
+    counts = await state.repo.scheme_report_counts()
+    return await page(request, "schemes.html", sess, nav="schemes", rows=rows, q=q, counts=counts)
 
 
 @router.get("/schemes/{sid}", response_class=HTMLResponse)
@@ -112,7 +111,9 @@ async def scheme_detail(request: Request, sid: str, ok: str = ""):
         raise HTTPException(404)
     signs = loads(row["signs_json"], [])
     advice = loads(row["advice_json"], [])
-    return await page(request, "scheme_detail.html", sess, nav="schemes", s=row, signs=signs, advice=advice, ok=ok)
+    reports = (await state.repo.scheme_report_counts()).get(row["code"], 0)
+    return await page(request, "scheme_detail.html", sess, nav="schemes", s=row, signs=signs, advice=advice, ok=ok,
+                      reports=reports, can_edit=can_edit_catalog(sess))
 
 
 @router.get("/more", response_class=HTMLResponse)

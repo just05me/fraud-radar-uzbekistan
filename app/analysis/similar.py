@@ -42,43 +42,63 @@ class VectorStore:
             if i is not None:
                 self.confirmed[i] = flag
 
-    def _cos(self, emb: np.ndarray) -> np.ndarray:
-        return self.M[: self.n] @ emb.astype(np.float32)
+    def _view(self):
+        """One consistent snapshot for a reader. The analyzer reads in worker threads while the slow-phase worker adds
+        vectors on the event loop, so n is read once and every array is cut to it: rows below n are already written
+        (and copied before any reallocation), so a reader never mixes lengths."""
+        n = self.n
+        return n, self.M[:n], self.ids[:n], self.scheme[:n], self.ts[:n], self.eligible[:n], self.confirmed[:n]
+
+    def _row(self, sid: int | None, n: int) -> int | None:
+        i = self.pos.get(sid) if sid is not None else None
+        return i if i is not None and i < n else None
 
     def topk(self, emb: np.ndarray | None, k: int = 5, min_cos: float = 0.6, exclude: int | None = None,
              eligible_only: bool = True) -> list[tuple[int, float]]:
-        if emb is None or not self.n or emb.shape[0] != self.dim:
+        if emb is None or emb.shape[0] != self.dim:
             return []
-        cos = self._cos(emb)
+        n, M, ids, _, _, elig, _ = self._view()
+        if not n:
+            return []
+        cos = M @ emb.astype(np.float32)
         if eligible_only:
-            cos = np.where(self.eligible[: self.n], cos, -1.0)
-        if exclude is not None and exclude in self.pos:
-            cos[self.pos[exclude]] = -1.0
-        k = min(k, self.n)
+            cos = np.where(elig, cos, -1.0)
+        ex = self._row(exclude, n)
+        if ex is not None:
+            cos[ex] = -1.0
+        k = min(k, n)
         idx = np.argpartition(-cos, k - 1)[:k]
         idx = idx[np.argsort(-cos[idx])]
-        return [(int(self.ids[i]), float(cos[i])) for i in idx if cos[i] >= min_cos]
+        return [(int(ids[i]), float(cos[i])) for i in idx if cos[i] >= min_cos]
 
     def top1_same_scheme(self, emb: np.ndarray | None, scheme_idx: int, ts: int, lookback_s: int,
                          exclude: int | None = None) -> tuple[int | None, float]:
-        if emb is None or not self.n or emb.shape[0] != self.dim:
+        if emb is None or emb.shape[0] != self.dim:
             return None, 0.0
-        n = self.n
-        mask = self.eligible[:n] & (self.scheme[:n] == scheme_idx) & (np.abs(self.ts[:n] - ts) <= lookback_s)
-        if exclude is not None and exclude in self.pos:
-            mask[self.pos[exclude]] = False
+        n, M, ids, scheme, tss, elig, _ = self._view()
+        if not n:
+            return None, 0.0
+        mask = elig & (scheme == scheme_idx) & (np.abs(tss - ts) <= lookback_s)
+        ex = self._row(exclude, n)
+        if ex is not None:
+            mask[ex] = False
         if not mask.any():
             return None, 0.0
-        cos = np.where(mask, self._cos(emb), -1.0)
+        cos = np.where(mask, M @ emb.astype(np.float32), -1.0)
         i = int(np.argmax(cos))
-        return int(self.ids[i]), float(cos[i])
+        return int(ids[i]), float(cos[i])
 
     def max_cos_confirmed(self, emb: np.ndarray | None, exclude: int | None = None) -> float:
-        if emb is None or not self.n or emb.shape[0] != self.dim or not self.confirmed[: self.n].any():
+        if emb is None or emb.shape[0] != self.dim:
             return 0.0
-        cos = np.where(self.confirmed[: self.n], self._cos(emb), -1.0)
-        if exclude is not None and exclude in self.pos:
-            cos[self.pos[exclude]] = -1.0
+        n, M, _, _, _, _, conf = self._view()
+        conf = conf.copy()  # an analyst verdict may flip flags while we read
+        ex = self._row(exclude, n)
+        if ex is not None:
+            conf[ex] = False
+        if not n or not conf.any():
+            return 0.0
+        cos = np.where(conf, M @ emb.astype(np.float32), -1.0)
         return float(max(0.0, cos.max()))
 
     def vector(self, sid: int) -> np.ndarray | None:
